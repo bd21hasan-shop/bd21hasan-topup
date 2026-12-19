@@ -168,6 +168,56 @@
   .ff-feature .ff-cta { display: inline-flex; align-items: center; height: 50px; padding: 0 28px; border-radius: 11px; background: linear-gradient(180deg, #ffc233, #ff8a00); color: #1a1200; font-weight: 900; font-size: 16.5px; font-family: "Hind Siliguri", sans-serif; box-shadow: 0 10px 26px rgba(255,138,0,.35); }
   .pack-group-title { margin: 22px 0 12px; font-size: 16.5px; font-weight: 800; font-family: "Hind Siliguri", "Inter", sans-serif; }
   .pack-group-title:first-of-type { margin-top: 2px; }
+
+  /* ---------- Package option tabs (Diamond / Membership / Level Up / Airdrop / Like) ---------- */
+  .pack-tab-hint { margin: -6px 0 14px; color: #b9bde0; font-size: 14px; line-height: 1.55; font-family: "Hind Siliguri", sans-serif; }
+  .pack-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 0 0 20px; }
+  .pack-tab {
+    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+    padding: 18px 10px 14px; border-radius: 16px; color: #eef0ff; min-width: 0;
+    background: linear-gradient(180deg, #241058, #170c3a); border: 1.5px solid rgba(255,255,255,.14);
+    font-family: "Hind Siliguri", "Inter", sans-serif;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .pack-tab:hover { border-color: rgba(255,180,0,.6); transform: translateY(-2px); }
+  .pack-tab[aria-selected="true"] {
+    background: linear-gradient(160deg, rgba(255,180,0,.24), rgba(124,77,255,.32));
+    border-color: #ffb400; box-shadow: 0 0 0 1px #ffb400 inset, 0 12px 28px rgba(255,138,0,.22);
+  }
+  .pack-tab[aria-selected="true"]::after {
+    content: "✓"; position: absolute; top: 8px; right: 8px; display: grid; place-items: center;
+    width: 22px; height: 22px; border-radius: 50%; background: #ffb400; color: #15181d;
+    font-size: 13px; font-weight: 900; line-height: 1;
+  }
+  .pack-tab .pt-ic {
+    display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px;
+    font-size: 28px; line-height: 1; box-shadow: 0 8px 20px rgba(0,0,0,.35);
+  }
+  .pack-tab .pt-name { font-weight: 800; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+  .pack-tab .pt-sub { color: #b9bde0; font-size: 12.5px; line-height: 1.45; }
+  .pack-tab[aria-selected="true"] .pt-sub { color: #ffe1a1; }
+  .pack-tab .pt-from { margin-top: auto; padding-top: 4px; font-size: 12.5px; color: #a9aede; }
+  .pack-tab .pt-from strong { color: #ffb400; font-size: 15.5px; font-weight: 900; }
+  .pack-tab .pt-picked {
+    display: none; padding: 2px 10px; border-radius: 999px; background: rgba(34,197,94,.18);
+    color: #7ee2a8; font-size: 11.5px; font-weight: 800;
+  }
+  .pack-tab.has-picked .pt-picked { display: inline-block; }
+  .pack-panel { animation: packIn .25s ease; }
+  .pack-panel .pack-group-title { margin-top: 0; font-size: 18px; }
+  @keyframes packIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 900px) {
+    .pack-tabs { grid-template-columns: repeat(6, 1fr); gap: 9px; }
+    .pack-tab { grid-column: span 2; padding: 14px 6px 12px; border-radius: 14px; }
+    .pack-tab:nth-child(4), .pack-tab:nth-child(5) { grid-column: span 3; }
+    .pack-tab .pt-ic { width: 46px; height: 46px; border-radius: 14px; font-size: 24px; }
+    .pack-tab .pt-name { font-size: 13.5px; }
+    .pack-tab .pt-sub { font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pack-tab { transition: none; }
+    .pack-panel { animation: none; }
+  }
   @media (max-width: 767px) {
     .ff-feature { grid-template-columns: 1fr; }
     .ff-feature .ff-img { min-height: 0; aspect-ratio: 16 / 9; }
@@ -1266,31 +1316,113 @@
         Array.prototype.forEach.call(step2.querySelectorAll('.pack'), function (c) {
           c.setAttribute('aria-pressed', c === b ? 'true' : 'false');
         });
+        var panel = b.closest ? b.closest('.pack-panel') : null;
+        Array.prototype.forEach.call(step2.querySelectorAll('.pack-tab'), function (t) {
+          t.classList.toggle('has-picked', !!panel && t.getAttribute('data-group') === panel.getAttribute('data-group'));
+        });
         updateBar();
       });
       return b;
     }
+    function packGrid(packs) {
+      var grid = el('div', 'pack-grid');
+      packs.forEach(function (pack) { grid.appendChild(packButton(pack)); });
+      return grid;
+    }
     function addPackGroup(title, packs) {
       if (!packs.length) return;
       if (title) step2.appendChild(el('h3', 'pack-group-title', title));
-      var grid = el('div', 'pack-grid');
-      packs.forEach(function (pack) { grid.appendChild(packButton(pack)); });
-      step2.appendChild(grid);
+      step2.appendChild(packGrid(packs));
     }
     if (unifiedFF) {
       var rename = function (list, fn) {
         return list.map(function (pk) { return Object.assign({}, pk, { name: fn(pk.name) }); });
       };
-      addPackGroup('💎 Diamond Packages — ডায়মন্ড প্যাকেজ',
-        (PACKS['75'] || []).filter(function (pk) { return /diamonds?$/i.test(pk.name); }));
-      addPackGroup('📅 Weekly / Monthly Membership — সাবস্ক্রিপশন',
-        rename(PACKS['105'] || [], function (n) {
-          return n.replace(/^Weekly x/, 'Weekly Membership x').replace(/^Monthly x/, 'Monthly Membership x');
-        }));
-      addPackGroup('⭐ Level Up Pass',
-        rename(PACKS['127'] || [], function (n) { return 'Level Up Pass — ' + n; }));
-      addPackGroup('❤️ Like Top Up (BD Server)', PACKS['241'] || []);
-      addPackGroup('🪂 Airdrop Top Up', PACKS['210'] || []);
+      var groups = [
+        { id: 'diamond', icon: '💎', name: 'Diamond Packages', sub: 'ডায়মন্ড প্যাকেজ',
+          title: '💎 Diamond Packages — ডায়মন্ড প্যাকেজ',
+          bg: 'linear-gradient(135deg,#38bdf8,#2563eb)',
+          packs: (PACKS['75'] || []).filter(function (pk) { return /diamonds?$/i.test(pk.name); }) },
+        { id: 'membership', icon: '📅', name: 'Weekly / Monthly Membership', sub: 'সাবস্ক্রিপশন',
+          title: '📅 Weekly / Monthly Membership — সাবস্ক্রিপশন',
+          bg: 'linear-gradient(135deg,#a24df0,#6d28d9)',
+          packs: rename(PACKS['105'] || [], function (n) {
+            return n.replace(/^Weekly x/, 'Weekly Membership x').replace(/^Monthly x/, 'Monthly Membership x');
+          }) },
+        { id: 'levelup', icon: '⭐', name: 'Level Up Pass', sub: 'লেভেল আপ পাস',
+          title: '⭐ Level Up Pass',
+          bg: 'linear-gradient(135deg,#ffb400,#ff6a00)',
+          packs: rename(PACKS['127'] || [], function (n) { return 'Level Up Pass — ' + n; }) },
+        { id: 'airdrop', icon: '🪂', name: 'Airdrop Top Up', sub: 'এয়ারড্রপ অফার',
+          title: '🪂 Airdrop Top Up',
+          bg: 'linear-gradient(135deg,#22c55e,#0e9f6e)',
+          packs: PACKS['210'] || [] },
+        { id: 'like', icon: '❤️', name: 'Like Top Up', sub: 'BD Server · লাইক বাড়ান',
+          title: '❤️ Like Top Up (BD Server)',
+          bg: 'linear-gradient(135deg,#f04f86,#c2185b)',
+          packs: PACKS['241'] || [] }
+      ].filter(function (g) { return g.packs.length; });
+
+      step2.appendChild(el('p', 'pack-tab-hint', 'প্রথমে একটি অপশন বেছে নিন, তারপর নিচ থেকে প্যাকেজ সিলেক্ট করুন 👇'));
+      var tabs = el('div', 'pack-tabs');
+      tabs.setAttribute('role', 'tablist');
+      tabs.setAttribute('aria-label', 'টপ-আপ অপশন বেছে নিন');
+      var tabBtns = [], panels = [];
+      function selectGroup(idx, focus) {
+        tabBtns.forEach(function (t, i) {
+          t.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+          t.tabIndex = i === idx ? 0 : -1;
+        });
+        panels.forEach(function (pn, i) { pn.hidden = i !== idx; });
+        if (focus && tabBtns[idx]) tabBtns[idx].focus();
+      }
+      groups.forEach(function (g, idx) {
+        var minPrice = Math.min.apply(null, g.packs.map(function (pk) { return pk.price || Infinity; }));
+        var tab = el('button', 'pack-tab');
+        tab.type = 'button';
+        tab.id = 'packTab-' + g.id;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('data-group', g.id);
+        tab.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+        tab.setAttribute('aria-controls', 'packPanel-' + g.id);
+        tab.tabIndex = idx === 0 ? 0 : -1;
+        var ic = el('span', 'pt-ic', g.icon);
+        ic.style.background = g.bg;
+        ic.setAttribute('aria-hidden', 'true');
+        tab.appendChild(ic);
+        tab.appendChild(el('span', 'pt-name', g.name));
+        tab.appendChild(el('span', 'pt-sub', g.sub + ' · ' + g.packs.length + 'টি প্যাকেজ'));
+        var from = el('span', 'pt-from');
+        if (isFinite(minPrice)) {
+          from.appendChild(el('strong', '', taka(minPrice)));
+          from.appendChild(document.createTextNode(' থেকে'));
+        }
+        tab.appendChild(from);
+        tab.appendChild(el('span', 'pt-picked', '✓ সিলেক্ট করা আছে'));
+        tab.addEventListener('click', function () { selectGroup(idx, false); });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % groups.length;
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + groups.length) % groups.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = groups.length - 1;
+          if (next !== null) { e.preventDefault(); selectGroup(next, true); }
+        });
+        tabs.appendChild(tab);
+        tabBtns.push(tab);
+
+        var panel = el('div', 'pack-panel');
+        panel.id = 'packPanel-' + g.id;
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('data-group', g.id);
+        panel.setAttribute('aria-labelledby', 'packTab-' + g.id);
+        panel.hidden = idx !== 0;
+        panel.appendChild(el('h3', 'pack-group-title', g.title));
+        panel.appendChild(packGrid(g.packs));
+        panels.push(panel);
+      });
+      step2.appendChild(tabs);
+      panels.forEach(function (pn) { step2.appendChild(pn); });
     } else {
       var packs = packsFor(p);
       if (!packs.length) step2.appendChild(el('p', 'pv-note', 'প্যাকেজের তালিকা জানতে Telegram-এ মেসেজ দিন।'));
