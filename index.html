@@ -2984,6 +2984,21 @@
     return n;
   }
   function taka(v) { return '৳' + Number(v).toLocaleString('en-US'); }
+  /* Admin-created options are stored encoded in packages.group_name as
+     "opt|<icon>|<name>|<sub>|<uid|idpass>". That raw encoding must never
+     be shown to anyone — wherever a label may contain it (option cards,
+     order page, saved package_name, Admin lists, messages), show only
+     the clean option name. Handles spacing/case variants and a label
+     where the encoding is embedded in a longer string. */
+  function cleanOptLabel(text) {
+    return String(text === null || text === undefined ? '' : text)
+      .replace(/\bopt\s*\|[^|]*\|\s*([^|]+?)\s*\|[^|]*\|\s*(?:uid|idpass)\b/gi, '$1')
+      .replace(/\bopt\s*\|[^|]*\|\s*([^|]+?)\s*\|\s*(?:uid|idpass)\b/gi, '$1')
+      .replace(/\bopt\s*\|[^|]*\|\s*([^|]+?)\s*(?:\|[^|]*?)?(?=\s+—|\s*$)/gi, '$1')
+      .replace(/\s*\[IDPASS\]\s*/gi, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
   function hue(p) { return (p.id * 47) % 360; }
   /* Literal asset paths (not built by concatenation) so the single-file
      export can inline them; when a static <img> for the same art is
@@ -3408,7 +3423,7 @@
     if (order.pack && order.pack.price) amt.textContent = taka(finalPrice()) + (orderDiscount() ? ' 🎟️' : '');
     else if (order.pack) amt.textContent = 'Chat-এ দাম';
     else amt.textContent = '৳0';
-    pk.textContent = order.pack ? order.product.name + ' — ' + order.pack.name : 'Select a package';
+    pk.textContent = order.pack ? cleanOptLabel(order.product.name) + ' — ' + cleanOptLabel(order.pack.name) : 'Select a package';
     refreshPayBox();
   }
 
@@ -3419,8 +3434,8 @@
     return liveCustomGroups.map(function (g) {
       /* Admin-created option: its own order page, only its packages.
          productId 75 is just the page template (image / stock). */
-      return { id: g.id, productId: 75, productName: g.name,
-        title: g.icon + ' ' + g.name, icon: g.icon, custom: true, purchaseType: g.purchaseType || 'uid',
+      return { id: g.id, productId: 75, productName: cleanOptLabel(g.name),
+        title: g.icon + ' ' + cleanOptLabel(g.name), icon: g.icon, custom: true, purchaseType: g.purchaseType || 'uid',
         packs: livePacksByGroup ? (livePacksByGroup[g.id] || []) : [] };
     }).filter(function (g) { return g.packs.length; });
   }
@@ -3842,8 +3857,8 @@
       lines.push('Email: ' + currentUser().email);
     }
     lines.push(
-      'Product: ' + p.name,
-      'Package: ' + (order.pack ? order.pack.name : '-'),
+      'Product: ' + cleanOptLabel(p.name),
+      'Package: ' + (order.pack ? cleanOptLabel(order.pack.name) : '-'),
       'Price: ' + (order.pack && order.pack.price ? taka(order.pack.price) : 'দাম কনফার্ম করুন')
     );
     if (orderDiscount()) {
@@ -3957,8 +3972,8 @@
       row('আপনার নাম', customerName());
       row('ইমেইল', currentUser().email);
     }
-    row('Product', p.name);
-    row('Package', order.pack.name);
+    row('Product', cleanOptLabel(p.name));
+    row('Package', cleanOptLabel(order.pack.name));
     row('Price', order.pack.price ? taka(order.pack.price) : 'চ্যাটে কনফার্ম হবে');
     if (orderDiscount()) {
       row('Coupon ' + order.coupon.code, '−' + taka(orderDiscount()));
@@ -5688,7 +5703,7 @@
            it reaches the owner only inside the Telegram order text. */
         game_uid: (order.purchaseType === 'idpass' ? order.accountId : order.uid) || null,
         player_name: order.purchaseType === 'idpass' ? null : (order.playerName || null),
-        package_name: order.product.name + ' — ' + (order.pack ? order.pack.name : '') +
+        package_name: cleanOptLabel(order.product.name) + ' — ' + (order.pack ? cleanOptLabel(order.pack.name) : '') +
           (order.purchaseType === 'idpass' ? ' [🔐 ID+Password]' : ' [🆔 UID]') +
           (orderDiscount() ? ' [Coupon ' + order.coupon.code + ' −' + taka(orderDiscount()) + ']' : ''),
         amount_taka: Math.round(finalPrice()),
@@ -5788,7 +5803,7 @@
         var st = STATUS_BN[o.status] ? o.status : 'pending';
         top.appendChild(el('span', 'status-pill ' + st, STATUS_BN[st]));
         card.appendChild(top);
-        card.appendChild(el('p', 'oc-pack', o.package_name || ''));
+        card.appendChild(el('p', 'oc-pack', cleanOptLabel(o.package_name || '')));
         var meta = el('div', 'oc-meta');
         var amt = el('span', '');
         amt.appendChild(document.createTextNode('পরিমাণ: '));
@@ -5921,7 +5936,7 @@
       top.appendChild(el('span', 'oc-no', o.order_number || ''));
       top.appendChild(el('span', 'status-pill ' + st, STATUS_BN[st]));
       card.appendChild(top);
-      card.appendChild(el('p', 'oc-pack', o.package_name || ''));
+      card.appendChild(el('p', 'oc-pack', cleanOptLabel(o.package_name || '')));
       var meta = el('div', 'oc-meta');
       if (o.customer_name) meta.appendChild(el('span', '', 'কাস্টমার: ' + o.customer_name));
       if (o.mobile) meta.appendChild(el('span', '', 'মোবাইল: ' + o.mobile));
@@ -6051,16 +6066,26 @@
   /* Purchase type is stored as a group_name suffix — no extra SQL needed:
      "Diamond" / "🎁 Evo Gun" = UID only (default),
      "Diamond [IDPASS]" / "🎁 Evo Gun [IDPASS]" = ID + Password. */
+  function optParts(dbName) {
+    var parts = String(dbName || '').trim().split('|');
+    if (parts.length >= 3 && /^opt$/i.test(parts[0].trim()) && parts[2].trim()) {
+      return parts.map(function (x) { return x.trim(); });
+    }
+    return null;
+  }
   function pkgGroupBase(dbName) {
     var raw = String(dbName || '').trim();
-    var parts = raw.split('|');
-    if (parts[0] === 'opt' && parts.length >= 3 && parts[2]) return parts[2].trim();
-    return raw.replace(/\s*\[IDPASS\]\s*$/i, '').trim();
+    var parts = optParts(raw);
+    if (parts) return parts[2];
+    return cleanOptLabel(raw);
   }
   function pkgGroupType(dbName) {
     var raw = String(dbName || '').trim();
-    var parts = raw.split('|');
-    if (parts[0] === 'opt' && parts.length >= 3) return parts[4] === 'idpass' ? 'idpass' : 'uid';
+    var parts = optParts(raw);
+    if (parts) {
+      var t = String(parts[4] || parts[3] || '').toLowerCase();
+      return t === 'idpass' ? 'idpass' : 'uid';
+    }
     return /\[IDPASS\]\s*$/i.test(raw) ? 'idpass' : 'uid';
   }
   /* One option/package must never show twice: compare names ignoring
@@ -6071,7 +6096,7 @@
   function pkgGroupId(dbName) {
     /* opt|… rows are Admin-created (new) options even when named
        Diamond / Membership / Airdrop — never the removed built-ins. */
-    if (/^opt\|/.test(String(dbName || '').trim())) return '';
+    if (optParts(dbName)) return '';
     var n = pkgGroupBase(dbName).toLowerCase().replace(/[\s_-]+/g, ' ');
     if (n === 'diamond' || n === 'diamonds') return 'diamond';
     if (n === 'membership' || n === 'weekly monthly' || n === 'weekly' || n === 'monthly') return 'membership';
@@ -6095,12 +6120,12 @@
         icon: def.title.split(' ')[0], name: def.title.replace(/^\S+\s+/, ''),
         title: def.title, purchaseType: type };
     }
-    var icon = '🎁', name = base, sub = '';
-    var parts = raw.split('|');
-    if (parts[0] === 'opt' && parts.length >= 3 && parts[2]) {
+    var icon = '🎁', name = cleanOptLabel(base), sub = '';
+    var parts = optParts(raw);
+    if (parts) {
       icon = Array.from(parts[1] || '🎁').slice(0, 4).join('') || '🎁';
-      name = parts[2].trim().slice(0, 80);
-      sub = String(parts[3] || '').trim().slice(0, 120);
+      name = cleanOptLabel(parts[2]).slice(0, 80);
+      sub = /^(uid|idpass)$/i.test(parts[3] || '') ? '' : String(parts[3] || '').trim().slice(0, 120);
     } else {
       var m = base.match(/^(\S+)\s+(.+)$/);
       if (m && !/[A-Za-z0-9\u0980-\u09FF]/.test(m[1])) { icon = m[1]; name = m[2].trim(); }
@@ -6110,11 +6135,12 @@
     return { id: 'custom-' + Math.abs(hash).toString(36), dbName: raw, baseDbName: base,
       custom: true, icon: icon, name: name, sub: sub, title: icon + ' ' + name, purchaseType: type };
   }
-  function optionDbName(icon, name, purchaseType) {
+  function optionDbName(icon, name, purchaseType, sub) {
     var clean = function (v, n) {
       return String(v || '').replace(/[|\r\n]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
     };
-    return 'opt|' + (clean(icon, 8) || '🎁') + '|' + clean(name, 60) + '||' +
+    return 'opt|' + (clean(icon, 8) || '🎁') + '|' + clean(cleanOptLabel(name), 60) +
+      '|' + clean(sub, 120) + '|' +
       (purchaseType === 'idpass' ? 'idpass' : 'uid');
   }
   var liveGroupTypes = {};
@@ -6190,14 +6216,14 @@
         var card = el('button', 'ff-option third custom-option');
         card.type = 'button';
         card.setAttribute('data-ff-group', g.id);
-        card.setAttribute('aria-label', g.name + ' — প্যাকেজ দেখুন');
+        card.setAttribute('aria-label', cleanOptLabel(g.name) + ' — প্যাকেজ দেখুন');
         card.style.setProperty('--accent', accents[idx % accents.length]);
         card.style.setProperty('--accent-soft', 'rgba(124,58,237,.16)');
         var top = el('span', 'opt-top');
         top.appendChild(el('span', 'opt-icon', g.icon));
         card.appendChild(top);
-        card.appendChild(el('h3', '', g.name));
-        card.appendChild(el('p', 'opt-sub', (g.sub || (g.name + ' প্যাকেজ — পছন্দেরটি বেছে অর্ডার করুন')) +
+        card.appendChild(el('h3', '', cleanOptLabel(g.name)));
+        card.appendChild(el('p', 'opt-sub', (g.sub || (cleanOptLabel(g.name) + ' প্যাকেজ — পছন্দেরটি বেছে অর্ডার করুন')) +
           (g.purchaseType === 'idpass' ? ' • 🔐 ID + Password দিয়ে অর্ডার' : ' • UID দিয়ে অর্ডার')));
         var foot = el('span', 'opt-foot');
         var fromSpan = el('span', 'opt-from');
@@ -6339,7 +6365,8 @@
       if (!parsed.custom || seen[dupKey(parsed.name)]) return;
       seen[dupKey(parsed.name)] = true;
       parsed.anyActive = (adminPackages || []).some(function (r) {
-        return String(r.group_name || '').trim() === parsed.dbName && r.is_active !== false;
+        var rp = parsePkgGroup(r.group_name);
+        return rp.custom && dupKey(rp.name) === dupKey(parsed.name) && r.is_active !== false;
       });
       list.push(parsed);
     });
@@ -6366,7 +6393,7 @@
     });
     sel.textContent = '';
     customs.forEach(function (g) {
-      var o = el('option', '', g.icon + ' ' + g.name +
+      var o = el('option', '', g.icon + ' ' + cleanOptLabel(g.name) +
         (g.purchaseType === 'idpass' ? ' 🔐 ID+Password' : '') +
         (g.anyActive === false ? ' (বন্ধ আছে)' : ''));
       o.value = g.dbName;
@@ -6415,7 +6442,7 @@
       bar.appendChild(iconSel);
       nameInput = el('input');
       nameInput.type = 'text';
-      nameInput.value = def.name;
+      nameInput.value = cleanOptLabel(def.name);
       nameInput.maxLength = 60;
       nameInput.setAttribute('aria-label', 'অপশনের নাম');
       bar.appendChild(nameInput);
@@ -6463,7 +6490,7 @@
           nameInput.focus();
           return;
         }
-        newDbName = optionDbName(iconSel.value, newName, typeSel.value);
+        newDbName = optionDbName(iconSel.value, newName, typeSel.value, def.sub);
       } else {
         newDbName = def.baseDbName + (typeSel.value === 'idpass' ? ' [IDPASS]' : '');
       }
@@ -6568,14 +6595,14 @@
     }).concat(adminCustomOptions());
     groupsToShow.forEach(function (def) {
       var rows = adminPackages.filter(function (r) {
-        return def.custom
-          ? String(r.group_name || '').trim() === def.dbName
-          : pkgGroupId(r.group_name) === def.id;
+        if (!def.custom) return pkgGroupId(r.group_name) === def.id;
+        var rp = parsePkgGroup(r.group_name);
+        return rp.custom && dupKey(rp.name) === dupKey(def.name);
       }).slice().sort(function (a, b) { return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0); });
       if (!rows.length) return; /* Empty removed options stay out of Admin too; groups with packages remain manageable. */
       var section = el('section', 'pkg-group');
       var head = el('div', 'pkg-group-head');
-      head.appendChild(el('h3', '', def.title));
+      head.appendChild(el('h3', '', cleanOptLabel(def.title)));
       head.appendChild(el('span', 'pkg-group-count', bnNum(rows.length) + 'টি প্যাকেজ'));
       head.appendChild(el('span', 'pkg-group-count',
         def.purchaseType === 'idpass' ? '🔐 ID + Password' : '🆔 UID only'));
@@ -6894,8 +6921,10 @@
       optLabel = optIconSel.value + ' ' + optName;
     } else {
       var parsed = parsePkgGroup(groupSel.value);
-      groupName = parsed.baseDbName + (purchaseType === 'idpass' ? ' [IDPASS]' : '');
-      optLabel = parsed.title;
+      groupName = parsed.custom
+        ? optionDbName(parsed.icon, parsed.name, purchaseType, parsed.sub)
+        : parsed.baseDbName + (purchaseType === 'idpass' ? ' [IDPASS]' : '');
+      optLabel = cleanOptLabel(parsed.title);
     }
     if (!name) {
       nameInput.setAttribute('aria-invalid', 'true');
@@ -6913,7 +6942,9 @@
     var existingRows = isNewOption ? [] : adminPackages.filter(function (r) {
       var rp = parsePkgGroup(r.group_name);
       var sp = parsePkgGroup(groupSel.value);
-      return sp.custom ? rp.dbName === sp.dbName : rp.id === sp.id;
+      return sp.custom
+        ? (rp.custom && dupKey(rp.name) === dupKey(sp.name))
+        : rp.id === sp.id;
     });
     var typeChanged = existingRows.some(function (r) {
       return String(r.group_name).trim() !== groupName;
@@ -7917,7 +7948,7 @@
         top.appendChild(el('span', 'oc-no', row.order_number));
         top.appendChild(el('span', 'status-pill ' + st, STATUS_BN[st]));
         box.appendChild(top);
-        box.appendChild(el('p', 'oc-pack', row.package_name || ''));
+        box.appendChild(el('p', 'oc-pack', cleanOptLabel(row.package_name || '')));
         var meta = el('div', 'oc-meta');
         meta.appendChild(el('span', '', 'পরিমাণ: ' + taka(row.amount_taka || 0)));
         if (row.payment_method) meta.appendChild(el('span', '', 'পেমেন্ট: ' + row.payment_method));
@@ -8146,7 +8177,7 @@
   function completedMessage(o) {
     return '✅ আপনার অর্ডার সম্পন্ন হয়েছে!\n' +
       'Order No: ' + (o.order_number || '') + '\n' +
-      'Package: ' + (o.package_name || '') + '\n' +
+      'Package: ' + cleanOptLabel(o.package_name || '') + '\n' +
       (o.game_uid ? ((/ID\+Password/.test(o.package_name || '') ? 'Game ID: ' : 'UID: ') + o.game_uid + '\n') : '') +
       'ডেলিভারি হয়ে গেছে — গেমে ঢুকে চেক করুন।\n' +
       (/ID\+Password/.test(o.package_name || '') ? 'নিরাপত্তার জন্য এখন আপনার গেমের পাসওয়ার্ড বদলে নিন।\n' : '') +
@@ -8220,7 +8251,7 @@
       var pay = o.payment_method || 'অন্যান্য';
       byPay[pay] = byPay[pay] || { count: 0, total: 0 };
       byPay[pay].count++; byPay[pay].total += Number(o.amount_taka) || 0;
-      var pack = String(o.package_name || '').split(' [Coupon')[0];
+      var pack = cleanOptLabel(String(o.package_name || '').split(' [Coupon')[0]);
       byPack[pack] = byPack[pack] || { count: 0, total: 0 };
       byPack[pack].count++; byPack[pack].total += Number(o.amount_taka) || 0;
     });
