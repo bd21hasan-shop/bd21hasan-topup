@@ -234,7 +234,20 @@
   .ff-option[data-ff-group="like"] { --accent: #ff5a7a; --accent-soft: rgba(255,90,122,.15); }
   .ff-option[data-ff-group="checker"] { --accent: #a855f7; --accent-soft: rgba(168,85,247,.16); }
   .ff-option[data-ff-group="playercard"] { --accent: #ff5a3c; --accent-soft: rgba(255,90,60,.16); }
-  .ff-option[data-ff-group="like"] .opt-go, .ff-option[data-ff-group="levelup"] .opt-go, .ff-option[data-ff-group="checker"] .opt-go, .ff-option[data-ff-group="playercard"] .opt-go { color: #fff; }
+  .ff-option[data-ff-group="faq"] { --accent: #38d6ff; --accent-soft: rgba(56,214,255,.15); }
+  .ff-option[data-ff-group="offer-coupon"] { --accent: #ffb400; --accent-soft: rgba(255,180,0,.16); }
+  .ff-option[data-ff-group="offer-spin"] { --accent: #ff5a7a; --accent-soft: rgba(255,90,122,.15); }
+  .ff-option[data-ff-group="offer-refer"] { --accent: #2ee6a8; --accent-soft: rgba(46,230,168,.14); }
+  .ff-option.faq-open, .ff-option.offer-open { border-color: var(--accent); }
+  .faq-panel { margin-top: 14px; animation: packIn .25s ease; }
+  .faq-panel[hidden] { display: none; }
+  /* Offers & Benefits, like Free Fire Bangladesh: full-width option
+     cards; the tapped offer opens in a panel under its card. */
+  .offer-panel { grid-column: span 6; animation: packIn .25s ease; }
+  .offer-panel[hidden] { display: none; }
+  .offer-panel .x-card > :first-child { margin-top: 0; }
+  @media (prefers-reduced-motion: reduce) { .faq-panel, .offer-panel { animation: none; } }
+  .ff-option[data-ff-group="like"] .opt-go, .ff-option[data-ff-group="levelup"] .opt-go, .ff-option[data-ff-group="checker"] .opt-go, .ff-option[data-ff-group="playercard"] .opt-go, .ff-option[data-ff-group="offer-spin"] .opt-go { color: #fff; }
   .pack-panel { animation: packIn .25s ease; }
   @keyframes packIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @media (max-width: 767px) {
@@ -244,6 +257,7 @@
     .ff-option.third { grid-column: span 1; }
     .ff-option.third[data-ff-group="like"] { grid-column: span 2; }
     .ff-option.full { grid-column: span 2; }
+    .offer-panel { grid-column: span 2; }
     .ff-option .opt-icon { width: 46px; height: 46px; font-size: 24px; border-radius: 13px; }
     .ff-option h3 { font-size: 18px; }
     .ff-option.third h3 { font-size: 16.5px; }
@@ -261,17 +275,72 @@
   }
   @media (prefers-reduced-motion: reduce) { .ff-feature { transition: none; } }
 
-  /* ---------- Why choose ---------- */
-  .why { text-align: center; }
-  .why .kicker { color: #b9bde0; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
-  .why h2 { margin: 10px 0 0; font-size: clamp(28px, 4.4vw, 44px); font-weight: 900; line-height: 1.15; }
-  .why h2 .grad { background: linear-gradient(90deg, #a24df0, #ff5a3c, #ffb400); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .why > p.lead { margin: 14px auto 0; max-width: 780px; color: #c6c9ea; line-height: 1.65; font-size: 15.5px; }
+  /* ---------- Our Services / Why choose ---------- */
+  .why {
+    position: relative; overflow: hidden; text-align: center;
+    padding: clamp(26px, 4.5vw, 44px) clamp(18px, 4vw, 40px);
+    border-radius: 26px; border: 1.5px solid rgba(255,180,0,.35);
+    background:
+      radial-gradient(560px 260px at 50% -90px, rgba(255,138,0,.20), transparent 70%),
+      linear-gradient(160deg, rgba(124,77,255,.16), rgba(255,255,255,.03) 48%, rgba(255,90,60,.10)),
+      linear-gradient(180deg, #1d1148, #150a38);
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
+    font-family: "Hind Siliguri", "Inter", sans-serif;
+  }
+  .why .kicker {
+    display: inline-flex; align-items: center; gap: 7px; margin: 0;
+    padding: 7px 16px; border-radius: 999px;
+    color: #ffd97a; background: rgba(255,180,0,.12); border: 1px solid rgba(255,180,0,.5);
+    font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  }
+  .why h2 { margin: 16px 0 0; font-size: clamp(27px, 4.4vw, 42px); font-weight: 900; line-height: 1.22; }
+  .why h2 .grad { background: linear-gradient(90deg, #c084fc, #ff5a3c, #ffb400); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .why > p.lead { margin: 14px auto 0; max-width: 760px; color: #c6c9ea; line-height: 1.7; font-size: 15.5px; }
   .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; text-align: left; }
-  .why-card { display: flex; gap: 16px; padding: 24px; border-radius: 18px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.12); }
-  .why-ic { flex: 0 0 auto; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; color: #fff; }
-  .why-card h3 { margin: 2px 0 6px; font-size: 18px; font-weight: 800; }
-  .why-card p { margin: 0; color: #c6c9ea; font-size: 14.5px; line-height: 1.6; }
+  .why-card {
+    --why-accent: #ffb400; --why-soft: rgba(255,180,0,.13);
+    position: relative; overflow: hidden;
+    display: flex; gap: 16px; padding: 24px; border-radius: 20px;
+    background: linear-gradient(155deg, var(--why-soft), rgba(255,255,255,.03) 58%), rgba(13,7,38,.55);
+    border: 1.5px solid rgba(255,255,255,.13); border-bottom: 3px solid var(--why-accent);
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .why-card::after {
+    content: ""; position: absolute; width: 130px; height: 130px; border-radius: 50%;
+    right: -62px; top: -72px; background: var(--why-accent); opacity: .13; pointer-events: none;
+  }
+  .why-card:hover { border-color: var(--why-accent); transform: translateY(-3px); }
+  .why-ic { flex: 0 0 auto; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; color: #fff; box-shadow: 0 10px 24px rgba(0,0,0,.32); position: relative; z-index: 1; }
+  .why-card h3 { margin: 3px 0 6px; font-size: 19px; font-weight: 800; }
+  .why-card h3 small { display: block; margin-top: 1px; color: var(--why-accent); font-size: 12.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .why-card p { margin: 0; color: #c6c9ea; font-size: 14.5px; line-height: 1.65; }
+  .why-chip {
+    display: inline-flex; margin-top: 12px; padding: 5px 12px; border-radius: 999px;
+    color: #fff; background: var(--why-soft); border: 1px solid var(--why-accent);
+    font-size: 13px; font-weight: 800; position: relative; z-index: 1;
+  }
+  .why-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .why-cta button {
+    min-height: 50px; padding: 0 26px; border-radius: 999px; cursor: pointer;
+    font-family: inherit; font-size: 15.5px; font-weight: 900;
+  }
+  .why-cta .why-order { border: 0; background: linear-gradient(180deg, #ffc233, #ff8a00); color: #1a1200; box-shadow: 0 12px 28px rgba(255,138,0,.35); }
+  .why-cta .why-faq { border: 1.5px solid rgba(56,214,255,.65); background: rgba(56,214,255,.10); color: #aee9ff; }
+  body.light .why {
+    border-color: #ecd9a8;
+    background:
+      radial-gradient(560px 260px at 50% -90px, rgba(255,180,0,.22), transparent 70%),
+      linear-gradient(160deg, #f3efff, #ffffff 52%, #fff4e8);
+    box-shadow: 0 18px 44px rgba(80,60,180,.10);
+  }
+  body.light .why .kicker { color: #8a5a00; background: #fff6dd; }
+  body.light .why .why-card { background: linear-gradient(155deg, var(--why-soft), rgba(255,255,255,.4) 58%), #fff; }
+  body.light .why-chip { color: #4c4468; }
+  body.light .why-cta .why-faq { color: #0369a1; background: rgba(56,214,255,.12); }
+  @media (prefers-reduced-motion: reduce) {
+    .why-card { transition: none; }
+    .why-card:hover { transform: none; }
+  }
 
   /* ---------- Checker (kept from previous page, on dark) ---------- */
   .checker-panel { background: #f3f5f9; color: #1c2230; border-radius: 18px; padding: 6px; }
@@ -1287,6 +1356,7 @@
   .faq-item summary::-webkit-details-marker { display:none; }
   .faq-item summary::after { content:"＋"; color:#ffb400; font-weight:900; flex:0 0 auto; }
   .faq-item[open] summary::after { content:"－"; }
+  .faq-item[open] { border-color: rgba(56,214,255,.55); }
   .faq-item .faq-a { padding:0 19px 18px; color:var(--x-sub); font-size:14.5px; line-height:1.7; }
   .track-result { margin-top:16px; padding:16px; border-radius:13px; background:var(--x-input); border:1px solid var(--x-line); font-family:"Hind Siliguri","Inter",sans-serif; }
   .track-steps { display:flex; gap:6px; margin-top:14px; }
@@ -1868,47 +1938,65 @@
     </section>
 
     <section class="block" id="sec-offers" aria-labelledby="offersTitle">
-      <div class="sec-head"><h2 id="offersTitle" data-bn="🎁 অফার ও সুবিধা" data-en="🎁 Offers &amp; Benefits">🎁 অফার ও সুবিধা</h2><p data-bn="কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।" data-en="Save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends." id="offersSub">কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।</p></div>
-      <div class="x-grid cols3" id="offersGrid">
-        <article class="x-card" id="couponCard" style="--accent:#ffb400">
-          <span class="x-ic" aria-hidden="true">🎟️</span>
+      <div class="sec-head"><h2 id="offersTitle" data-bn="🎁 অফার ও সুবিধা" data-en="🎁 Offers &amp; Benefits">🎁 অফার ও সুবিধা</h2><p data-bn="পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।" data-en="Tap an offer option — save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends." id="offersSub">পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।</p></div>
+      <div class="ff-options">
+        <button class="ff-option full" type="button" data-open-offer="coupon" data-ff-group="offer-coupon" aria-expanded="false" aria-controls="couponPanel" aria-label="কুপন কোড — ৫% ছাড়, কুপন দেখুন">
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">🎟️</span><span class="opt-count" data-bn="৫% ছাড়" data-en="5% Off">৫% ছাড়</span></span>
           <h3 data-bn="কুপন কোড — ৫% ছাড়" data-en="Coupon Code — 5% Off">কুপন কোড — ৫% ছাড়</h3>
-          <p data-bn="অর্ডারের সময় প্যাকেজ সিলেক্ট করে কুপন কোড বসালেই দাম কমে যাবে। কুপন কপি করে রাখুন:" data-en="Select a package at checkout and apply the coupon to pay less. Copy the code:">অর্ডারের সময় প্যাকেজ সিলেক্ট করে কুপন কোড বসালেই দাম কমে যাবে। কুপন কপি করে রাখুন:</p>
-          <div class="x-code"><code id="homeCouponCode">BD21OFF5</code><button type="button" id="copyCouponBtn" data-bn="কপি করুন" data-en="Copy">কপি করুন</button></div>
-          <p class="x-msg" id="couponHomeMsg" role="status" aria-live="polite"></p>
-          <div class="x-row"><button class="x-btn" type="button" data-open-product="75" data-ff-group="diamond" data-bn="ডিসকাউন্টে অর্ডার করুন" data-en="Order with Discount">ডিসকাউন্টে অর্ডার করুন</button></div>
-        </article>
-        <article class="x-card" id="spinCard" style="--accent:#ff5a7a">
-          <span class="x-ic" aria-hidden="true">🎡</span>
+          <p class="opt-sub" data-bn="অর্ডারের সময় প্যাকেজ সিলেক্ট করে কুপন কোড বসালেই দাম কমে যাবে — কার্ডে ক্লিক করলেই কুপন কোড দেখাবে।" data-en="Select a package at checkout and apply the coupon to pay less — tap the card to see the code.">অর্ডারের সময় প্যাকেজ সিলেক্ট করে কুপন কোড বসালেই দাম কমে যাবে — কার্ডে ক্লিক করলেই কুপন কোড দেখাবে।</p>
+          <span class="opt-foot"><span class="opt-from" data-bn="অর্ডারে Apply করুন" data-en="Apply at checkout">অর্ডারে Apply করুন</span><span class="opt-go">কুপন দেখুন ↓</span></span>
+        </button>
+        <div class="offer-panel" id="couponPanel" hidden>
+          <article class="x-card" id="couponCard" style="--accent:#ffb400">
+            <p data-bn="কুপন কপি করে রাখুন — অর্ডারের সময় কুপন বক্সে বসিয়ে Apply করলেই ছাড় বাদ দিয়ে দাম দেখাবে।" data-en="Copy the coupon — apply it in the coupon box at checkout and the discounted price will show.">কুপন কপি করে রাখুন — অর্ডারের সময় কুপন বক্সে বসিয়ে Apply করলেই ছাড় বাদ দিয়ে দাম দেখাবে।</p>
+            <div class="x-code"><code id="homeCouponCode">BD21OFF5</code><button type="button" id="copyCouponBtn" data-bn="কপি করুন" data-en="Copy">কপি করুন</button></div>
+            <p class="x-msg" id="couponHomeMsg" role="status" aria-live="polite"></p>
+            <div class="x-row"><button class="x-btn" type="button" data-open-product="75" data-ff-group="diamond" data-bn="ডিসকাউন্টে অর্ডার করুন" data-en="Order with Discount">ডিসকাউন্টে অর্ডার করুন</button></div>
+          </article>
+        </div>
+        <button class="ff-option full" type="button" data-open-offer="spin" data-ff-group="offer-spin" aria-expanded="false" aria-controls="spinPanel" aria-label="Spin and Win — প্রতিদিন Spin করে ডিসকাউন্ট জিতুন">
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">🎡</span><span class="opt-count" data-bn="প্রতিদিন ফ্রি" data-en="Free Daily">প্রতিদিন ফ্রি</span></span>
           <h3>Spin &amp; Win</h3>
-          <p id="spinDesc" data-bn="প্রতিদিন একবার Spin করুন — ৫% থেকে ২০% পর্যন্ত ডিসকাউন্ট কুপন জিততে পারেন!" data-en="Spin once a day — win a discount coupon of 5% to 20%!">প্রতিদিন একবার Spin করুন — ৫% থেকে ২০% পর্যন্ত ডিসকাউন্ট কুপন জিততে পারেন!</p>
-          <div class="spin-wrap">
-            <div class="spin-pointer" aria-hidden="true"></div>
-            <div class="spin-wheel" id="spinWheel" role="img" aria-label="Spin wheel — 5%, 10%, 15%, 20%, 10 taka off, try again">
-              <span style="transform:rotate(30deg) translate(62px,-8px)">৫%</span>
-              <span style="transform:rotate(90deg) translate(62px,-8px)">১০%</span>
-              <span style="transform:rotate(150deg) translate(62px,-8px)">৳১০</span>
-              <span style="transform:rotate(210deg) translate(62px,-8px)">১৫%</span>
-              <span style="transform:rotate(270deg) translate(62px,-8px)">আবার</span>
-              <span style="transform:rotate(330deg) translate(62px,-8px)">২০%</span>
-              <span class="spin-hub">BD21</span>
+          <p class="opt-sub" data-bn="প্রতিদিন একবার Spin করুন — ডিসকাউন্ট কুপন জিততে পারেন! কার্ডে ক্লিক করলেই Spin-এর চাকা খুলবে।" data-en="Spin once a day — win a discount coupon! Tap the card to open the wheel.">প্রতিদিন একবার Spin করুন — ডিসকাউন্ট কুপন জিততে পারেন! কার্ডে ক্লিক করলেই Spin-এর চাকা খুলবে।</p>
+          <span class="opt-foot"><span class="opt-from" data-bn="ডিসকাউন্ট কুপন জিতুন" data-en="Win a discount coupon">ডিসকাউন্ট কুপন জিতুন</span><span class="opt-go">Spin খুলুন ↓</span></span>
+        </button>
+        <div class="offer-panel" id="spinPanel" hidden>
+          <article class="x-card" id="spinCard" style="--accent:#ff5a7a">
+            <p id="spinDesc" data-bn="প্রতিদিন একবার Spin করুন — ৫% থেকে ২০% পর্যন্ত ডিসকাউন্ট কুপন জিততে পারেন!" data-en="Spin once a day — win a discount coupon of 5% to 20%!">প্রতিদিন একবার Spin করুন — ৫% থেকে ২০% পর্যন্ত ডিসকাউন্ট কুপন জিততে পারেন!</p>
+            <div class="spin-wrap">
+              <div class="spin-pointer" aria-hidden="true"></div>
+              <div class="spin-wheel" id="spinWheel" role="img" aria-label="Spin wheel — 5%, 10%, 15%, 20%, 10 taka off, try again">
+                <span style="transform:rotate(30deg) translate(62px,-8px)">৫%</span>
+                <span style="transform:rotate(90deg) translate(62px,-8px)">১০%</span>
+                <span style="transform:rotate(150deg) translate(62px,-8px)">৳১০</span>
+                <span style="transform:rotate(210deg) translate(62px,-8px)">১৫%</span>
+                <span style="transform:rotate(270deg) translate(62px,-8px)">আবার</span>
+                <span style="transform:rotate(330deg) translate(62px,-8px)">২০%</span>
+                <span class="spin-hub">BD21</span>
+              </div>
             </div>
-          </div>
-          <div class="x-row"><button class="x-btn" type="button" id="spinBtn" data-bn="🎡 Spin করুন" data-en="🎡 Spin Now">🎡 Spin করুন</button></div>
-          <div class="x-code" id="spinCodeBox" hidden><code id="spinCode"></code><button type="button" id="copySpinBtn" data-bn="কপি করুন" data-en="Copy">কপি করুন</button></div>
-          <p class="x-msg" id="spinMsg" role="status" aria-live="polite"></p>
-        </article>
-        <article class="x-card" id="referCard" style="--accent:#2ee6a8">
-          <span class="x-ic" aria-hidden="true">👥</span>
+            <div class="x-row"><button class="x-btn" type="button" id="spinBtn" data-bn="🎡 Spin করুন" data-en="🎡 Spin Now">🎡 Spin করুন</button></div>
+            <div class="x-code" id="spinCodeBox" hidden><code id="spinCode"></code><button type="button" id="copySpinBtn" data-bn="কপি করুন" data-en="Copy">কপি করুন</button></div>
+            <p class="x-msg" id="spinMsg" role="status" aria-live="polite"></p>
+          </article>
+        </div>
+        <button class="ff-option full" type="button" data-open-offer="refer" data-ff-group="offer-refer" aria-expanded="false" aria-controls="referPanel" aria-label="Refer and Earn — বন্ধুকে invite করে বোনাস পান">
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">👥</span><span class="opt-count" data-bn="বোনাস ডিসকাউন্ট" data-en="Bonus Discount">বোনাস ডিসকাউন্ট</span></span>
           <h3 data-bn="Refer &amp; Earn — বন্ধুকে invite করুন" data-en="Refer &amp; Earn — Invite Friends">Refer &amp; Earn — বন্ধুকে invite করুন</h3>
-          <p data-bn="আপনার referral link দিয়ে বন্ধু প্রথম অর্ডার করলে দুজনেই বোনাস ডিসকাউন্ট পাবেন। লগইন করলে আপনার নিজের কোড তৈরি হবে।" data-en="When a friend places their first order with your referral link, you both get a bonus discount. Log in to get your own code.">আপনার referral link দিয়ে বন্ধু প্রথম অর্ডার করলে দুজনেই বোনাস ডিসকাউন্ট পাবেন। লগইন করলে আপনার নিজের কোড তৈরি হবে।</p>
-          <div class="x-code"><code id="referCode">লগইন করুন</code><button type="button" id="copyReferBtn" data-bn="Link কপি" data-en="Copy Link">Link কপি</button></div>
-          <p class="x-msg" id="referMsg" role="status" aria-live="polite"></p>
-          <div class="x-row">
-            <a class="x-btn tg" id="referTg" href="https://t.me/share/url?url=https%3A%2F%2Fbd21hasan-shop.github.io%2F&amp;text=BD21%20Hasan%20Top%20Up" target="_blank" rel="noopener">Telegram-এ শেয়ার</a>
-            <a class="x-btn wa" id="referWa" href="https://wa.me/?text=BD21%20Hasan%20Top%20Up%20https%3A%2F%2Fbd21hasan-shop.github.io%2F" target="_blank" rel="noopener">WhatsApp-এ শেয়ার</a>
-          </div>
-        </article>
+          <p class="opt-sub" data-bn="আপনার referral link দিয়ে বন্ধু প্রথম অর্ডার করলে দুজনেই বোনাস ডিসকাউন্ট পাবেন — কার্ডে ক্লিক করলেই আপনার link দেখাবে।" data-en="When a friend places their first order with your referral link, you both get a bonus discount — tap the card to see your link.">আপনার referral link দিয়ে বন্ধু প্রথম অর্ডার করলে দুজনেই বোনাস ডিসকাউন্ট পাবেন — কার্ডে ক্লিক করলেই আপনার link দেখাবে।</p>
+          <span class="opt-foot"><span class="opt-from" data-bn="লগইন করলে নিজের কোড" data-en="Your code after login">লগইন করলে নিজের কোড</span><span class="opt-go">Link দেখুন ↓</span></span>
+        </button>
+        <div class="offer-panel" id="referPanel" hidden>
+          <article class="x-card" id="referCard" style="--accent:#2ee6a8">
+            <p data-bn="লগইন করলে আপনার নিজের referral কোড তৈরি হবে — link কপি করে বা Telegram / WhatsApp-এ শেয়ার করে বন্ধুকে পাঠান।" data-en="Log in to get your own referral code — copy the link or share it to friends on Telegram / WhatsApp.">লগইন করলে আপনার নিজের referral কোড তৈরি হবে — link কপি করে বা Telegram / WhatsApp-এ শেয়ার করে বন্ধুকে পাঠান।</p>
+            <div class="x-code"><code id="referCode">লগইন করুন</code><button type="button" id="copyReferBtn" data-bn="Link কপি" data-en="Copy Link">Link কপি</button></div>
+            <p class="x-msg" id="referMsg" role="status" aria-live="polite"></p>
+            <div class="x-row">
+              <a class="x-btn tg" id="referTg" href="https://t.me/share/url?url=https%3A%2F%2Fbd21hasan-shop.github.io%2F&amp;text=BD21%20Hasan%20Top%20Up" target="_blank" rel="noopener">Telegram-এ শেয়ার</a>
+              <a class="x-btn wa" id="referWa" href="https://wa.me/?text=BD21%20Hasan%20Top%20Up%20https%3A%2F%2Fbd21hasan-shop.github.io%2F" target="_blank" rel="noopener">WhatsApp-এ শেয়ার</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -1999,7 +2087,15 @@
 
 
     <section class="block" id="sec-faq" aria-labelledby="faqTitle">
-      <div class="sec-head"><h2 id="faqTitle" data-bn="❓ সাধারণ প্রশ্ন (FAQ)" data-en="❓ Frequently Asked Questions">❓ সাধারণ প্রশ্ন (FAQ)</h2><p data-bn="অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর।" data-en="Answers about ordering, payment, delivery and refunds.">অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর।</p></div>
+      <div class="ff-options">
+        <button class="ff-option full" type="button" data-open-faq data-ff-group="faq" aria-expanded="false" aria-controls="faqPanel" aria-label="সাধারণ প্রশ্ন (FAQ) — উত্তর দেখুন">
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">❓</span><span class="opt-count" data-bn="৬টি প্রশ্ন" data-en="6 Questions">৬টি প্রশ্ন</span></span>
+          <h3 id="faqTitle" data-bn="সাধারণ প্রশ্ন (FAQ)" data-en="Frequently Asked Questions">সাধারণ প্রশ্ন (FAQ)</h3>
+          <p class="opt-sub" data-bn="অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — কার্ডে ক্লিক করলেই সব উত্তর খুলবে।" data-en="Answers about ordering, payment, delivery and refunds — tap the card to open all answers.">অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — কার্ডে ক্লিক করলেই সব উত্তর খুলবে।</p>
+          <span class="opt-foot"><span class="opt-from">অর্ডার • পেমেন্ট • ডেলিভারি • রিফান্ড</span><span class="opt-go">উত্তর দেখুন ↓</span></span>
+        </button>
+      </div>
+      <div class="faq-panel" id="faqPanel" hidden>
       <div class="faq-list">
         <details class="faq-item"><summary data-bn="কীভাবে ডায়মন্ড টপ-আপ করব?" data-en="How do I top up diamonds?">কীভাবে ডায়মন্ড টপ-আপ করব?</summary><div class="faq-a" data-bn="পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে Telegram Bot খুলবে — অর্ডারের বিবরণ কপি করে Bot চ্যাটে Paste করে Send করুন।" data-en="Pick an option → enter UID and Verify Name → add your mobile → select a package → Send Money to 01859588571 via bKash/Nagad/Rocket/Upay → enter TrxID and press Buy Now. Then copy the order details and paste them into the Telegram bot chat and press Send.">পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে Telegram Bot খুলবে — অর্ডারের বিবরণ কপি করে Bot চ্যাটে Paste করে Send করুন।</div></details>
         <details class="faq-item"><summary data-bn="ডেলিভারি পেতে কতক্ষণ লাগে?" data-en="How long does delivery take?">ডেলিভারি পেতে কতক্ষণ লাগে?</summary><div class="faq-a" data-bn="পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি দেওয়া হয়। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা; এই সময়ের বাইরে অর্ডার করলে সাপোর্ট শুরু হলেই প্রসেস করা হয়। অর্ডারের স্ট্যাটাস “আমার অর্ডার” বা অর্ডার ট্র্যাকিং থেকে দেখতে পাবেন।" data-en="Delivery is made to your UID as fast as possible after payment verification. Support hours are 11 AM – 10 PM daily; orders outside this time are processed when support opens. Track status in My Orders or Order Tracking.">পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি দেওয়া হয়। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা; এই সময়ের বাইরে অর্ডার করলে সাপোর্ট শুরু হলেই প্রসেস করা হয়। অর্ডারের স্ট্যাটাস “আমার অর্ডার” বা অর্ডার ট্র্যাকিং থেকে দেখতে পাবেন।</div></details>
@@ -2008,29 +2104,34 @@
         <details class="faq-item"><summary data-bn="পেমেন্ট করেছি কিন্তু ডেলিভারি পাইনি — কী করব?" data-en="I paid but did not receive delivery — what now?">পেমেন্ট করেছি কিন্তু ডেলিভারি পাইনি — কী করব?</summary><div class="faq-a" data-bn="প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Telegram (@bd21hasan1) বা WhatsApp-এ মেসেজ দিন — সকাল ১১টা থেকে রাত ১০টার মধ্যে দ্রুত সমাধান করা হবে। 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।" data-en="First check Order Tracking. Then message Telegram (@bd21hasan1) or WhatsApp with your order number and TrxID — resolved quickly between 11 AM and 10 PM. Never send money to any number other than 01859588571.">প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Telegram (@bd21hasan1) বা WhatsApp-এ মেসেজ দিন — সকাল ১১টা থেকে রাত ১০টার মধ্যে দ্রুত সমাধান করা হবে। 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।</div></details>
         <details class="faq-item"><summary data-bn="রিফান্ড পাওয়া যাবে কি?" data-en="Can I get a refund?">রিফান্ড পাওয়া যাবে কি?</summary><div class="faq-a" data-bn="আমাদের ভুলে ডেলিভারি না হলে বা প্যাকেজ স্টকে না থাকলে টাকা ফেরত দেওয়া হয়। ডেলিভারি সম্পন্ন হওয়ার পর বা ভুল UID-র ক্ষেত্রে রিফান্ড প্রযোজ্য নয়। বিস্তারিত ফুটারের Return and Refund Policy-তে আছে।" data-en="If delivery fails due to our mistake or stock, you get a refund. Completed deliveries and wrong-UID orders are not refundable. See Return and Refund Policy in the footer.">আমাদের ভুলে ডেলিভারি না হলে বা প্যাকেজ স্টকে না থাকলে টাকা ফেরত দেওয়া হয়। ডেলিভারি সম্পন্ন হওয়ার পর বা ভুল UID-র ক্ষেত্রে রিফান্ড প্রযোজ্য নয়। বিস্তারিত ফুটারের Return and Refund Policy-তে আছে।</div></details>
       </div>
+      </div>
     </section>
 
     <section class="block why" aria-labelledby="whyTitle">
-      <p class="kicker">Our Services</p>
-      <h2 id="whyTitle">Why gamers choose<br><span class="grad">BD21 Hasan</span></h2>
-      <p class="lead">Free Fire Diamond Top Up with BD21 Hasan — diamonds, membership and passes delivered straight to your UID, fast and safely.</p>
+      <p class="kicker">✨ Our Services</p>
+      <h2 id="whyTitle">কেন গেমাররা বেছে নেয়<br><span class="grad">BD21 Hasan</span></h2>
+      <p class="lead">Free Fire Diamond Top Up — ডায়মন্ড, মেম্বারশিপ ও পাস সরাসরি আপনার UID-তে, দ্রুত ও নিরাপদে। পাসওয়ার্ড লাগবে না, শুধু UID দিলেই হবে।</p>
       <div class="why-grid">
-        <div class="why-card">
-          <span class="why-ic" style="background:linear-gradient(135deg,#ff8a00,#e62e1b)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span>
-          <div><h3>Fast Delivery</h3><p>Order in a few taps, Send Money to 01859588571, give your TrxID, and your top-up is delivered to your game account as quickly as possible.</p></div>
+        <div class="why-card" style="--why-accent:#ff8a00;--why-soft:rgba(255,138,0,.14)">
+          <span class="why-ic" style="background:linear-gradient(135deg,#ff8a00,#e62e1b)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span>
+          <div><h3>দ্রুত ডেলিভারি<small>Fast Delivery</small></h3><p>কয়েক ট্যাপে অর্ডার করুন, 01859588571 নম্বরে Send Money করে TrxID দিন — পেমেন্ট কনফার্ম হলেই যত দ্রুত সম্ভব টপ-আপ আপনার অ্যাকাউন্টে পৌঁছে যাবে।</p><span class="why-chip">⚡ UID-তে সরাসরি ডেলিভারি</span></div>
         </div>
-        <div class="why-card">
-          <span class="why-ic" style="background:linear-gradient(135deg,#22c55e,#0e9f6e)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19"/></svg></span>
-          <div><h3>Convenient Payments</h3><p>Pay easily with bKash, Nagad, Rocket, Upay, Binance and other popular payment methods in Bangladesh.</p></div>
+        <div class="why-card" style="--why-accent:#22c55e;--why-soft:rgba(34,197,94,.13)">
+          <span class="why-ic" style="background:linear-gradient(135deg,#22c55e,#0e9f6e)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19"/></svg></span>
+          <div><h3>সহজ পেমেন্ট<small>Convenient Payments</small></h3><p>বাংলাদেশের জনপ্রিয় সব মাধ্যমেই পেমেন্ট করা যায় — মোবাইল ব্যাংকিং থেকে Binance পর্যন্ত, যেটা আপনার সুবিধা।</p><span class="why-chip">bKash • Nagad • Rocket • Upay • Binance</span></div>
         </div>
-        <div class="why-card">
-          <span class="why-ic" style="background:linear-gradient(135deg,#f04f86,#c2185b)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.8" fill="currentColor" stroke="none"/></svg></span>
-          <div><h3>Best Deals</h3><p>Fair low prices for every gamer — the more diamonds you buy, the bigger the discount you get.</p></div>
+        <div class="why-card" style="--why-accent:#f04f86;--why-soft:rgba(240,79,134,.13)">
+          <span class="why-ic" style="background:linear-gradient(135deg,#f04f86,#c2185b)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.8" fill="currentColor" stroke="none"/></svg></span>
+          <div><h3>সেরা দাম<small>Best Deals</small></h3><p>সবার জন্য ন্যায্য কম দাম — যত বেশি ডায়মন্ড কিনবেন, ছাড় তত বেশি। কুপন ও Spin &amp; Win-এ আরও ডিসকাউন্ট জিতুন।</p><span class="why-chip">💎 25 Diamond মাত্র ৳25 থেকে</span></div>
         </div>
-        <div class="why-card">
-          <span class="why-ic" style="background:linear-gradient(135deg,#2f9be8,#1565c0)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="6.5" rx="2"/><rect x="17.5" y="13" width="4" height="6.5" rx="2"/><path d="M19.5 19.5c0 1.7-1.8 2.5-4.5 2.5"/></svg></span>
-          <div><h3>Live Support</h3><p>Message us on Telegram or WhatsApp every day from 11 AM to 10 PM — we reply as fast as we can.</p></div>
+        <div class="why-card" style="--why-accent:#2f9be8;--why-soft:rgba(47,155,232,.14)">
+          <span class="why-ic" style="background:linear-gradient(135deg,#2f9be8,#1565c0)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="6.5" rx="2"/><rect x="17.5" y="13" width="4" height="6.5" rx="2"/><path d="M19.5 19.5c0 1.7-1.8 2.5-4.5 2.5"/></svg></span>
+          <div><h3>লাইভ সাপোর্ট<small>Live Support</small></h3><p>কোনো সমস্যা হলে Telegram বা WhatsApp-এ মেসেজ দিন — অর্ডার নম্বর ও TrxID দিলে দ্রুত সমাধান করা হবে।</p><span class="why-chip">🎧 প্রতিদিন সকাল ১১টা – রাত ১০টা</span></div>
         </div>
+      </div>
+      <div class="why-cta">
+        <button class="why-order" type="button" data-open-product="75" data-ff-group="diamond">💎 এখনই টপ-আপ করুন</button>
+        <button class="why-faq" type="button" data-nav="sec-faq">❓ সাধারণ প্রশ্ন (FAQ)</button>
       </div>
     </section>
 
@@ -2785,6 +2886,8 @@
     } else {
       showOnlyView(state.view);
     }
+    if (state.view === 'home' && state.section === 'sec-faq' && typeof setFaqOpen === 'function') setFaqOpen(true);
+    if (state.view === 'home' && typeof openOfferForSection === 'function') openOfferForSection(state.section);
     if (typeof state.scroll === 'number') {
       window.scrollTo(0, state.scroll);
     } else if (state.view === 'home' && state.section && state.section !== 'home') {
@@ -2800,7 +2903,70 @@
   });
   try { history.replaceState({ bd21: navCurrent }, ''); } catch (e) {}
 
+  /* FAQ option card: tap to open/close all answers under the card. */
+  var faqCard = document.querySelector('[data-open-faq]');
+  var faqPanel = document.getElementById('faqPanel');
+  function setFaqOpen(open) {
+    if (!faqCard || !faqPanel) return;
+    faqPanel.hidden = !open;
+    faqCard.setAttribute('aria-expanded', open ? 'true' : 'false');
+    faqCard.classList.toggle('faq-open', !!open);
+    var go = faqCard.querySelector('.opt-go');
+    if (go) go.textContent = open ? 'বন্ধ করুন ↑' : 'উত্তর দেখুন ↓';
+  }
+  if (faqCard) {
+    faqCard.addEventListener('click', function () {
+      setFaqOpen(faqPanel.hidden);
+    });
+  }
+
+  /* Offers & Benefits option cards, like Free Fire Bangladesh:
+     tap an offer to open only that offer under its card. */
+  var OFFER_GO = {
+    coupon: ['কুপন দেখুন ↓', 'View Coupon ↓'],
+    spin: ['Spin খুলুন ↓', 'Open Spin ↓'],
+    refer: ['Link দেখুন ↓', 'View Link ↓']
+  };
+  function setOfferOpen(name, open) {
+    var card = document.querySelector('[data-open-offer="' + name + '"]');
+    var panel = document.getElementById(name + 'Panel');
+    if (!card || !panel) return;
+    if (open && card.hidden) return; /* e.g. Spin turned off in Admin */
+    panel.hidden = !open;
+    card.setAttribute('aria-expanded', open ? 'true' : 'false');
+    card.classList.toggle('offer-open', !!open);
+    var go = card.querySelector('.opt-go');
+    if (go) {
+      var en = document.documentElement.lang === 'en';
+      var label = OFFER_GO[name] || ['দেখুন ↓', 'View ↓'];
+      go.textContent = open ? (en ? 'Close ↑' : 'বন্ধ করুন ↑') : label[en ? 1 : 0];
+    }
+  }
+  function openOffer(name) {
+    ['coupon', 'spin', 'refer'].forEach(function (n) { setOfferOpen(n, n === name); });
+  }
+  function openOfferForSection(sectionId) {
+    var map = { couponCard: 'coupon', spinCard: 'spin', referCard: 'refer' };
+    if (map[sectionId]) openOffer(map[sectionId]);
+  }
+  function refreshOfferLabels() {
+    ['coupon', 'spin', 'refer'].forEach(function (n) {
+      var panel = document.getElementById(n + 'Panel');
+      if (panel) setOfferOpen(n, !panel.hidden);
+    });
+  }
+  document.querySelectorAll('[data-open-offer]').forEach(function (card) {
+    card.addEventListener('click', function () {
+      var name = card.getAttribute('data-open-offer');
+      var panel = document.getElementById(name + 'Panel');
+      if (panel && !panel.hidden) setOfferOpen(name, false);
+      else openOffer(name);
+    });
+  });
+
   function goHome(sectionId) {
+    if (sectionId === 'sec-faq') setFaqOpen(true);
+    openOfferForSection(sectionId);
     navPush({ view: 'home', section: sectionId || 'home' });
     checkerView.hidden = true;
     playerCardView.hidden = true;
@@ -5669,7 +5835,7 @@
      restored when no live packages exist. */
   var homeOptionOriginals = {};
   document.querySelectorAll('.ff-option').forEach(function (card) {
-    if (card.hasAttribute('data-open-checker') || card.hasAttribute('data-open-playercard')) return;
+    if (card.hasAttribute('data-open-checker') || card.hasAttribute('data-open-playercard') || card.hasAttribute('data-open-faq') || card.hasAttribute('data-open-offer')) return;
     var gid = card.getAttribute('data-ff-group');
     var count = card.querySelector('.opt-count');
     var sub = card.querySelector('.opt-sub');
@@ -5686,7 +5852,8 @@
     /* Admin-created option cards are rebuilt from live packages each time. */
     document.querySelectorAll('.ff-option.custom-option').forEach(function (card) { card.remove(); });
     document.querySelectorAll('.ff-option').forEach(function (card) {
-      if (card.hasAttribute('data-open-checker') || card.hasAttribute('data-open-playercard')) { card.hidden = false; return; }
+      if (card.hasAttribute('data-open-offer')) return; /* offer cards keep their own show/hide (Spin on/off) */
+      if (card.hasAttribute('data-open-checker') || card.hasAttribute('data-open-playercard') || card.hasAttribute('data-open-faq')) { card.hidden = false; return; }
       var gid = card.getAttribute('data-ff-group');
       var count = card.querySelector('.opt-count');
       var sub = card.querySelector('.opt-sub');
@@ -6615,6 +6782,7 @@
     document.querySelectorAll('[data-bn][data-en]').forEach(function (node) {
       node.textContent = node.getAttribute(siteLang === 'en' ? 'data-en' : 'data-bn');
     });
+    if (typeof refreshOfferLabels === 'function') refreshOfferLabels();
     var b = document.getElementById('langToggle');
     if (b) b.textContent = siteLang === 'en' ? 'বাংলা' : 'EN';
   }
@@ -6901,12 +7069,10 @@
   }
   function applySpinConfig() {
     var card = document.getElementById('spinCard');
-    var grid = document.getElementById('offersGrid');
     if (card) card.hidden = !spinConfig.enabled;
-    if (grid) {
-      grid.classList.toggle('cols3', spinConfig.enabled);
-      grid.classList.toggle('cols2', !spinConfig.enabled);
-    }
+    var spinOption = document.querySelector('[data-open-offer="spin"]');
+    if (spinOption) spinOption.hidden = !spinConfig.enabled;
+    if (!spinConfig.enabled && typeof setOfferOpen === 'function') setOfferOpen('spin', false);
     var title = document.getElementById('offersTitle');
     var sub = document.getElementById('offersSub');
     if (title) {
@@ -6916,11 +7082,11 @@
     }
     if (sub) {
       sub.setAttribute('data-bn', spinConfig.enabled
-        ? 'কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।'
-        : 'কুপন কোডে ছাড় নিন, বন্ধুকে invite করে বোনাস পান।');
+        ? 'পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।'
+        : 'পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, বন্ধুকে invite করে বোনাস পান।');
       sub.setAttribute('data-en', spinConfig.enabled
-        ? 'Save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends.'
-        : 'Save with coupon codes and earn a bonus by inviting friends.');
+        ? 'Tap an offer option — save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends.'
+        : 'Tap an offer option — save with coupon codes and earn a bonus by inviting friends.');
       sub.textContent = sub.getAttribute(siteLang === 'en' ? 'data-en' : 'data-bn');
     }
     var desc = document.getElementById('spinDesc');
@@ -7550,7 +7716,7 @@
   var LIVE_OFFERS = [
     { icon: '💎', title: '115 Diamond মাত্র ৳85', text: 'BD21OFF5 কুপনে আরও ৫% ছাড় — এখনই অর্ডার করুন!', target: 'diamond' },
     { icon: '👑', title: 'Weekly Membership ৳165', text: 'Monthly মাত্র ৳800 — পেমেন্টের পর দ্রুত ডেলিভারি।', target: 'membership' },
-    { icon: '🎡', title: 'Spin & Win — প্রতিদিন ফ্রি', text: 'Spin করে ডিসকাউন্ট কুপন জিতুন!', target: 'sec-offers', spin: true },
+    { icon: '🎡', title: 'Spin & Win — প্রতিদিন ফ্রি', text: 'Spin করে ডিসকাউন্ট কুপন জিতুন!', target: 'spinCard', spin: true },
     { icon: '💰', title: 'Wallet ব্যালান্স সুবিধা', text: 'আগে ব্যালান্স Add রাখলে TrxID ছাড়াই অর্ডার করা যায়।', target: 'sec-track' },
     { icon: '❤️', title: '100 Like মাত্র ৳15 থেকে', text: 'BD Server Like Top Up — UID দিলেই Like বাড়বে।', target: 'like' }
   ];
