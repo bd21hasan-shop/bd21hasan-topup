@@ -109,7 +109,8 @@
   .hero { margin-top: 18px; }
   .carousel { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); background: #0d0625; }
   .slide { position: relative; display: none; }
-  .slide.active { display: block; }
+  .slide.active { display: block; animation: slideIn .65s ease; }
+  @keyframes slideIn { from { opacity: 0; transform: scale(1.02); } to { opacity: 1; transform: none; } }
   .slide img { display: block; width: 100%; height: clamp(230px, 38vw, 420px); object-fit: cover; }
   .slide-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,4,36,.88) 0%, rgba(10,4,36,.55) 42%, transparent 72%); }
   .slide-text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: clamp(18px, 4vw, 48px); max-width: 640px; }
@@ -125,8 +126,10 @@
   }
   .car-btn.prev { left: 12px; } .car-btn.next { right: 12px; }
   .car-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; z-index: 3; }
-  .car-dots button { width: 26px; height: 6px; border-radius: 99px; border: 0; background: rgba(255,255,255,.35); padding: 0; }
-  .car-dots button[aria-current="true"] { background: #ffb400; }
+  .car-dots button { position: relative; width: 26px; height: 6px; border-radius: 99px; border: 0; background: rgba(255,255,255,.35); padding: 0; overflow: hidden; }
+  .car-dots button[aria-current="true"] { background: rgba(255,180,0,.35); }
+  .car-dots button[aria-current="true"]::after { content: ""; position: absolute; inset: 0; border-radius: 99px; background: #ffb400; transform-origin: left; animation: carProgress 5s linear forwards; }
+  @keyframes carProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   .pay-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .pay-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); font-size: 13.5px; font-weight: 700; }
   .pay-chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -3334,7 +3337,6 @@
   var slides = Array.prototype.slice.call(document.querySelectorAll('#carousel .slide'));
   var dotsBox = document.getElementById('carDots');
   var cur = 0, carTimer = null;
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   slides.forEach(function (_, idx) {
     var d = el('button');
     d.type = 'button';
@@ -3349,9 +3351,14 @@
       d.setAttribute('aria-current', j === cur ? 'true' : 'false');
     });
   }
+  /* Banner auto-changes every 5 seconds, always (owner's request) —
+     manual arrow/dot taps restart the 5s count from that slide. */
   function restartCar() {
     if (carTimer) clearInterval(carTimer);
-    if (!reduceMotion) carTimer = setInterval(function () { showSlide(cur + 1); }, 5000);
+    if (slides.length < 2) return;
+    carTimer = setInterval(function () {
+      if (!document.hidden) showSlide(cur + 1);
+    }, 5000);
   }
   document.getElementById('carPrev').addEventListener('click', function () { showSlide(cur - 1); restartCar(); });
   document.getElementById('carNext').addEventListener('click', function () { showSlide(cur + 1); restartCar(); });
