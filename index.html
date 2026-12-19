@@ -1871,36 +1871,6 @@
     <section class="block" id="sec-ffbd" aria-labelledby="ffbdTitle">
       <div class="sec-head"><h2 id="ffbdTitle">Free Fire Bangladesh</h2><p>পছন্দের অপশনে ক্লিক করুন — শুধু সেই প্যাকেজগুলোই দেখাবে। UID দিয়ে Verify Name করে bKash / Nagad / Rocket-এ পেমেন্টে অর্ডার করুন।</p></div>
       <div class="ff-options">
-        <button class="ff-option wide" type="button" data-open-product="75" data-ff-group="diamond" aria-label="Diamond Packages — ডায়মন্ড প্যাকেজ দেখুন">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">💎</span></span>
-          <h3>Diamond Packages</h3>
-          <p class="opt-sub">ডায়মন্ড প্যাকেজ — 25 থেকে 10120 Diamond, যেমন 115 Diamond মাত্র ৳85</p>
-          <span class="opt-foot"><span class="opt-from">From <strong>৳25</strong></span><span class="opt-go">দেখুন →</span></span>
-        </button>
-        <button class="ff-option wide" type="button" data-open-product="105" data-ff-group="membership" aria-label="Weekly / Monthly Membership — সাবস্ক্রিপশন দেখুন">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">👑</span></span>
-          <h3>Weekly / Monthly Membership</h3>
-          <p class="opt-sub">সাবস্ক্রিপশন — Weekly ৳165, Monthly ৳800</p>
-          <span class="opt-foot"><span class="opt-from">From <strong>৳165</strong></span><span class="opt-go">দেখুন →</span></span>
-        </button>
-        <button class="ff-option third" type="button" data-open-product="127" data-ff-group="levelup" aria-label="Level Up Pass দেখুন">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">⭐</span></span>
-          <h3>Level Up Pass</h3>
-          <p class="opt-sub">Level 6–30, All Level মাত্র ৳420</p>
-          <span class="opt-foot"><span class="opt-from">From <strong>৳45</strong></span><span class="opt-go">দেখুন →</span></span>
-        </button>
-        <button class="ff-option third" type="button" data-open-product="210" data-ff-group="airdrop" aria-label="Airdrop Top Up দেখুন">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">🪂</span></span>
-          <h3>Airdrop Top Up</h3>
-          <p class="opt-sub">0.99$ ও 1.99$ Airdrop</p>
-          <span class="opt-foot"><span class="opt-from">From <strong>৳150</strong></span><span class="opt-go">দেখুন →</span></span>
-        </button>
-        <button class="ff-option third" type="button" data-open-product="241" data-ff-group="like" aria-label="Like Top Up (BD Server) দেখুন">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">❤️</span></span>
-          <h3>Like Top Up (BD Server)</h3>
-          <p class="opt-sub">100 Like মাত্র ৳15 থেকে</p>
-          <span class="opt-foot"><span class="opt-from">From <strong>৳15</strong></span><span class="opt-go">দেখুন →</span></span>
-        </button>
         <button class="ff-option full" type="button" data-open-checker data-ff-group="checker" aria-label="FF ID Checker — UID দিয়ে প্লেয়ারের তথ্য চেক করুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">🔍</span><span class="opt-count">Free Tool</span></span>
           <h3>FF ID Checker</h3>
@@ -2329,11 +2299,6 @@
           <div class="pkg-field">
             <label for="newPkgGroup">অপশন / গ্রুপ</label>
             <select id="newPkgGroup">
-              <option value="Diamond">💎 Diamond Packages</option>
-              <option value="Membership">👑 Weekly / Monthly Membership</option>
-              <option value="Level Up">⭐ Level Up Pass</option>
-              <option value="Airdrop">🪂 Airdrop Top Up</option>
-              <option value="Like">❤️ Like Top Up (BD Server)</option>
               <option value="__new__">➕ নতুন অপশন তৈরি করুন</option>
             </select>
           </div>
@@ -2362,7 +2327,7 @@
               <label for="newOptName">নতুন অপশনের নাম</label>
               <input id="newOptName" type="text" placeholder="যেমন: Evo Gun Vault / Weekly Lite / Pet Top Up" autocomplete="off" maxlength="60">
             </div>
-            <p class="new-opt-hint">এই নাম ও আইকন দিয়ে হোমপেজে নতুন অপশন কার্ড আসবে (Like Top Up-এর পরে, FF ID Checker-এর আগে)। নিচে এই অপশনের প্রথম প্যাকেজের নাম ও দাম দিয়ে “যোগ করুন” চাপলেই অপশনটা তৈরি হয়ে যাবে।</p>
+            <p class="new-opt-hint">এই নাম ও আইকন দিয়ে হোমপেজে নতুন অপশন কার্ড আসবে (FF ID Checker-এর আগে)। নিচে এই অপশনের প্রথম প্যাকেজের নাম ও দাম দিয়ে “যোগ করুন” চাপলেই অপশনটা তৈরি হয়ে যাবে।</p>
           </div>
           <div class="pkg-field">
             <label for="newPkgType">কেনার ধরন (Purchase Type)</label>
@@ -2749,7 +2714,88 @@
   var adminView = document.getElementById('adminView');
   var checkerView = document.getElementById('checkerView');
   var playerCardView = document.getElementById('playerCardView');
+
+  /* Browser / device Back button: every view (home section, product,
+     checker, player card, orders, admin) is one history entry, so Back
+     goes one page back at a time instead of leaving the site. The URL
+     itself never changes; the view is kept in history.state. Works the
+     same on mobile, PC and tab. */
+  var navCurrent = { view: 'home', section: 'home' };
+  var navRestoring = false;
+  var navProductGroup = '';
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  function navSame(a, b) {
+    return !!a && !!b && a.view === b.view &&
+      (a.section || '') === (b.section || '') && (a.group || '') === (b.group || '');
+  }
+  function navPush(state) {
+    if (navRestoring) { navCurrent = state; return; }
+    if (navSame(navCurrent, state)) return;
+    /* Remember where the page being left was scrolled to. */
+    try {
+      history.replaceState({ bd21: Object.assign({}, navCurrent, { scroll: window.scrollY || 0 }) }, '');
+    } catch (e) {}
+    navCurrent = state;
+    try { history.pushState({ bd21: state }, ''); } catch (e) {}
+  }
+  function showOnlyView(view) {
+    homeView.hidden = view !== 'home';
+    productView.hidden = view !== 'product';
+    ordersView.hidden = view !== 'orders';
+    adminView.hidden = view !== 'admin';
+    checkerView.hidden = view !== 'checker';
+    playerCardView.hidden = view !== 'playercard';
+    document.body.classList.toggle('in-product', view === 'product');
+  }
+  function restoreNav(state) {
+    if (!state || !state.view) state = { view: 'home', section: 'home' };
+    /* Close any overlay left open on the page we are leaving. */
+    ['authBackdrop', 'modalBackdrop', 'uidModal', 'menuPanel'].forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) n.hidden = true;
+    });
+    var menuWrapEl = document.getElementById('menuWrap');
+    if (menuWrapEl) menuWrapEl.classList.remove('open');
+    var menuBtnEl = document.getElementById('menuBtn');
+    if (menuBtnEl) menuBtnEl.setAttribute('aria-expanded', 'false');
+    /* Logged-out users never land back inside Orders / Admin. */
+    if (state.view === 'admin' && typeof isAdmin === 'function' && !isAdmin()) {
+      state = { view: 'home', section: 'home' };
+    }
+    if (state.view === 'orders' && typeof currentUser === 'function' && !currentUser()) {
+      state = { view: 'home', section: 'home' };
+    }
+    navCurrent = state;
+    if (state.view === 'product') {
+      var box = document.getElementById('productContent');
+      if (navProductGroup === state.group && box && box.children.length) {
+        showOnlyView('product'); /* form exactly as it was left */
+      } else {
+        navRestoring = true;
+        openProduct(75, state.group);
+        navRestoring = false;
+        if (productView.hidden) return; /* option gone: openProduct went home */
+      }
+    } else {
+      showOnlyView(state.view);
+    }
+    if (typeof state.scroll === 'number') {
+      window.scrollTo(0, state.scroll);
+    } else if (state.view === 'home' && state.section && state.section !== 'home') {
+      var t = document.getElementById(state.section);
+      if (t) t.scrollIntoView({ block: 'start' });
+      else window.scrollTo(0, 0);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('popstate', function (e) {
+    restoreNav(e.state && e.state.bd21);
+  });
+  try { history.replaceState({ bd21: navCurrent }, ''); } catch (e) {}
+
   function goHome(sectionId) {
+    navPush({ view: 'home', section: sectionId || 'home' });
     checkerView.hidden = true;
     playerCardView.hidden = true;
     productView.hidden = true;
@@ -2767,6 +2813,7 @@
     b.addEventListener('click', function () { goHome(b.getAttribute('data-nav')); });
   });
   function openChecker() {
+    navPush({ view: 'checker' });
     homeView.hidden = true;
     productView.hidden = true;
     ordersView.hidden = true;
@@ -2780,6 +2827,7 @@
     b.addEventListener('click', openChecker);
   });
   function openPlayerCard() {
+    navPush({ view: 'playercard' });
     homeView.hidden = true;
     productView.hidden = true;
     ordersView.hidden = true;
@@ -2918,60 +2966,29 @@
     refreshPayBox();
   }
 
-  /* Each homepage Free Fire option opens its own order page with only
-     that group's packages. Opened generically, Diamond is the default. */
-  var FF_GROUP_BY_PRODUCT = { 75: 'diamond', 105: 'membership', 127: 'levelup', 210: 'airdrop', 241: 'like' };
+  /* Shop options are only the Admin-created (new) options. The old
+     built-in Diamond / Membership / Level Up / Airdrop / Like options
+     were removed at the owner's request and are no longer offered. */
   function ffGroups() {
-    var rename = function (list, fn) {
-      return (list || []).map(function (pk) { return Object.assign({}, pk, { name: fn(pk.name) }); });
-    };
-    /* Admin-managed packages (Supabase) replace the hardcoded ones
-       group by group; without them the hardcoded list is used. */
-    var src = function (groupId, productId) {
-      if (livePacksByGroup) return livePacksByGroup[groupId] || [];
-      return PACKS[String(productId)] || [];
-    };
-    var ptype = function (groupId) {
-      return (typeof liveGroupTypes !== 'undefined' && liveGroupTypes && liveGroupTypes[groupId]) || 'uid';
-    };
-    return [
-      { id: 'diamond', productId: 75, productName: 'Free Fire Diamond Top Up',
-        title: '💎 Diamond Packages — ডায়মন্ড প্যাকেজ', purchaseType: ptype('diamond'),
-        packs: src('diamond', 75) },
-      { id: 'membership', productId: 105, productName: 'Free Fire Weekly / Monthly Membership',
-        title: '👑 Weekly / Monthly Membership — সাবস্ক্রিপশন', purchaseType: ptype('membership'),
-        packs: rename(src('membership', 105), function (n) {
-          return n.replace(/^Weekly x/, 'Weekly Membership x').replace(/^Monthly x/, 'Monthly Membership x');
-        }) },
-      { id: 'levelup', productId: 127, productName: 'Free Fire Level Up Pass',
-        title: '⭐ Level Up Pass', purchaseType: ptype('levelup'),
-        packs: rename(src('levelup', 127), function (n) {
-          return /^level up pass/i.test(n) ? n : 'Level Up Pass — ' + n;
-        }) },
-      { id: 'airdrop', productId: 210, productName: 'Free Fire Airdrop Top Up',
-        title: '🪂 Airdrop Top Up', purchaseType: ptype('airdrop'),
-        packs: src('airdrop', 210) },
-      { id: 'like', productId: 241, productName: 'Free Fire Like Top Up (BD Server)',
-        title: '❤️ Like Top Up (BD Server)', purchaseType: ptype('like'),
-        packs: src('like', 241) }
-    ].concat(liveCustomGroups.map(function (g) {
-      /* Admin-created option: same order page, only its own packages.
+    return liveCustomGroups.map(function (g) {
+      /* Admin-created option: its own order page, only its packages.
          productId 75 is just the page template (image / stock). */
       return { id: g.id, productId: 75, productName: g.name,
         title: g.icon + ' ' + g.name, icon: g.icon, custom: true, purchaseType: g.purchaseType || 'uid',
         packs: livePacksByGroup ? (livePacksByGroup[g.id] || []) : [] };
-    })).filter(function (g) { return g.packs.length; });
+    }).filter(function (g) { return g.packs.length; });
   }
   function openProduct(id, ffGroup) {
     var groups = ffGroups();
     var group = null;
     groups.forEach(function (g) { if (g.id === ffGroup) group = g; });
-    if (!group && FF_GROUP_BY_PRODUCT[id]) {
-      groups.forEach(function (g) { if (g.id === FF_GROUP_BY_PRODUCT[id]) group = g; });
-    }
-    if (!group && (id === 75 || !byId[id])) group = groups[0] || null;
-    var isGroupPage = !!group && (FF_GROUP_BY_PRODUCT[id] !== undefined || !!ffGroup);
-    var p = byId[isGroupPage ? group.productId : id];
+    /* Banner / footer / popup buttons that pointed at a removed
+       built-in option open the first new option instead; with no new
+       option loaded yet they go to the options section. */
+    if (!group) group = groups[0] || null;
+    if (!group) { goHome('sec-ffbd'); return; }
+    var isGroupPage = true;
+    var p = byId[group.productId];
     if (!p) return;
     if (isGroupPage) {
       var prices = group.packs.map(function (pk) { return pk.price; }).filter(function (v) { return v > 0; });
@@ -3325,6 +3342,8 @@
     });
     box.appendChild(stepTrx);
 
+    navProductGroup = group.id;
+    navPush({ view: 'product', group: group.id });
     homeView.hidden = true;
     ordersView.hidden = true;
     adminView.hidden = true;
@@ -5258,6 +5277,7 @@
       openAuth('login', 'আপনার অর্ডার দেখতে আগে লগইন করুন।', function () { openOrders(highlightOrderNo); });
       return;
     }
+    navPush({ view: 'orders' });
     homeView.hidden = true;
     productView.hidden = true;
     adminView.hidden = true;
@@ -5673,8 +5693,8 @@
         (group.purchaseType === 'idpass' ? ' • 🔐 ID + Password দিয়ে অর্ডার' : '');
       if (from && prices.length) from.textContent = taka(Math.min.apply(null, prices));
     });
-    /* New homepage cards for Admin-created options, placed after the
-       built-in options and before FF ID Checker / Player Card Maker. */
+    /* Homepage cards for Admin-created (new) options, placed before
+       FF ID Checker / Player Card Maker. */
     if (livePacksByGroup && liveCustomGroups.length) {
       var optionsBox = document.querySelector('.ff-options');
       var checkerCard = optionsBox ? optionsBox.querySelector('[data-open-checker]') : null;
@@ -5838,7 +5858,8 @@
     if (!sel || !fields) return;
     fields.hidden = sel.value !== '__new__';
   }
-  /* Add-package dropdown: built-ins + Admin-created options + create-new.
+  /* Add-package dropdown: Admin-created (new) options + create-new only
+     (the old built-in options were removed).
      Purchase Type select follows the chosen option's current type. */
   function refreshNewPkgGroupOptions() {
     var sel = document.getElementById('newPkgGroup');
@@ -5851,14 +5872,6 @@
       if (!seenDb[g.dbName]) { g.anyActive = true; customs.push(g); seenDb[g.dbName] = true; }
     });
     sel.textContent = '';
-    PKG_GROUPS.forEach(function (g) {
-      var type = liveGroupTypes[g.id] || 'uid';
-      var rows = (adminPackages || []).filter(function (r) { return pkgGroupId(r.group_name) === g.id; });
-      if (rows.length) type = parsePkgGroup(rows[0].group_name).purchaseType;
-      var o = el('option', '', g.title + (type === 'idpass' ? ' 🔐 ID+Password' : ''));
-      o.value = rows.length ? String(rows[0].group_name).trim() : g.dbName;
-      sel.appendChild(o);
-    });
     customs.forEach(function (g) {
       var o = el('option', '', g.icon + ' ' + g.name +
         (g.purchaseType === 'idpass' ? ' 🔐 ID+Password' : '') +
@@ -6045,7 +6058,7 @@
   function renderAdminPackages() {
     var box = document.getElementById('adminPackagesContent');
     var countEl = document.getElementById('adminPkgCount');
-    document.getElementById('pkgSeedCard').hidden = !(adminPackagesLoaded && !adminPackages.length);
+    document.getElementById('pkgSeedCard').hidden = true; /* Seeding would bring back the removed built-in options. */
     box.textContent = '';
     refreshNewPkgGroupOptions();
     if (!adminPackagesLoaded) { countEl.textContent = ''; return; }
@@ -6066,7 +6079,7 @@
           ? String(r.group_name || '').trim() === def.dbName
           : pkgGroupId(r.group_name) === def.id;
       }).slice().sort(function (a, b) { return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0); });
-      if (!rows.length && adminPackages.length) return;
+      if (!rows.length) return; /* Empty removed options stay out of Admin too; groups with packages remain manageable. */
       var section = el('section', 'pkg-group');
       var head = el('div', 'pkg-group-head');
       head.appendChild(el('h3', '', def.title));
@@ -6271,6 +6284,7 @@
 
   function openAdmin() {
     if (!isAdmin()) return;
+    navPush({ view: 'admin' });
     homeView.hidden = true;
     productView.hidden = true;
     ordersView.hidden = true;
@@ -6520,7 +6534,7 @@
       if (i > 0) params[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1));
     });
     if (!params.access_token) return false;
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
     fetch(SB_URL + '/auth/v1/user', {
       headers: { apikey: SB_KEY, Authorization: 'Bearer ' + params.access_token }
     }).then(parseRes).then(function (r) {
@@ -6659,8 +6673,9 @@
       menuPanel.appendChild(row);
     }
     menuItem('🏠', mt('হোম', 'Home'), 'BD21 Hasan Top Up', function () { goHome('home'); });
-    menuHead(mt('🛒 Shop — সব অপশন', '🛒 Shop — All Options'));
-    ffGroups().forEach(function (g) {
+    var shopGroups = ffGroups();
+    if (shopGroups.length) menuHead(mt('🛒 Shop — সব অপশন', '🛒 Shop — All Options'));
+    shopGroups.forEach(function (g) {
       var prices = g.packs.map(function (p) { return p.price; }).filter(function (v) { return v > 0; });
       var min = prices.length ? Math.min.apply(null, prices) : 0;
       var icon = g.icon || g.title.split(' ')[0];
