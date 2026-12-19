@@ -338,6 +338,27 @@
   .updated { margin: 0; color: #5a6374; font-size: 14px; }
   .updated.is-stale { color: #8a4b00; }
   .ghost-btn { min-height: 44px; padding: 8px 20px; color: #1c2230; background: #fff; border: 1px solid #8d96a6; border-radius: 8px; font-size: 15px; font-weight: 600; }
+  /* Full player data groups */
+  .full-nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 14px 2px; background: #fff; }
+  .full-nav button { min-height: 40px; padding: 7px 14px; border-radius: 999px; border: 1.5px solid #d3d8e2; background: #f3f5f9; color: #1c2230; font-size: 14px; font-weight: 700; font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .full-nav button:hover { border-color: #ffb400; background: #fff7e0; }
+  .info-grid > .group { scroll-margin-top: 92px; }
+  .rows dd.is-none { color: #8d96a6; font-weight: 500; }
+  .chips-label { margin: 12px 0 7px; color: #5a6374; font-size: 14px; font-weight: 600; }
+  .chips-label:first-of-type { margin-top: 2px; }
+  details.full-data { border-top: 1px solid #e2e5ec; background: #fff; }
+  details.full-data > summary { cursor: pointer; padding: 16px 14px; font-size: 16px; font-weight: 800; color: #0f1420; font-family: "Hind Siliguri", "Inter", sans-serif; list-style: none; }
+  details.full-data > summary::-webkit-details-marker { display: none; }
+  details.full-data > summary::after { content: " ▾"; color: #b8860b; }
+  details.full-data[open] > summary::after { content: " ▴"; }
+  details.full-data .full-rows { padding: 0 14px 16px; }
+  details.full-data .rows > div { padding: 7px 0; font-size: 14.5px; }
+  .card-foot-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  @container (min-width: 620px) {
+    .full-nav { padding: 16px 24px 4px; }
+    details.full-data > summary { padding: 18px 24px; }
+    details.full-data .full-rows { padding: 0 24px 18px; }
+  }
   @container (min-width: 620px) {
     .checker-form { padding: 24px; }
     .fields { display: flex; align-items: flex-end; }
@@ -957,7 +978,7 @@
           <form class="checker-form" id="checkerForm" novalidate>
             <div class="intro">
               <h3 class="checker-title">Free Fire UID Checker</h3>
-              <p class="checker-sub">Enter a UID to see the player name, level and region before you top up.</p>
+              <p class="checker-sub">UID দিন — নাম, লেভেল, র‍্যাংক, গিল্ড, পেট, আউটফিটসহ অ্যাকাউন্টের সব তথ্য (Full Data) দেখুন।</p>
             </div>
             <div class="search-area">
               <div class="modes" role="group" aria-label="Search type" id="modes">
@@ -986,7 +1007,7 @@
         <ol class="steps">
           <li><span><strong>Open Free Fire</strong> and tap your profile banner at the top-left of the lobby.</span></li>
           <li><span>Your <strong>UID</strong> is shown under your player name — tap the copy icon beside it.</span></li>
-          <li><span><strong>Paste the UID</strong> in the box above and press <strong>Find Player</strong> — the player name, level and region will show. Match the name with your account before you top up.</span></li>
+          <li><span><strong>Paste the UID</strong> in the box above and press <strong>Find Player</strong> — নাম, লেভেল, র‍্যাংক, গিল্ড, পেটসহ অ্যাকাউন্টের সব তথ্য দেখাবে। Match the name with your account before you top up.</span></li>
         </ol>
       </div>
     </section>
@@ -2067,7 +2088,8 @@
           region: String(pick('region_name', 'region') || ''),
           likes: pick('likes', 'like', 'liked'),
           guild: String(pick('guild_name') || ''),
-          signature: String(pick('signature', 'bio') || '')
+          signature: String(pick('signature', 'bio') || ''),
+          full: d
         };
       }, function (err) {
         clearTimer();
@@ -2172,6 +2194,395 @@
     card.appendChild(el('footer', 'card-foot', '', el('p', 'updated', ''), checkerAgainBtn()));
     showCheckerCard(card, heading);
   }
+  /* FF-FULL-DATA-START: grouped rendering of every field the API returns.
+     Curated Bengali groups first; anything not consumed falls into a generic
+     group, and the API's all_fields list is shown in full below, so no
+     returned data stays hidden. Pure data in/out (no DOM) for testability. */
+  var FF_LABELS = {
+    name: 'প্লেয়ারের নাম', nickname: 'প্লেয়ারের নাম', uid: 'UID', account_id: 'UID', id: 'ID',
+    level: 'লেভেল', exp: 'EXP (অভিজ্ঞতা পয়েন্ট)', region: 'রিজিয়ন কোড', region_name: 'রিজিয়ন (সার্ভার)',
+    region_flag: 'রিজিয়ন পতাকা', likes: 'লাইক', liked: 'লাইক', created_at: 'অ্যাকাউন্ট খোলার তারিখ',
+    create_at: 'অ্যাকাউন্ট খোলার তারিখ', last_login: 'শেষ লগইন', last_login_at: 'শেষ লগইন',
+    days_old: 'অ্যাকাউন্টের বয়স (দিন)', years_old: 'অ্যাকাউন্টের বয়স (বছর)', season_id: 'সিজন ID',
+    release_version: 'গেম ভার্সন (OB)', most_recent_ob: 'সর্বশেষ OB', account_type: 'অ্যাকাউন্ট টাইপ',
+    prime_level: 'প্রাইম লেভেল', title: 'টাইটেল ID', badge_id: 'ব্যাজ ID', badge_cnt: 'ব্যাজ সংখ্যা',
+    bp_badges: 'BP ব্যাজ সংখ্যা', avatar_id: 'অ্যাভাটার ID', banner_id: 'ব্যানার ID', banner_image: 'ব্যানার ছবি',
+    head_id: 'হেড ID', head_pic: 'হেড ID', pin_id: 'পিন ID', has_elite_pass: 'এলিট পাস',
+    booyah_pass: 'বুয়াহ পাস', fire_pass: 'ফায়ার পাস', celebrity_status: 'সেলিব্রিটি স্ট্যাটাস',
+    br_rank: 'BR র‍্যাংক', br_max_rank: 'BR সর্বোচ্চ র‍্যাংক', br_rank_point: 'BR র‍্যাংক পয়েন্ট',
+    br_points: 'BR পয়েন্ট', ranking_points: 'BR পয়েন্ট', rank: 'BR র‍্যাংক', max_rank: 'BR সর্বোচ্চ র‍্যাংক',
+    show_br_rank: 'BR র‍্যাংক দেখানো হয়', cs_rank: 'CS র‍্যাংক', cs_max_rank: 'CS সর্বোচ্চ র‍্যাংক',
+    cs_points: 'CS পয়েন্ট', cs_rank_point: 'CS র‍্যাংক পয়েন্ট', cs_ranking_points: 'CS পয়েন্ট',
+    cs_peak_points: 'CS পিক পয়েন্ট', peak_points: 'CS পিক পয়েন্ট', show_cs_rank: 'CS র‍্যাংক দেখানো হয়',
+    rank_show: 'র‍্যাংক শো সেটিং', show_rank: 'র‍্যাংক দেখানো হয়', current_rank: 'বর্তমান র‍্যাংক',
+    points: 'পয়েন্ট', tier: 'টিয়ার', hippo_rank: 'Hippo র‍্যাংক', hippo_ranking_points: 'Hippo পয়েন্ট',
+    guild_name: 'গিল্ডের নাম', guild_id: 'গিল্ড ID', guild_level: 'গিল্ড লেভেল',
+    guild_member: 'গিল্ড মেম্বার', guild_members: 'গিল্ড মেম্বার', member_count: 'গিল্ড মেম্বার',
+    guild_capacity: 'গিল্ড ক্যাপাসিটি', capacity: 'গিল্ড ক্যাপাসিটি', guild_owner_id: 'গিল্ড মালিকের UID',
+    owner_id: 'গিল্ড মালিকের UID', pet_name: 'পেটের নাম', pet_id: 'পেট ID', pet_level: 'পেট লেভেল',
+    pet_exp: 'পেট EXP', pet_skin_id: 'পেট স্কিন ID', skin_id: 'স্কিন ID',
+    pet_selected_skill_id: 'পেট স্কিল ID', skill_id: 'স্কিল ID', pet_type: 'পেট টাইপ', type: 'টাইপ',
+    pet_is_selected: 'পেট সিলেক্ট করা আছে', pet_equipped: 'পেট ইকুইপ করা আছে', is_selected: 'সিলেক্ট করা আছে',
+    signature: 'সিগনেচার (বায়ো)', gender: 'জেন্ডার', language: 'ভাষা', mode_prefer: 'পছন্দের মোড',
+    time_active: 'সক্রিয় থাকার সময়', credit_score: 'ক্রেডিট স্কোর', honor_score: 'অনার স্কোর',
+    diamond_cost: 'ডায়মন্ড কস্ট', rarity_tier: 'রেয়ারিটি টিয়ার', bdt: 'আনুমানিক মূল্য (BDT)',
+    usd: 'আনুমানিক মূল্য (USD)', equipped_outfit: 'ইকুইপ করা আউটফিট ID', outfits: 'আউটফিট ID',
+    outfit_count: 'আউটফিট সংখ্যা', equipped_weapon: 'ইকুইপ করা ওয়েপন স্কিন ID', weapons: 'ওয়েপন স্কিন ID',
+    weapon_count: 'ওয়েপন স্কিন সংখ্যা', weapon_skins: 'ওয়েপন স্কিন ID', weapon_skin_shows: 'ওয়েপন স্কিন ID',
+    equipped_skills: 'ইকুইপ করা স্কিল ID', skills: 'স্কিল ID',
+    equipped_avatar_id: 'ইকুইপ করা অ্যাভাটার ID', equipped_banner_id: 'ইকুইপ করা ব্যানার ID',
+    equipped_bp_id: 'ইকুইপ করা BP ID', bp_id: 'BP ID', equipped_bp_badges: 'ইকুইপ করা BP ব্যাজ',
+    equipped_animation_id: 'অ্যানিমেশন ID', animation_id: 'অ্যানিমেশন ID',
+    transform_animation_id: 'ট্রান্সফর্ম অ্যানিমেশন ID', equipped_gun_id: 'গান ID', gun_id: 'গান ID',
+    top_id: 'টপ ID', bottom_id: 'বটম ID', shoe_id: 'জুতার ID', mask_id: 'মাস্ক ID',
+    face_paint_id: 'ফেস পেইন্ট ID', fetched_at: 'তথ্য হালনাগাদ', last_updated: 'তথ্য হালনাগাদ',
+    total_fields_count: 'মোট তথ্যের সংখ্যা', source: 'তথ্যের উৎস'
+  };
+  function ffIsEmpty(v) {
+    return v === null || v === undefined || v === '' || v === 'None' || v === 'null' ||
+      v === 'undefined' || (Array.isArray(v) && v.length === 0);
+  }
+  function ffParseIds(v) {
+    if (Array.isArray(v)) return v.filter(function (x) { return !ffIsEmpty(x); });
+    if (typeof v === 'string') {
+      var m = v.match(/\d+/g);
+      return m && /^\s*\[.*\]\s*$/.test(v) ? m : [];
+    }
+    return [];
+  }
+  function ffFmtDate(v) {
+    var d = null;
+    if (typeof v === 'number' || /^\d{10,13}$/.test(String(v))) {
+      var n = Number(v);
+      d = new Date(n < 1e12 ? n * 1000 : n);
+    } else {
+      d = new Date(String(v).replace(' ', 'T').replace(/\s*UTC$/, 'Z'));
+    }
+    if (!d || isNaN(d.getTime())) return String(v);
+    return d.toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+  }
+  function ffFmtVal(key, v) {
+    if (ffIsEmpty(v)) return 'নেই';
+    if (typeof v === 'boolean') return v ? 'হ্যাঁ' : 'না';
+    var k = String(key || '').split('.').pop();
+    if (Array.isArray(v)) return v.join(', ');
+    if (typeof v === 'string' && /^\s*\[.*\]\s*$/.test(v)) return ffParseIds(v).join(', ');
+    if (/(^|_)(created_at|last_login|last_updated|fetched_at)$/.test(k) || /_at$/.test(k) ||
+        /^\d{4}-\d{2}-\d{2}[T ]/.test(String(v))) return ffFmtDate(v);
+    if (k === 'gender') return v === 'Female' ? 'মেয়ে (Female)' : v === 'Male' ? 'ছেলে (Male)' : String(v);
+    if (typeof v === 'number') {
+      if (/(^|_)(id|uid)$/.test(k) || k === 'title' || k === 'account_type') return String(v);
+      return v.toLocaleString('en-US');
+    }
+    return String(v);
+  }
+  function ffLabel(key) {
+    var k = String(key || '').split('.').pop();
+    if (FF_LABELS[k]) return FF_LABELS[k];
+    var leader = /^guild_leader_/.test(k) || /^leader_/.test(k);
+    var base = k.replace(/^guild_leader_/, '').replace(/^leader_/, '').replace(/^guild_/, 'guild_');
+    if (leader && FF_LABELS[base]) return 'ক্যাপ্টেনের ' + FF_LABELS[base].replace(/^গিল্ড /, '');
+    if (FF_LABELS[base]) return FF_LABELS[base];
+    return k.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2')
+      .replace(/\b\w/g, function (c) { return c.toUpperCase(); })
+      .replace(/\b(Br|Cs|Bp|Id|Uid|Exp|Ob)\b/g, function (w) { return w.toUpperCase(); });
+  }
+  function buildPlayerGroups(player, full) {
+    full = full || {};
+    var groups = [], consumed = {}, sigs = {};
+    function get(path) {
+      var cur = full, parts = path.split('.');
+      for (var i = 0; i < parts.length; i++) {
+        if (cur === null || typeof cur !== 'object') return undefined;
+        cur = cur[parts[i]];
+      }
+      return cur;
+    }
+    function grp(icon, title, short) {
+      var g = { icon: icon, title: title, short: short, rows: [], chipRows: [] };
+      groups.push(g);
+      return g;
+    }
+    function normKey(key) {
+      return String(key || '').split('.').pop().toLowerCase()
+        .replace(/^(guild_leader_|leader_|equipped_)/, '');
+    }
+    function row(g, label, key, value, opts) {
+      opts = opts || {};
+      if (key) consumed[key] = true;
+      (opts.also || []).forEach(function (p) { consumed[p] = true; });
+      if (ffIsEmpty(value)) {
+        if (opts.showNone) g.rows.push({ label: label, value: 'নেই', none: true });
+        return;
+      }
+      var text = opts.text !== undefined ? opts.text
+        : opts.bool ? ((value === true || value === 1 || value === '1') ? 'হ্যাঁ' : 'না')
+        : ffFmtVal(key, value);
+      g.rows.push({ label: label, value: text, none: false });
+      if (key) sigs[normKey(key) + '|' + String(value)] = true;
+    }
+    function chipRow(g, label, key, value, also) {
+      if (key) consumed[key] = true;
+      (also || []).forEach(function (p) { consumed[p] = true; });
+      var ids = ffParseIds(value);
+      if (ids.length) g.chipRows.push({ label: label + ' (' + ids.length + 'টি)', items: ids.map(String) });
+    }
+    var rawData = {};
+    try { rawData = typeof full.raw_data === 'string' ? JSON.parse(full.raw_data) : (full.raw_data || {}); } catch (e) { rawData = {}; }
+
+    /* Account */
+    var gAcc = grp('👤', 'অ্যাকাউন্টের তথ্য', '👤 অ্যাকাউন্ট');
+    row(gAcc, 'প্লেয়ারের নাম', 'name', get('name') || player.name);
+    row(gAcc, 'UID', 'uid', get('uid') || player.uid);
+    row(gAcc, 'লেভেল', 'level', get('level'));
+    row(gAcc, 'EXP (অভিজ্ঞতা পয়েন্ট)', 'exp', get('exp'));
+    var regionText = [get('region_flag'), get('region_name') || player.region,
+      get('region') ? '(' + get('region') + ')' : ''].filter(Boolean).join(' ');
+    row(gAcc, 'রিজিয়ন (সার্ভার)', 'region_name', get('region_name') || player.region,
+      { text: regionText, also: ['region', 'region_flag'] });
+    row(gAcc, 'লাইক', 'likes', get('likes'));
+    row(gAcc, 'অ্যাকাউন্ট খোলার তারিখ', 'created_at', get('created_at'));
+    if (!ffIsEmpty(get('days_old'))) {
+      row(gAcc, 'অ্যাকাউন্টের বয়স', 'days_old', get('days_old'), {
+        text: Number(get('days_old')).toLocaleString('en-US') + ' দিন' +
+          (!ffIsEmpty(get('years_old')) ? ' (প্রায় ' + get('years_old') + ' বছর)' : ''),
+        also: ['years_old']
+      });
+    }
+    var lastLogin = get('last_login'), lastText;
+    if (!ffIsEmpty(lastLogin)) {
+      var diffMs = Date.now() - new Date(String(lastLogin).replace(' ', 'T').replace(/\s*UTC$/, 'Z')).getTime();
+      var diffDays = Math.floor(diffMs / 86400000), diffHours = Math.floor(diffMs / 3600000);
+      lastText = ffFmtDate(lastLogin) + (diffDays >= 1 ? ' (' + diffDays + ' দিন আগে)'
+        : diffHours >= 1 ? ' (' + diffHours + ' ঘণ্টা আগে)' : diffMs >= 0 ? ' (আজ)' : '');
+    }
+    row(gAcc, 'শেষ লগইন', 'last_login', lastLogin, { text: lastText });
+    row(gAcc, 'সিজন ID', 'season_id', get('season_id'));
+    row(gAcc, 'গেম ভার্সন (OB)', 'release_version', get('release_version') || get('most_recent_ob'),
+      { also: ['most_recent_ob'] });
+    row(gAcc, 'অ্যাকাউন্ট টাইপ', 'account_type', get('account_type'));
+    row(gAcc, 'প্রাইম লেভেল', 'prime_level', get('prime_level'), { showNone: true });
+    row(gAcc, 'টাইটেল ID', 'title', get('title'), { showNone: true });
+    row(gAcc, 'ব্যাজ ID', 'badge_id', get('badge_id'));
+    row(gAcc, 'BP ব্যাজ সংখ্যা', 'bp_badges', get('bp_badges'));
+    row(gAcc, 'অ্যাভাটার ID', 'avatar_id', get('avatar_id'));
+    row(gAcc, 'ব্যানার ID', 'banner_id', get('banner_id'));
+    row(gAcc, 'এলিট / বুয়াহ পাস', 'has_elite_pass',
+      get('has_elite_pass') || get('booyah_pass') || get('fire_pass'),
+      { showNone: true, also: ['booyah_pass', 'fire_pass'] });
+    row(gAcc, 'সেলিব্রিটি স্ট্যাটাস', 'celebrity_status', get('celebrity_status'));
+
+    /* Rank */
+    var gRank = grp('🏆', 'র‍্যাংক (BR + CS)', '🏆 র‍্যাংক');
+    row(gRank, 'BR টিয়ার', 'battle_royale.tier', get('battle_royale.tier'));
+    row(gRank, 'BR র‍্যাংক', 'br_rank', get('br_rank'), { also: ['battle_royale.current_rank'] });
+    row(gRank, 'BR সর্বোচ্চ র‍্যাংক', 'br_max_rank', get('br_max_rank'), { also: ['battle_royale.max_rank'] });
+    row(gRank, 'BR র‍্যাংক পয়েন্ট', 'br_rank_point', get('br_rank_point'), { also: ['battle_royale.points'] });
+    row(gRank, 'BR র‍্যাংক দেখানো হয়', 'show_br_rank', get('show_br_rank'),
+      { bool: true, also: ['battle_royale.show_rank'] });
+    row(gRank, 'CS টিয়ার', 'clash_squad.tier', get('clash_squad.tier'));
+    row(gRank, 'CS র‍্যাংক', 'cs_rank', get('cs_rank'), { also: ['clash_squad.current_rank'] });
+    row(gRank, 'CS সর্বোচ্চ র‍্যাংক', 'cs_max_rank', get('cs_max_rank'), { also: ['clash_squad.max_rank'] });
+    row(gRank, 'CS পয়েন্ট', 'cs_points', get('cs_points'), { also: ['cs_rank_point', 'clash_squad.points'] });
+    row(gRank, 'CS পিক পয়েন্ট', 'cs_peak_points', get('cs_peak_points'),
+      { showNone: true, also: ['clash_squad.peak_points'] });
+    row(gRank, 'CS র‍্যাংক দেখানো হয়', 'show_cs_rank', get('show_cs_rank'),
+      { bool: true, also: ['clash_squad.show_rank'] });
+    var owner = rawData.GuildOwnerInfo || {};
+    row(gRank, 'Hippo র‍্যাংক', 'raw_hippo_rank', owner.hippoRank);
+    row(gRank, 'Hippo পয়েন্ট', 'raw_hippo_points', owner.hippoRankingPoints);
+
+    /* Guild + captain */
+    var gGuild = grp('🛡️', 'গিল্ড ও ক্যাপ্টেন', '🛡️ গিল্ড');
+    if (ffIsEmpty(get('guild_name'))) {
+      row(gGuild, 'গিল্ড', 'guild_name', null, { showNone: true, text: undefined });
+      gGuild.rows[gGuild.rows.length - 1].value = 'নেই (কোনো গিল্ডে যোগ দেননি)';
+    } else {
+      row(gGuild, 'গিল্ডের নাম', 'guild_name', get('guild_name'), { also: ['guild.name'] });
+      row(gGuild, 'গিল্ড ID', 'guild_id', get('guild_id'), { also: ['guild.id'] });
+      row(gGuild, 'গিল্ড লেভেল', 'guild_level', get('guild_level'), { also: ['guild.level'] });
+      var members = get('guild_members') || get('guild_member') || get('guild.member_count');
+      var capacity = get('guild_capacity') || get('guild.capacity');
+      row(gGuild, 'গিল্ড মেম্বার', 'guild_members', members, {
+        text: ffIsEmpty(members) ? undefined
+          : Number(members).toLocaleString('en-US') + (!ffIsEmpty(capacity) ? ' / ' + capacity + ' জন' : ' জন'),
+        also: ['guild_member', 'guild_capacity', 'guild.member_count', 'guild.capacity']
+      });
+      row(gGuild, 'গিল্ড মালিকের UID', 'guild_owner_id', get('guild_owner_id'), { also: ['guild.owner_id'] });
+      row(gGuild, 'ক্যাপ্টেনের নাম', 'guild_leader_name', get('guild_leader_name'), { also: ['guild.leader_name'] });
+      row(gGuild, 'ক্যাপ্টেনের UID', 'guild_leader_uid', get('guild_leader_uid'), { also: ['guild.leader_uid'] });
+      row(gGuild, 'ক্যাপ্টেনের লেভেল', 'guild_leader_level', get('guild_leader_level'), { also: ['guild.leader_level'] });
+      row(gGuild, 'ক্যাপ্টেনের লাইক', 'guild_leader_likes', get('guild_leader_likes'), { also: ['guild.leader_likes'] });
+      row(gGuild, 'ক্যাপ্টেনের EXP', 'guild_leader_exp', get('guild_leader_exp'), { also: ['guild.leader_exp'] });
+      row(gGuild, 'ক্যাপ্টেনের রিজিয়ন', 'guild_leader_region', get('guild_leader_region'), { also: ['guild.leader_region'] });
+      row(gGuild, 'ক্যাপ্টেনের শেষ লগইন', 'guild_leader_last_login', get('guild_leader_last_login'),
+        { also: ['guild.leader_last_login'] });
+      row(gGuild, 'ক্যাপ্টেনের অ্যাকাউন্ট খোলার তারিখ', 'guild_leader_created_at',
+        get('guild_leader_created_at'), { also: ['guild.leader_created_at'] });
+      row(gGuild, 'ক্যাপ্টেনের BR র‍্যাংক', 'guild_leader_br_rank', get('guild_leader_br_rank'),
+        { also: ['guild.leader_br_rank'] });
+      row(gGuild, 'ক্যাপ্টেনের BR সর্বোচ্চ র‍্যাংক', 'guild_leader_br_max_rank',
+        get('guild_leader_br_max_rank'), { also: ['guild.leader_br_max_rank'] });
+      row(gGuild, 'ক্যাপ্টেনের BR পয়েন্ট', 'guild_leader_br_points', get('guild_leader_br_points'),
+        { also: ['guild.leader_br_points'] });
+      row(gGuild, 'ক্যাপ্টেনের CS র‍্যাংক', 'guild_leader_cs_rank', get('guild_leader_cs_rank'),
+        { also: ['guild.leader_cs_rank'] });
+      row(gGuild, 'ক্যাপ্টেনের CS সর্বোচ্চ র‍্যাংক', 'guild_leader_cs_max_rank',
+        get('guild_leader_cs_max_rank'), { also: ['guild.leader_cs_max_rank'] });
+      row(gGuild, 'ক্যাপ্টেনের CS পয়েন্ট', 'guild_leader_cs_points', get('guild_leader_cs_points'),
+        { also: ['guild.leader_cs_points'] });
+      row(gGuild, 'ক্যাপ্টেনের টাইটেল ID', 'guild_leader_title', get('guild_leader_title'));
+      row(gGuild, 'ক্যাপ্টেনের সিজন ID', 'guild_leader_season_id', get('guild_leader_season_id'));
+      row(gGuild, 'ক্যাপ্টেনের গেম ভার্সন (OB)', 'guild_leader_release_version', get('guild_leader_release_version'));
+      row(gGuild, 'ক্যাপ্টেনের ব্যাজ ID', 'guild_leader_badge_id', get('guild_leader_badge_id'),
+        { also: ['guild.leader_badge_id'] });
+      row(gGuild, 'ক্যাপ্টেনের BP ব্যাজ সংখ্যা', 'guild_leader_bp_badges', get('guild_leader_bp_badges'));
+      row(gGuild, 'ক্যাপ্টেনের অ্যাভাটার ID', 'guild_leader_avatar_id', get('guild_leader_avatar_id'),
+        { also: ['guild.leader_avatar_id'] });
+      row(gGuild, 'ক্যাপ্টেনের ব্যানার ID', 'guild_leader_banner_id', get('guild_leader_banner_id'),
+        { also: ['guild.leader_banner_id'] });
+      row(gGuild, 'ক্যাপ্টেনের পিন ID', 'guild_leader_pin_id', get('guild_leader_pin_id'),
+        { also: ['guild.leader_pin_id'] });
+      row(gGuild, 'ক্যাপ্টেনের এলিট পাস', 'guild_leader_has_elite_pass',
+        get('guild_leader_has_elite_pass'), { bool: true, also: ['guild.leader_has_elite_pass'] });
+      chipRow(gGuild, 'ক্যাপ্টেনের ওয়েপন স্কিন ID', 'guild_leader_weapon_skins',
+        get('guild_leader_weapon_skins'), ['guild.leader_weapon_skins']);
+    }
+
+    /* Pet */
+    var gPet = grp('🐾', 'পেট (Pet)', '🐾 পেট');
+    if (ffIsEmpty(get('pet_id')) && ffIsEmpty(get('pet_level')) && ffIsEmpty(get('pet.name'))) {
+      row(gPet, 'পেট', 'pet_id', null, { showNone: true });
+      gPet.rows[gPet.rows.length - 1].value = 'নেই (পেট সিলেক্ট করা নেই)';
+    } else {
+      row(gPet, 'পেটের নাম', 'pet_name', get('pet_name') || get('pet.name'),
+        { showNone: true, also: ['pet.name'] });
+      row(gPet, 'পেট ID', 'pet_id', get('pet_id'), { also: ['pet.id'] });
+      row(gPet, 'পেট লেভেল', 'pet_level', get('pet_level'), { also: ['pet.level'] });
+      row(gPet, 'পেট EXP', 'pet_exp', get('pet_exp'), { also: ['pet.exp'] });
+      row(gPet, 'পেট স্কিন ID', 'pet_skin_id', get('pet_skin_id'), { also: ['pet.skin_id'] });
+      row(gPet, 'পেট স্কিল ID', 'pet_selected_skill_id', get('pet_selected_skill_id'),
+        { also: ['pet.skill_id'] });
+      row(gPet, 'পেট টাইপ', 'pet_type', get('pet_type') || get('pet.type'),
+        { showNone: true, also: ['pet.type'] });
+      row(gPet, 'পেট সিলেক্ট করা আছে', 'pet_is_selected',
+        get('pet_is_selected') !== undefined ? get('pet_is_selected') : get('pet.is_selected'),
+        { bool: true, also: ['pet_equipped', 'pet.is_selected'] });
+    }
+
+    /* Social */
+    var gSocial = grp('💬', 'সোশ্যাল তথ্য', '💬 সোশ্যাল');
+    row(gSocial, 'সিগনেচার (বায়ো)', 'signature', get('signature'), { showNone: true });
+    row(gSocial, 'জেন্ডার', 'gender', get('gender'), { showNone: true });
+    row(gSocial, 'ভাষা', 'language', get('language'), { showNone: true });
+    row(gSocial, 'পছন্দের মোড', 'mode_prefer', get('mode_prefer'), { showNone: true });
+    row(gSocial, 'সক্রিয় থাকার সময়', 'time_active', get('time_active'), { showNone: true });
+    row(gSocial, 'র‍্যাংক শো সেটিং', 'rank_show', get('rank_show'));
+    if (owner.accountPrefers && owner.accountPrefers.showTitle !== undefined) {
+      row(gSocial, 'টাইটেল দেখানো হয়', 'raw_show_title', owner.accountPrefers.showTitle, { bool: true });
+    }
+
+    /* Credit / valuation */
+    var gCredit = grp('⭐', 'ক্রেডিট স্কোর ও মূল্য', '⭐ ক্রেডিট');
+    row(gCredit, 'ক্রেডিট স্কোর', 'credit_score', get('credit_score'));
+    row(gCredit, 'অনার স্কোর', 'honor_score', get('honor_score'));
+    row(gCredit, 'ডায়মন্ড কস্ট', 'diamond_cost', get('diamond_cost'),
+      { text: ffIsEmpty(get('diamond_cost')) ? undefined : ffFmtVal('diamond_cost', get('diamond_cost')) + ' 💎' });
+    var creditInfo = rawData.CreditScoreInfo || {};
+    if (!ffIsEmpty(creditInfo.periodicSummaryEndTime)) {
+      row(gCredit, 'ক্রেডিট স্কোর পিরিয়ড শেষ', 'raw_credit_end',
+        creditInfo.periodicSummaryEndTime, { text: ffFmtDate(creditInfo.periodicSummaryEndTime) });
+    }
+    row(gCredit, 'রেয়ারিটি টিয়ার', 'valuation.rarity_tier', get('valuation.rarity_tier'));
+    row(gCredit, 'আনুমানিক অ্যাকাউন্ট মূল্য (BDT)', 'valuation.bdt', get('valuation.bdt'));
+    row(gCredit, 'আনুমানিক অ্যাকাউন্ট মূল্য (USD)', 'valuation.usd', get('valuation.usd'));
+
+    /* Equipped items */
+    var gEq = grp('🎒', 'ইকুইপ করা আইটেম (আউটফিট / স্কিন / স্কিল)', '🎒 আইটেম');
+    chipRow(gEq, 'আউটফিট ID', 'equipped_outfit', get('equipped_outfit') || get('equipment.outfits'),
+      ['equipment.outfits']);
+    chipRow(gEq, 'ওয়েপন স্কিন ID', 'equipped_weapon', get('equipped_weapon') || get('equipment.weapons'),
+      ['equipment.weapons']);
+    chipRow(gEq, 'স্কিল ID', 'equipped_skills', get('equipped_skills') || get('equipment.skills'),
+      ['equipment.skills']);
+    row(gEq, 'আউটফিট সংখ্যা', 'equipment.outfit_count', get('equipment.outfit_count'));
+    row(gEq, 'ওয়েপন স্কিন সংখ্যা', 'equipment.weapon_count', get('equipment.weapon_count'));
+    row(gEq, 'ইকুইপ করা অ্যাভাটার ID', 'equipped_avatar_id', get('equipped_avatar_id'),
+      { also: ['equipment.avatar_id'] });
+    row(gEq, 'ইকুইপ করা ব্যানার ID', 'equipped_banner_id', get('equipped_banner_id'),
+      { also: ['equipment.banner_id'] });
+    row(gEq, 'ইকুইপ করা BP ID', 'equipped_bp_id', get('equipped_bp_id'), { also: ['equipment.bp_id'] });
+    row(gEq, 'ইকুইপ করা BP ব্যাজ', 'equipped_bp_badges', get('equipped_bp_badges'),
+      { also: ['equipment.bp_badges'] });
+    row(gEq, 'হেড ID', 'head_id', get('head_id'), { also: ['equipment.head_id'] });
+    row(gEq, 'টপ ID', 'top_id', get('top_id'), { also: ['equipment.top_id'] });
+    row(gEq, 'বটম ID', 'bottom_id', get('bottom_id'), { also: ['equipment.bottom_id'] });
+    row(gEq, 'জুতার ID', 'shoe_id', get('shoe_id'), { also: ['equipment.shoe_id'] });
+    row(gEq, 'মাস্ক ID', 'mask_id', get('mask_id'), { also: ['equipment.mask_id'] });
+    row(gEq, 'ফেস পেইন্ট ID', 'face_paint_id', get('face_paint_id'), { also: ['equipment.face_paint_id'] });
+    row(gEq, 'পিন ID', 'pin_id', get('pin_id'), { also: ['equipment.pin_id'] });
+    row(gEq, 'অ্যানিমেশন ID', 'equipped_animation_id', get('equipped_animation_id'),
+      { also: ['equipment.animation_id'] });
+    row(gEq, 'ট্রান্সফর্ম অ্যানিমেশন ID', 'transform_animation_id', get('transform_animation_id'),
+      { also: ['equipment.transform_animation_id'] });
+    row(gEq, 'গান ID', 'equipped_gun_id', get('equipped_gun_id'), { also: ['equipment.gun_id'] });
+    row(gEq, 'ব্যানার ছবি', 'banner_image', get('banner_image'));
+
+    /* Generic remainder: every other field the API sent */
+    var skipTop = { all_fields: 1, player: 1, raw: 1, raw_data: 1, success: 1, cached: 1,
+      source: 1, fromDatabase: 1, total_fields_count: 1, fetched_at: 1, last_updated: 1 };
+    var genericRows = [];
+    (function walk(obj, prefix) {
+      Object.keys(obj || {}).forEach(function (k) {
+        var path = prefix ? prefix + '.' + k : k;
+        if (consumed[path] || (!prefix && skipTop[k])) return;
+        var v = obj[k];
+        if (v !== null && typeof v === 'object' && !Array.isArray(v)) { walk(v, path); return; }
+        if (ffIsEmpty(v)) return;
+        if (Array.isArray(v) && v.some(function (x) { return x !== null && typeof x === 'object'; })) return;
+        if (sigs[normKey(k) + '|' + String(v)]) return;
+        sigs[normKey(k) + '|' + String(v)] = true;
+        genericRows.push({ label: ffLabel(k), value: ffFmtVal(k, v), none: false });
+      });
+    })(full, '');
+    if (genericRows.length) {
+      var gMore = grp('📂', 'আরো তথ্য', '📂 আরো তথ্য');
+      gMore.rows = genericRows;
+    }
+    groups = groups.filter(function (g) { return g.rows.length || g.chipRows.length; });
+
+    /* The API's own all_fields list, complete */
+    var allRows = [];
+    if (Array.isArray(full.all_fields) && full.all_fields.length) {
+      full.all_fields.forEach(function (f) {
+        if (!f || !f.key) return;
+        var v = ffIsEmpty(f.value) && !ffIsEmpty(full[f.key]) ? full[f.key] : f.value;
+        allRows.push({ label: ffLabel(f.key) || f.label || f.key,
+          value: ffFmtVal(f.key, v), none: ffIsEmpty(v) });
+      });
+    } else {
+      Object.keys(full).forEach(function (k) {
+        if (skipTop[k] || (full[k] !== null && typeof full[k] === 'object')) return;
+        allRows.push({ label: ffLabel(k), value: ffFmtVal(k, full[k]), none: ffIsEmpty(full[k]) });
+      });
+    }
+
+    var lines = ['Free Fire অ্যাকাউন্টের তথ্য — ' + player.name + ' (UID: ' + player.uid + ')'];
+    groups.forEach(function (g) {
+      lines.push('', g.icon + ' ' + g.title);
+      g.rows.forEach(function (r) { lines.push(r.label + ': ' + r.value); });
+      g.chipRows.forEach(function (c) { lines.push(c.label + ': ' + c.items.join(', ')); });
+    });
+    return {
+      groups: groups,
+      allRows: allRows,
+      updatedText: ffIsEmpty(get('fetched_at') || get('last_updated')) ? ''
+        : ffFmtDate(get('fetched_at') || get('last_updated')),
+      copyText: lines.join('\n')
+    };
+  }
+  /* FF-FULL-DATA-END */
+
   function showPlayerCard(player) {
     var heading = el('h3', 'player-name', player.name);
     heading.tabIndex = -1;
@@ -2202,9 +2613,74 @@
       head.appendChild(el('div', 'level-box', '', document.createTextNode('Level'), el('strong', '', String(player.level))));
     }
     var card = el('article', 'card', '', head);
+    /* Full data: grouped sections + jump chips + complete field list */
+    var fullData = buildPlayerGroups(player, player.full || {});
+    if (fullData.groups.length) {
+      var groupEls = [];
+      var nav = el('nav', 'full-nav');
+      nav.setAttribute('aria-label', 'অ্যাকাউন্টের তথ্যের অংশসমূহ');
+      fullData.groups.forEach(function (g, i) {
+        var chip = el('button', '', g.short);
+        chip.type = 'button';
+        chip.addEventListener('click', function () {
+          if (groupEls[i]) groupEls[i].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        });
+        nav.appendChild(chip);
+      });
+      if (fullData.allRows.length) {
+        var allChip = el('button', '', '📋 সব ডাটা');
+        allChip.type = 'button';
+        allChip.addEventListener('click', function () {
+          var det = card.querySelector('details.full-data');
+          if (det) { det.open = true; det.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
+        });
+        nav.appendChild(allChip);
+      }
+      card.appendChild(nav);
+      var infoGrid = el('div', 'info-grid');
+      fullData.groups.forEach(function (g) {
+        var sec = el('section', 'group', '', el('h4', '', g.icon + ' ' + g.title));
+        if (g.rows.length) {
+          var dl = el('dl', 'rows');
+          g.rows.forEach(function (r) {
+            dl.appendChild(el('div', '', '', el('dt', '', r.label),
+              el('dd', r.none ? 'is-none' : '', r.value)));
+          });
+          sec.appendChild(dl);
+        }
+        g.chipRows.forEach(function (c) {
+          sec.appendChild(el('p', 'chips-label', c.label));
+          var ul = el('ul', 'chips');
+          c.items.forEach(function (item) { ul.appendChild(el('li', '', item)); });
+          sec.appendChild(ul);
+        });
+        groupEls.push(sec);
+        infoGrid.appendChild(sec);
+      });
+      card.appendChild(infoGrid);
+    }
+    if (fullData.allRows.length) {
+      var details = el('details', 'full-data');
+      details.appendChild(el('summary', '',
+        '📋 সব ডাটা একসাথে দেখুন (Full Data — ' + fullData.allRows.length + 'টি তথ্য)'));
+      var allDl = el('dl', 'rows full-rows');
+      fullData.allRows.forEach(function (r) {
+        allDl.appendChild(el('div', '', '', el('dt', '', r.label),
+          el('dd', r.none ? 'is-none' : '', r.value)));
+      });
+      details.appendChild(allDl);
+      card.appendChild(details);
+    }
+    var copyAllBtn = el('button', 'ghost-btn', '📋 সব তথ্য কপি করুন');
+    copyAllBtn.type = 'button';
+    copyAllBtn.addEventListener('click', function () {
+      copyText(fullData.copyText, copyAllBtn, '✓ কপি হয়েছে');
+      setTimeout(function () { copyAllBtn.textContent = '📋 সব তথ্য কপি করুন'; }, 2500);
+    });
     card.appendChild(el('footer', 'card-foot', '',
-      el('p', 'updated', '✓ নামটি আপনার অ্যাকাউন্টের সাথে মিললে এই UID-তেই টপ-আপ করুন।'),
-      checkerAgainBtn()));
+      el('p', 'updated', (fullData.updatedText ? 'তথ্য হালনাগাদ: ' + fullData.updatedText + ' · ' : '') +
+        '✓ নামটি আপনার অ্যাকাউন্টের সাথে মিললে এই UID-তেই টপ-আপ করুন।'),
+      el('div', 'card-foot-actions', '', copyAllBtn, checkerAgainBtn())));
     showCheckerCard(card, heading);
   }
 
