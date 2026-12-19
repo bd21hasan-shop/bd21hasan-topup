@@ -202,6 +202,7 @@
   .ff-option:hover { border-color: var(--accent); transform: translateY(-3px); }
   .ff-option.wide { grid-column: span 3; }
   .ff-option.third { grid-column: span 2; }
+  .ff-option.full { grid-column: span 6; }
   .ff-option .opt-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
   .ff-option .opt-icon {
     display: grid; place-items: center; width: 52px; height: 52px; flex: 0 0 auto;
@@ -227,7 +228,8 @@
   .ff-option[data-ff-group="levelup"] { --accent: #c084fc; --accent-soft: rgba(192,132,252,.16); }
   .ff-option[data-ff-group="airdrop"] { --accent: #2ee6a8; --accent-soft: rgba(46,230,168,.14); }
   .ff-option[data-ff-group="like"] { --accent: #ff5a7a; --accent-soft: rgba(255,90,122,.15); }
-  .ff-option[data-ff-group="like"] .opt-go, .ff-option[data-ff-group="levelup"] .opt-go { color: #fff; }
+  .ff-option[data-ff-group="checker"] { --accent: #a855f7; --accent-soft: rgba(168,85,247,.16); }
+  .ff-option[data-ff-group="like"] .opt-go, .ff-option[data-ff-group="levelup"] .opt-go, .ff-option[data-ff-group="checker"] .opt-go { color: #fff; }
   .pack-panel { animation: packIn .25s ease; }
   @keyframes packIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @media (max-width: 767px) {
@@ -235,7 +237,8 @@
     .ff-option { padding: 15px; border-radius: 16px; }
     .ff-option.wide { grid-column: span 2; }
     .ff-option.third { grid-column: span 1; }
-    .ff-option.third:last-child { grid-column: span 2; }
+    .ff-option.third[data-ff-group="like"] { grid-column: span 2; }
+    .ff-option.full { grid-column: span 2; }
     .ff-option .opt-icon { width: 46px; height: 46px; font-size: 24px; border-radius: 13px; }
     .ff-option h3 { font-size: 18px; }
     .ff-option.third h3 { font-size: 16.5px; }
@@ -1086,6 +1089,12 @@
           <h3>Like Top Up (BD Server)</h3>
           <p class="opt-sub">100 Like মাত্র ৳15 থেকে</p>
           <span class="opt-foot"><span class="opt-from">From <strong>৳15</strong></span><span class="opt-go">দেখুন →</span></span>
+        </button>
+        <button class="ff-option full" type="button" data-open-checker data-ff-group="checker" aria-label="FF ID Checker — UID দিয়ে প্লেয়ারের তথ্য চেক করুন">
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">🔍</span><span class="opt-count">Free Tool</span></span>
+          <h3>FF ID Checker</h3>
+          <p class="opt-sub">UID দিয়ে প্লেয়ারের নাম, লেভেল, র‍্যাংক ও গিল্ড চেক করুন — টপ-আপের আগে সঠিক অ্যাকাউন্ট মিলিয়ে নিন।</p>
+          <span class="opt-foot"><span class="opt-from"><strong>Free</strong></span><span class="opt-go">UID চেক করুন →</span></span>
         </button>
       </div>
     </section>
@@ -3749,6 +3758,7 @@
      restored when no live packages exist. */
   var homeOptionOriginals = {};
   document.querySelectorAll('.ff-option').forEach(function (card) {
+    if (card.hasAttribute('data-open-checker')) return;
     var gid = card.getAttribute('data-ff-group');
     var count = card.querySelector('.opt-count');
     var sub = card.querySelector('.opt-sub');
@@ -3763,6 +3773,7 @@
     var byGroup = {};
     ffGroups().forEach(function (g) { byGroup[g.id] = g; });
     document.querySelectorAll('.ff-option').forEach(function (card) {
+      if (card.hasAttribute('data-open-checker')) { card.hidden = false; return; }
       var gid = card.getAttribute('data-ff-group');
       var count = card.querySelector('.opt-count');
       var sub = card.querySelector('.opt-sub');
