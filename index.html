@@ -2123,6 +2123,47 @@
     .fft-submit, .pc-submit, .fft-trust > div, .fft-how-card, .pc-bg-btn, .pc-style-btn { transition: none; }
     .fft-submit:hover, .pc-submit:hover, .fft-trust > div:hover, .fft-how-card:hover, .pc-style-btn:hover { transform: none; }
   }
+
+  /* ============================================================
+     Search products: full-width bar directly under the logo row
+     (owner asked: logo-r niche search product option).
+     Row 1 = logo + nav/tools, row 2 = search, then nav row on
+     tablet/phone. Hidden on the product/order page as before.
+     ============================================================ */
+  .header-inner { flex-wrap: wrap; }
+  .header-inner > .searchbox {
+    order: 2; flex: 1 1 100%; width: 100%; min-width: 0; position: relative;
+  }
+  .header-inner > .searchbox .header-search {
+    width: 100%; height: 48px; padding: 0 18px; gap: 10px;
+    border-radius: 999px; border: 1.5px solid #3a2a78;
+    background: #171d2e; box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .header-inner > .searchbox .header-search:focus-within {
+    border-color: #ffb400; box-shadow: 0 0 0 3px rgba(255,180,0,.22);
+  }
+  .header-inner > .searchbox .header-search svg { flex: 0 0 auto; color: #ffb400; }
+  .header-inner > .searchbox .header-search input { font-size: 15.5px; min-height: 40px; }
+  .header-inner > .searchbox .search-results {
+    top: calc(100% + 8px); left: 0; right: auto;
+    width: min(560px, 100%); z-index: 95;
+  }
+  body.light .header-inner > .searchbox .header-search { border-color: #d9cffb; }
+  body.light .header-inner > .searchbox .header-search:focus-within { border-color: #ffb400; }
+  body.in-product .header-inner > .searchbox { display: none; }
+  /* Taller sticky header now: keep anchored sections clear of it */
+  section.block { scroll-margin-top: 158px; }
+  @media (max-width: 1280px) { section.block { scroll-margin-top: 208px; } }
+  @media (max-width: 767px) {
+    /* Phone grid: logo + tools row 1, search row 2 (right under the
+       logo), nav row 3 — search is never above the logo again. */
+    .header-inner > .searchbox { grid-column: 1 / -1; grid-row: 2; }
+    .header-inner .main-nav { grid-column: 1 / -1; grid-row: 3; }
+    .header-inner > .searchbox .header-search { height: 46px; padding: 0 15px; }
+    .header-inner > .searchbox .header-search input { font-size: 16px; }
+    .header-inner > .searchbox .search-results { width: 100%; max-height: 55vh; }
+    section.block { scroll-margin-top: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -2142,13 +2183,6 @@
       <button type="button" data-nav="sec-faq">FAQ</button>
     </nav>
     <div class="header-tools">
-      <div class="searchbox">
-        <label class="header-search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="productSearch" type="search" autocomplete="off" placeholder="Search products…" aria-label="Search products — প্যাকেজ খুঁজুন">
-        </label>
-        <div class="search-results" id="searchResults" hidden></div>
-      </div>
       <button class="tool-btn" id="langToggle" type="button" aria-label="Language / ভাষা বদলান">EN</button>
       <button class="tool-btn" id="themeToggle" type="button" aria-label="Dark / Light mode">☀️</button>
       <div class="account-area" id="accountArea"></div>
@@ -2159,6 +2193,14 @@
         </button>
         <div class="menu-panel" id="menuPanel" role="menu" aria-label="সব অপশন" hidden></div>
       </div>
+    </div>
+    <!-- Search products: directly under the logo row, full width -->
+    <div class="searchbox">
+      <label class="header-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="productSearch" type="search" autocomplete="off" placeholder="Search products… প্যাকেজ খুঁজুন (Diamond, Weekly, Like, Checker)" aria-label="Search products — প্যাকেজ খুঁজুন">
+      </label>
+      <div class="search-results" id="searchResults" hidden></div>
     </div>
   </div>
 </header>
@@ -3458,6 +3500,19 @@
           go: function () { openProduct(75, g.id); }
         });
       });
+    });
+    /* Fallbacks so Diamond / Weekly / Airdrop always find something,
+       even before the live (Admin) package list has loaded. Skipped
+       when a loaded group already covers the word — no duplicates. */
+    [
+      { word: 'diamond', title: '💎 Diamond Packages', sub: 'UID দিয়ে অর্ডার • সব Diamond প্যাকেজ', price: '৳25+', keys: 'diamond packages top up ডায়মন্ড প্যাকেজ', go: function () { openProduct(75, 'diamond'); } },
+      { word: 'weekly', title: '📅 Weekly / Monthly Membership', sub: 'UID দিয়ে অর্ডার • Weekly ও Monthly মেম্বারশিপ', price: '৳165+', keys: 'weekly monthly membership উইকলি মান্থলি মেম্বারশিপ', go: function () { openProduct(75, 'membership'); } },
+      { word: 'airdrop', title: '🪂 Airdrop', sub: 'UID দিয়ে অর্ডার • Airdrop প্যাকেজ', price: '', keys: 'airdrop এয়ারড্রপ', go: function () { openProduct(75, 'airdrop'); } }
+    ].forEach(function (e) {
+      var covered = list.some(function (x) {
+        return (x.title + ' ' + x.keys).toLowerCase().indexOf(e.word) !== -1;
+      });
+      if (!covered) list.push(e);
     });
     [
       { title: '🔍 FF ID Checker', sub: 'UID দিয়ে প্লেয়ারের নাম, লেভেল, র‍্যাংক ও গিল্ড চেক করুন', price: 'Free', keys: 'ff id checker uid player info guild craftland চেকার প্লেয়ার তথ্য', go: openChecker },
