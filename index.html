@@ -1866,8 +1866,8 @@
     .header-tools .account-area { order: 2; }
     .menu-btn { height: 40px; padding: 0 12px; }
     .menu-btn-text { display: none; }
-    /* Logged-in top row on phones: name chip never clips, and
-       💰 balance / আমার অর্ডার / Admin / লগআউট wrap fully visible. */
+    /* Logged in, name / 💰 balance / আমার অর্ডার / Admin / লগআউট
+       are only in the top menu — never in the phone header. */
     .header-tools .account-area { flex-wrap: wrap; row-gap: 8px; }
     .header-tools .user-chip { max-width: min(190px, 72vw); }
     .menu-panel { width: min(330px, calc(100vw - 20px)); max-height: calc(100dvh - 140px); }
@@ -2173,8 +2173,20 @@
     </div>
 
     <section class="block" id="sec-ffbd" aria-labelledby="ffbdTitle">
-      <div class="sec-head"><h2 id="ffbdTitle">Free Fire Bangladesh</h2><p>ফ্রি টুল দিয়ে UID চেক করুন ও প্লেয়ার কার্ড বানান — প্যাকেজ অপশনে ক্লিক করলে শুধু সেই প্যাকেজগুলোই দেখাবে, UID দিয়ে Verify Name করে bKash / Nagad / Rocket-এ পেমেন্টে অর্ডার করুন।</p></div>
+      <div class="sec-head"><h2 id="ffbdTitle">Free Fire Bangladesh</h2><p>Level Up Pass ও Like Top Up অপশনে ক্লিক করে অর্ডার করুন, ফ্রি টুল দিয়ে UID চেক করুন ও প্লেয়ার কার্ড বানান — প্যাকেজ অপশনে ক্লিক করলে শুধু সেই প্যাকেজগুলোই দেখাবে, UID দিয়ে Verify Name করে bKash / Nagad / Rocket-এ পেমেন্টে অর্ডার করুন।</p></div>
       <div class="ff-options">
+        <button class="ff-option wide" type="button" data-open-product="127" data-ff-group="levelup" aria-label="Level Up Pass — প্যাকেজ দেখুন ও অর্ডার করুন">
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">⭐</span><span class="opt-count">৭টি প্যাকেজ</span></span>
+          <h3>Level Up Pass</h3>
+          <p class="opt-sub">Level 6 থেকে Level 30 পর্যন্ত পাস — UID দিলেই সরাসরি অ্যাকাউন্টে ডেলিভারি, পাসওয়ার্ড লাগবে না।</p>
+          <span class="opt-foot"><span class="opt-from">From <strong>৳45</strong></span><span class="opt-go">প্যাকেজ দেখুন →</span></span>
+        </button>
+        <button class="ff-option wide" type="button" data-open-product="241" data-ff-group="like" aria-label="Like Top Up (BD Server) — প্যাকেজ দেখুন ও অর্ডার করুন">
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">❤️</span><span class="opt-count">৬টি প্যাকেজ</span></span>
+          <h3>Like Top Up (BD Server)</h3>
+          <p class="opt-sub">BD Server-এ প্রোফাইল Like বাড়ান — 100 Like থেকে 6000 Like পর্যন্ত, শুধু UID দিলেই হবে।</p>
+          <span class="opt-foot"><span class="opt-from">From <strong>৳15</strong></span><span class="opt-go">প্যাকেজ দেখুন →</span></span>
+        </button>
         <button class="ff-option wide tool-option" type="button" data-open-checker data-ff-group="checker" aria-label="FF ID Checker — UID দিয়ে প্লেয়ারের তথ্য চেক করুন">
           <span class="opt-top">
             <span class="opt-icon tool-icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span>
@@ -3383,7 +3395,9 @@
         title: g.title,
         sub: (g.purchaseType === 'idpass' ? '🔐 ID + Password দিয়ে অর্ডার' : '🆔 UID দিয়ে অর্ডার') + ' • ' + g.packs.length + 'টি প্যাকেজ',
         price: prices.length ? taka(Math.min.apply(null, prices)) + '+' : '',
-        keys: g.title + ' ' + g.productName + ' diamond weekly monthly membership level up airdrop like top up ডায়মন্ড মেম্বারশিপ প্যাকেজ',
+        keys: g.title + ' ' + g.productName + ' top up প্যাকেজ' +
+          (g.id === 'levelup' ? ' level up pass লেভেল পাস' : '') +
+          (g.id === 'like' ? ' like top up bd server লাইক' : ''),
         go: function () { openProduct(75, g.id); }
       });
       g.packs.forEach(function (pk) {
@@ -3567,26 +3581,67 @@
     refreshPayBox();
   }
 
-  /* Shop options are only the Admin-created (new) options. The old
-     built-in Diamond / Membership / Level Up / Airdrop / Like options
-     were removed at the owner's request and are no longer offered. */
+  /* Shop options: the Admin-created (new) options, plus the Level Up
+     Pass and Like Top Up options the owner asked to add back. The other
+     old built-ins (Diamond / Membership / Airdrop) stay removed.
+     Level Up / Like use their live Supabase packages when present
+     (built-in rows, or an Admin-created option of the same name —
+     shown once, never duplicated), otherwise the hardcoded packs. */
+  function builtinAliasId(name) {
+    var n = dupKey(cleanOptLabel(name));
+    if (n === 'level up' || n === 'levelup' || n === 'level up pass' ||
+        n === 'free fire level up pass') return 'levelup';
+    if (n === 'like' || n === 'likes' || n === 'like top up' ||
+        n === 'like top up bd server' || n === 'free fire like top up' ||
+        n === 'free fire like top up bd server') return 'like';
+    return '';
+  }
   function ffGroups() {
-    return liveCustomGroups.map(function (g) {
+    var customs = liveCustomGroups.filter(function (g) {
+      return !builtinAliasId(g.name);
+    }).map(function (g) {
       /* Admin-created option: its own order page, only its packages.
          productId 75 is just the page template (image / stock). */
       return { id: g.id, productId: 75, productName: cleanOptLabel(g.name),
         title: g.icon + ' ' + cleanOptLabel(g.name), icon: g.icon, custom: true, purchaseType: g.purchaseType || 'uid',
         packs: livePacksByGroup ? (livePacksByGroup[g.id] || []) : [] };
     }).filter(function (g) { return g.packs.length; });
+    var builtins = [
+      { id: 'levelup', productId: 127, productName: 'Free Fire Level Up Pass',
+        title: '⭐ Level Up Pass', icon: '⭐' },
+      { id: 'like', productId: 241, productName: 'Free Fire Like Top Up (BD Server)',
+        title: '❤️ Like Top Up (BD Server)', icon: '❤️' }
+    ].map(function (def) {
+      var packs = (livePacksByGroup && livePacksByGroup[def.id] &&
+        livePacksByGroup[def.id].length) ? livePacksByGroup[def.id] : null;
+      var purchaseType = (typeof liveGroupTypes !== 'undefined' &&
+        liveGroupTypes[def.id]) || 'uid';
+      if (!packs) {
+        var alias = liveCustomGroups.filter(function (g) {
+          return builtinAliasId(g.name) === def.id;
+        })[0];
+        if (alias && livePacksByGroup && livePacksByGroup[alias.id] &&
+            livePacksByGroup[alias.id].length) {
+          packs = livePacksByGroup[alias.id];
+          purchaseType = alias.purchaseType || purchaseType;
+        }
+      }
+      if (!packs) packs = PACKS[String(def.productId)] || [];
+      return { id: def.id, productId: def.productId,
+        productName: def.productName, title: def.title, icon: def.icon,
+        custom: false, purchaseType: purchaseType, packs: packs };
+    }).filter(function (g) { return g.packs.length; });
+    return customs.concat(builtins);
   }
   function openProduct(id, ffGroup) {
     var groups = ffGroups();
     var group = null;
     groups.forEach(function (g) { if (g.id === ffGroup) group = g; });
     /* Banner / footer / popup buttons that pointed at a removed
-       built-in option open the first new option instead; with no new
-       option loaded yet they go to the options section. */
-    if (!group) group = groups[0] || null;
+       built-in option open the first new (Admin-created) option
+       instead; with no new option loaded yet they go to the options
+       section. Level Up / Like are never the fallback target. */
+    if (!group) group = groups.filter(function (g) { return g.custom; })[0] || null;
     if (!group) { goHome('sec-ffbd'); return; }
     var isGroupPage = true;
     var p = byId[group.productId];
@@ -5557,7 +5612,9 @@
     }
   }
 
-  /* Header account area: Login|Register, or name + My Orders + Logout */
+  /* Header account area: Login|Register when logged out. When logged
+     in the header stays clean — name, 💰 balance, আমার অর্ডার, Admin
+     and লগআউট live only in the top menu (buildMenu). */
   function renderAccount() {
     var area = document.getElementById('accountArea');
     area.textContent = '';
@@ -5575,27 +5632,8 @@
       if (typeof refreshWalletUI === 'function') refreshWalletUI();
       return;
     }
-    var chip = el('span', 'user-chip', '👤 ' + customerName());
-    chip.title = customerName() + ' (' + currentUser().email + ')';
-    area.appendChild(chip);
-    var walletChip = el('span', 'user-chip', '💰 ' + taka(walletBalance));
-    walletChip.id = 'walletChip';
-    walletChip.title = 'Wallet ব্যালান্স';
-    area.appendChild(walletChip);
-    var ordersBtn = el('button', 'account-btn', 'আমার অর্ডার');
-    ordersBtn.type = 'button';
-    ordersBtn.addEventListener('click', openOrders);
-    area.appendChild(ordersBtn);
-    if (isAdmin()) {
-      var adminBtn = el('button', 'account-btn admin-btn', 'Admin');
-      adminBtn.type = 'button';
-      adminBtn.addEventListener('click', openAdmin);
-      area.appendChild(adminBtn);
-    }
-    var outBtn = el('button', 'account-btn ghost', 'লগআউট');
-    outBtn.type = 'button';
-    outBtn.addEventListener('click', logout);
-    area.appendChild(outBtn);
+    /* Logged in: nothing in the top header — the top menu shows
+       👤 name, 💰 balance, আমার অর্ডার, Admin (owner) and লগআউট. */
     if (typeof refreshWalletUI === 'function') refreshWalletUI();
     if (typeof updateReferUI === 'function') updateReferUI();
   }
@@ -6223,13 +6261,13 @@
       liveSub: 'সাবস্ক্রিপশন — Weekly / Monthly মেম্বারশিপ প্যাকেজ' },
     { id: 'levelup', dbName: 'Level Up', productId: 127,
       title: '⭐ Level Up Pass',
-      liveSub: 'Level Up Pass প্যাকেজগুলো দেখুন' },
+      liveSub: 'Level 6 থেকে Level 30 পর্যন্ত পাস — UID দিয়ে অর্ডার' },
     { id: 'airdrop', dbName: 'Airdrop', productId: 210,
       title: '🪂 Airdrop Top Up',
       liveSub: 'Airdrop প্যাকেজগুলো দেখুন' },
     { id: 'like', dbName: 'Like', productId: 241,
       title: '❤️ Like Top Up (BD Server)',
-      liveSub: 'BD Server-এ Like প্যাকেজ' }
+      liveSub: 'BD Server-এ প্রোফাইল Like বাড়ান — UID দিয়ে অর্ডার' }
   ];
   /* Purchase type is stored as a group_name suffix — no extra SQL needed:
      "Diamond" / "🎁 Evo Gun" = UID only (default),
@@ -6366,6 +6404,7 @@
       var prices = group.packs.map(function (pk) { return pk.price; })
         .filter(function (v) { return v > 0; });
       var def = pkgGroupById(gid);
+      if (count) count.textContent = bnNum(group.packs.length) + 'টি প্যাকেজ';
       if (sub && def) sub.textContent = def.liveSub +
         (group.purchaseType === 'idpass' ? ' • 🔐 ID + Password দিয়ে অর্ডার' : '');
       if (from && prices.length) from.textContent = taka(Math.min.apply(null, prices));
@@ -6440,9 +6479,10 @@
       var name = String(row.name || '').trim();
       var price = pkgPrice(row);
       if (!parsed.baseDbName || !name || !(price > 0)) return;
-      /* The five old built-in options were removed — their leftover
-         rows must not resurface next to the new options. */
-      if (!parsed.custom) return;
+      /* Diamond / Membership / Airdrop built-ins stay removed — their
+         leftover rows must not resurface. Level Up Pass and Like Top
+         Up were added back, so their rows set the live packages. */
+      if (!parsed.custom && parsed.id !== 'levelup' && parsed.id !== 'like') return;
       var packKey = parsed.id + '|' + dupKey(name) + '|' + price;
       if (seenPack[packKey]) return; /* same package twice = show once */
       seenPack[packKey] = true;
