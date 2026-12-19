@@ -173,14 +173,18 @@
 
   /* ---------- Package option tabs (Diamond / Membership / Level Up / Airdrop / Like) ---------- */
   .pack-tab-hint { margin: -6px 0 14px; color: #b9bde0; font-size: 14px; line-height: 1.55; font-family: "Hind Siliguri", sans-serif; }
-  .pack-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 0 0 20px; }
+  .pack-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 22px; }
   .pack-tab {
-    position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
-    padding: 18px 10px 14px; border-radius: 16px; color: #eef0ff; min-width: 0;
-    background: linear-gradient(180deg, #241058, #170c3a); border: 1.5px solid rgba(255,255,255,.14);
+    position: relative; display: grid; grid-template-columns: 58px minmax(0, 1fr);
+    grid-template-areas: "ic name" "ic sub" "ic from" "ic picked";
+    column-gap: 14px; row-gap: 2px; align-content: center; text-align: left;
+    padding: 16px 34px 16px 16px; border-radius: 18px; color: #eef0ff; min-width: 0; min-height: 104px;
+    background: linear-gradient(150deg, #2a1466, #170c3a 72%); border: 1.5px solid rgba(255,255,255,.15);
+    box-shadow: 0 10px 26px rgba(0,0,0,.28);
     font-family: "Hind Siliguri", "Inter", sans-serif;
     transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
   }
+  .pack-tab:nth-child(5) { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center; }
   .pack-tab:hover { border-color: rgba(255,180,0,.6); transform: translateY(-2px); }
   .pack-tab[aria-selected="true"] {
     background: linear-gradient(160deg, rgba(255,180,0,.24), rgba(124,77,255,.32));
@@ -192,15 +196,17 @@
     font-size: 13px; font-weight: 900; line-height: 1;
   }
   .pack-tab .pt-ic {
-    display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px;
-    font-size: 28px; line-height: 1; box-shadow: 0 8px 20px rgba(0,0,0,.35);
+    grid-area: ic; align-self: center;
+    display: grid; place-items: center; width: 58px; height: 58px; border-radius: 17px;
+    font-size: 30px; line-height: 1; box-shadow: 0 8px 20px rgba(0,0,0,.35);
   }
-  .pack-tab .pt-name { font-weight: 800; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
-  .pack-tab .pt-sub { color: #b9bde0; font-size: 12.5px; line-height: 1.45; }
+  .pack-tab .pt-name { grid-area: name; font-weight: 800; font-size: 16.5px; line-height: 1.35; overflow-wrap: anywhere; }
+  .pack-tab .pt-sub { grid-area: sub; color: #b9bde0; font-size: 13px; line-height: 1.45; }
   .pack-tab[aria-selected="true"] .pt-sub { color: #ffe1a1; }
-  .pack-tab .pt-from { margin-top: auto; padding-top: 4px; font-size: 12.5px; color: #a9aede; }
-  .pack-tab .pt-from strong { color: #ffb400; font-size: 15.5px; font-weight: 900; }
+  .pack-tab .pt-from { grid-area: from; margin-top: 3px; font-size: 13px; color: #a9aede; }
+  .pack-tab .pt-from strong { color: #ffb400; font-size: 17px; font-weight: 900; }
   .pack-tab .pt-picked {
+    grid-area: picked; justify-self: start; margin-top: 5px;
     display: none; padding: 2px 10px; border-radius: 999px; background: rgba(34,197,94,.18);
     color: #7ee2a8; font-size: 11.5px; font-weight: 800;
   }
@@ -208,13 +214,15 @@
   .pack-panel { animation: packIn .25s ease; }
   .pack-panel .pack-group-title { margin-top: 0; font-size: 18px; }
   @keyframes packIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  @media (max-width: 900px) {
-    .pack-tabs { grid-template-columns: repeat(6, 1fr); gap: 9px; }
-    .pack-tab { grid-column: span 2; padding: 14px 6px 12px; border-radius: 14px; }
-    .pack-tab:nth-child(4), .pack-tab:nth-child(5) { grid-column: span 3; }
-    .pack-tab .pt-ic { width: 46px; height: 46px; border-radius: 14px; font-size: 24px; }
-    .pack-tab .pt-name { font-size: 13.5px; }
+  @media (max-width: 640px) {
+    .pack-tabs { gap: 10px; }
+    .pack-tab { grid-template-columns: 44px minmax(0, 1fr); column-gap: 10px; padding: 13px 26px 13px 12px; border-radius: 15px; min-height: 96px; }
+    .pack-tab:nth-child(5) { width: calc(50% - 5px); }
+    .pack-tab .pt-ic { width: 44px; height: 44px; border-radius: 13px; font-size: 23px; }
+    .pack-tab .pt-name { font-size: 14px; }
     .pack-tab .pt-sub { font-size: 12px; }
+    .pack-tab .pt-from { font-size: 12px; }
+    .pack-tab .pt-from strong { font-size: 15px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .pack-tab { transition: none; }
@@ -430,14 +438,42 @@
   .footer-col a, .footer-col button.linklike { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 0; color: #cfc6e8; text-decoration: none; font-size: 15px; text-align: left; background: none; border: 0; width: 100%; }
   .footer-col a:hover, .footer-col button.linklike:hover { color: #fff; }
   .footer-col .globe { color: #9d8fd6; flex: 0 0 auto; }
-  .social-grid { display: flex; flex-wrap: wrap; gap: 10px; }
-  .social-grid a { flex-direction: column; justify-content: center; gap: 6px; width: 82px; min-height: 76px; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; font-size: 13px; font-weight: 600; color: #fff; }
-  .social-grid .soc-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #fff; }
-  .social-grid .soc-handle { padding: 0 4px; color: #cfc6e8; font-size: 11px; font-weight: 500; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+  .footer-col.stay {
+    background: linear-gradient(155deg, rgba(124,77,255,.34), rgba(255,90,60,.14) 58%, rgba(255,180,0,.12));
+    border: 1.5px solid rgba(255,180,0,.45); border-radius: 18px; padding: 22px;
+    box-shadow: 0 16px 38px rgba(0,0,0,.32);
+  }
+  .footer-col.stay h3 { margin-bottom: 6px; font-size: 17px; letter-spacing: .02em; text-transform: none; }
+  .footer-col.stay h3::after { width: 44px; height: 4px; background: linear-gradient(90deg, #ffb400, #ff5a3c); }
+  .stay-sub { margin: 0 0 16px; color: #e3ddf7; font-size: 14px; line-height: 1.6; font-family: "Hind Siliguri", sans-serif; }
+  .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .social-grid a {
+    flex-direction: row; align-items: center; justify-content: flex-start; gap: 11px;
+    width: auto; min-height: 62px; padding: 10px 13px; border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.22); color: #fff; text-decoration: none;
+    transition: transform .15s ease, border-color .15s ease, filter .15s ease;
+  }
+  .social-grid a:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.55); filter: brightness(1.12); color: #fff; }
+  .social-grid a.soc-fb { background: linear-gradient(135deg, rgba(24,119,242,.92), rgba(13,71,161,.92)); }
+  .social-grid a.soc-tg { background: linear-gradient(135deg, rgba(34,158,217,.92), rgba(20,105,160,.92)); }
+  .social-grid a.soc-wa { background: linear-gradient(135deg, rgba(37,211,102,.9), rgba(18,140,70,.92)); }
+  .social-grid a.soc-yt { background: linear-gradient(135deg, rgba(255,0,0,.88), rgba(178,0,0,.92)); }
+  .social-grid .soc-ic { flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.22); color: #fff; }
+  .social-grid .soc-text { display: grid; gap: 1px; min-width: 0; }
+  .social-grid .soc-name { font-size: 15px; font-weight: 800; line-height: 1.25; }
+  .social-grid .soc-handle { padding: 0; color: rgba(255,255,255,.88); font-size: 12px; font-weight: 500; line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
+  .stay-support {
+    display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%;
+    min-height: 50px; margin-top: 13px; padding: 10px 16px; border-radius: 13px;
+    border: 1.5px solid #ffb400; background: rgba(255,180,0,.14); color: #ffd97a;
+    font-weight: 800; font-size: 15px; font-family: "Hind Siliguri", sans-serif;
+  }
+  .stay-support:hover { background: rgba(255,180,0,.24); color: #ffe9b0; }
+  .stay-support .dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; flex: 0 0 auto; }
+  @media (prefers-reduced-motion: reduce) { .social-grid a { transition: none; } }
   .footer-bar { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); font-size: 14px; }
-  .footer-note { margin: 14px auto 0; max-width: 780px; text-align: center; font-size: 13px; line-height: 1.6; color: #a99bd4; }
-  @media (min-width: 700px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1020px) { .footer-cols { grid-template-columns: 1.25fr 1fr 1fr 1fr; } }
+  @media (min-width: 700px) { .footer-cols { grid-template-columns: 1.35fr 1fr; } .footer-col.stay { grid-row: span 2; } }
+  @media (min-width: 1020px) { .footer-cols { grid-template-columns: 1.5fr 1fr 1fr; } .footer-col.stay { grid-row: auto; } }
 
   /* ---------- Support / modal / promo ---------- */
   .support-wrap { position: fixed; right: 16px; z-index: 70; bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
@@ -861,25 +897,16 @@
     <p class="footer-about">BD21 Hasan — Free Fire Diamond Top Up in Bangladesh. Diamond packages, Weekly/Monthly Membership, Level Up Pass, Like &amp; Airdrop, paid with bKash, Nagad, Rocket or Upay to 01859588571, with fast delivery to your UID.</p>
 
     <div class="footer-cols">
-      <div class="footer-col">
-        <h3>Stay With Us</h3>
+      <div class="footer-col stay">
+        <h3>Stay With Us ❤️</h3>
+        <p class="stay-sub">অফার, আপডেট আর যেকোনো সাহায্যের জন্য আমাদের সাথে থাকুন — যেকোনো একটিতে ক্লিক করলেই সরাসরি যোগাযোগ করতে পারবেন।</p>
         <div class="social-grid">
-          <a href="https://www.facebook.com/bd21hasan" target="_blank" rel="noopener" aria-label="Facebook — bd21hasan"><span class="soc-ic" style="background:#1877f2"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7z"/></svg></span>Facebook<span class="soc-handle">bd21hasan</span></a>
-          <a href="https://t.me/bd21hasan1" target="_blank" rel="noopener" aria-label="Telegram — @bd21hasan1"><span class="soc-ic" style="background:#229ed9"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-5.6L20 6.2c.4-.4-.1-.6-.7-.2L6.6 13.9 1.1 12.2c-1.2-.4-1.2-1.2.3-1.7l21.5-8.3c1-.4 1.9.2 1.5 1.4z" transform="scale(.92)"/></svg></span>Telegram<span class="soc-handle">@bd21hasan1</span></a>
-          <a href="https://wa.me/AbuHasan.ce?s=t" target="_blank" rel="noopener" aria-label="WhatsApp — Abu Hasan"><span class="soc-ic" style="background:#25d366"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>WhatsApp<span class="soc-handle">Abu Hasan</span></a>
-          <a href="https://youtube.com/@bd21hasan?si=NczaW9hmkotupZ8F" target="_blank" rel="noopener" aria-label="YouTube — @bd21hasan"><span class="soc-ic" style="background:#ff0000"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.3-.4-4.8a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.4A2.5 2.5 0 0 0 1.4 7.2C1 8.7 1 12 1 12s0 3.3.4 4.8c.2.9.9 1.6 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.8.4-4.8zM9.8 15.5v-7l6 3.5z"/></svg></span>YouTube<span class="soc-handle">@bd21hasan</span></a>
+          <a class="soc-fb" href="https://www.facebook.com/bd21hasan" target="_blank" rel="noopener" aria-label="Facebook — bd21hasan"><span class="soc-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7z"/></svg></span><span class="soc-text"><span class="soc-name">Facebook</span><span class="soc-handle">bd21hasan</span></span></a>
+          <a class="soc-tg" href="https://t.me/bd21hasan1" target="_blank" rel="noopener" aria-label="Telegram — @bd21hasan1"><span class="soc-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-5.6L20 6.2c.4-.4-.1-.6-.7-.2L6.6 13.9 1.1 12.2c-1.2-.4-1.2-1.2.3-1.7l21.5-8.3c1-.4 1.9.2 1.5 1.4z" transform="scale(.92)"/></svg></span><span class="soc-text"><span class="soc-name">Telegram</span><span class="soc-handle">@bd21hasan1</span></span></a>
+          <a class="soc-wa" href="https://wa.me/AbuHasan.ce?s=t" target="_blank" rel="noopener" aria-label="WhatsApp — Abu Hasan"><span class="soc-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span><span class="soc-text"><span class="soc-name">WhatsApp</span><span class="soc-handle">Abu Hasan</span></span></a>
+          <a class="soc-yt" href="https://youtube.com/@bd21hasan?si=NczaW9hmkotupZ8F" target="_blank" rel="noopener" aria-label="YouTube — @bd21hasan"><span class="soc-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.3-.4-4.8a2.5 2.5 0 0 0-1.8-1.8C19.3 5 12 5 12 5s-7.3 0-8.8.4A2.5 2.5 0 0 0 1.4 7.2C1 8.7 1 12 1 12s0 3.3.4 4.8c.2.9.9 1.6 1.8 1.8C4.7 19 12 19 12 19s7.3 0 8.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.5.4-4.8.4-4.8zM9.8 15.5v-7l6 3.5z"/></svg></span><span class="soc-text"><span class="soc-name">YouTube</span><span class="soc-handle">@bd21hasan</span></span></a>
         </div>
-      </div>
-
-      <div class="footer-col">
-        <h3>Contact Us</h3>
-        <ul>
-          <li><a href="https://t.me/bd21hasan1" target="_blank" rel="noopener"><span class="globe" aria-hidden="true">◎</span>Telegram: @bd21hasan1</a></li>
-          <li><a href="https://wa.me/AbuHasan.ce?s=t" target="_blank" rel="noopener"><span class="globe" aria-hidden="true">◎</span>WhatsApp: Abu Hasan</a></li>
-          <li><a href="https://www.facebook.com/bd21hasan" target="_blank" rel="noopener"><span class="globe" aria-hidden="true">◎</span>Facebook: bd21hasan</a></li>
-          <li><a href="tel:+8801859588571"><span class="globe" aria-hidden="true">◎</span>Payment (bKash/Nagad/Rocket/Upay): 01859588571</a></li>
-          <li><button type="button" class="linklike" id="footerSupport"><span class="globe" aria-hidden="true">◎</span>Live Support</button></li>
-        </ul>
+        <button type="button" class="stay-support" id="footerSupport"><span class="dot" aria-hidden="true"></span>Live Support — সাহায্য লাগলে ক্লিক করুন</button>
       </div>
 
       <div class="footer-col">
@@ -907,7 +934,6 @@
       <span>© 2026 FF ID Checker | All Rights Reserved</span>
       <span>Made For <span style="color:#ff5a3c">♥</span> <strong style="color:#fff;font-weight:800">BD21 Hasan</strong></span>
     </div>
-    <p class="footer-note">Prices checked on 19 December 2026 and may change without notice — pay the package price by Send Money to 01859588571 (bKash/Nagad/Rocket/Upay) and give the TrxID with your order. This is a fan-made store and is not affiliated with Garena, Free Fire, or any game publisher. We act only as a local payment solution for Bangladeshi users who do not have access to international payment gateways.</p>
   </div>
 </footer>
 
