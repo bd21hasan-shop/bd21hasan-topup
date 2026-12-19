@@ -87,7 +87,10 @@
   .marquee { flex: 1; min-width: 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
   .marquee-track { display: flex; width: max-content; white-space: nowrap; font-family: "Hind Siliguri", sans-serif; font-size: 14.5px; color: #ffe9ef; will-change: transform; animation: marq 24s linear infinite; }
   .marquee-track > span { flex: 0 0 auto; padding-right: 60px; }
-  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee:active .marquee-track, .marquee.paused .marquee-track { animation-play-state: paused; }
+  .marquee.paused .marquee-track { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) {
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+  }
   @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .notice-close { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: none; color: #fff; font-size: 15px; line-height: 1; }
 
@@ -1075,6 +1078,27 @@
   .pkg-del-btn.armed { background: #e62e1b; border-color: #e62e1b; color: #fff; }
   .pkg-save-btn:disabled, .pkg-toggle-btn:disabled, .pkg-del-btn:disabled { opacity: .5; cursor: progress; }
   .pkg-inactive-tag { display: inline-block; margin-top: 5px; padding: 2px 9px; border-radius: 999px; background: rgba(230,46,27,.18); color: #ff9a8a; font-size: 12px; font-weight: 800; font-family: "Hind Siliguri", sans-serif; }
+  /* New homepage option (Admin-created group) */
+  .new-opt-fields { grid-column: 1 / -1; display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 10px; padding: 14px; border-radius: 12px; background: rgba(255,180,0,.07); border: 1.5px dashed rgba(255,180,0,.55); }
+  .new-opt-fields .new-opt-hint { grid-column: 1 / -1; margin: 0; color: #ffd97a; font-size: 13.5px; line-height: 1.6; font-weight: 700; }
+  .pkg-option-manage { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; padding: 11px 12px; border-radius: 12px; background: rgba(255,180,0,.06); border: 1px dashed rgba(255,180,0,.4); font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .pkg-option-manage .pom-label { font-size: 13.5px; font-weight: 800; color: #ffd97a; }
+  .pkg-option-manage select, .pkg-option-manage input { height: 44px; padding: 0 10px; border-radius: 9px; background: #12082e; color: #fff; border: 1.5px solid #45307f; font-size: 15px; font-family: "Hind Siliguri", "Inter", sans-serif; min-width: 0; }
+  .pkg-option-manage select { flex: 0 1 86px; }
+  .pkg-option-manage input { flex: 1 1 170px; }
+  .pkg-option-manage input[aria-invalid="true"] { border-color: #ff5a3c; }
+  .pkg-option-manage button { min-height: 44px; padding: 6px 14px; border-radius: 9px; font-weight: 800; font-size: 14px; font-family: "Hind Siliguri", sans-serif; white-space: nowrap; }
+  .pkg-option-manage .pom-save { border: 0; background: #ffb400; color: #15181d; }
+  .pkg-option-manage .pom-toggle { border: 1.5px solid rgba(255,255,255,.35); background: none; color: #d9dcf7; }
+  .pkg-option-manage .pom-del { border: 1.5px solid rgba(255,90,60,.65); background: rgba(230,46,27,.12); color: #ff9a8a; }
+  .pkg-option-manage .pom-del.armed { background: #e62e1b; border-color: #e62e1b; color: #fff; }
+  .pkg-option-manage button:disabled, .pkg-option-manage input:disabled, .pkg-option-manage select:disabled { opacity: .5; cursor: progress; }
+  .ff-option.custom-option .opt-go { color: #fff; }
+  .idpass-warn { margin: 12px 0 0; padding: 12px 14px; border-radius: 11px; background: rgba(255,90,60,.12); border: 1.5px solid rgba(255,90,60,.55); color: #ffd9d2; font-size: 14px; line-height: 1.65; font-weight: 700; font-family: "Hind Siliguri", "Inter", sans-serif; }
+  body.light .idpass-warn { background: #fff1ee; color: #8a2a1a; }
+  .idpass-label { display: block; margin: 14px 0 6px; font-size: 14px; font-weight: 800; font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .idpass-label:first-of-type { margin-top: 0; }
+  @media (max-width: 520px) { .new-opt-fields { grid-template-columns: 1fr; } }
   @media (max-width: 820px) {
     .pkg-add-grid { grid-template-columns: 1fr 1fr; }
     .pkg-add-btn { grid-column: 1 / -1; width: 100%; }
@@ -1265,7 +1289,9 @@
   body.light .ff-option .opt-sub, body.light .ff-option .opt-from, body.light .pcard .meta, body.light .pcard .from, body.light .pop-card .meta, body.light .pop-card .from, body.light .mob-hint, body.light .pv-note, body.light .pv-price-range, body.light .pay-method small, body.light .order-card .oc-meta, body.light .admin-stat .as-label { color:#6d6486; }
   body.light .ff-option .opt-count { color:#4c4468; background:#f3efff; border-color:#e3ddf5; }
   body.light .pv-chip { background:#f3efff; border-color:#e3ddf5; color:#4c4468; }
-  body.light .uid-row .inputwrap input, body.light .admin-search, body.light .admin-status-select, body.light .pkg-field input, body.light .pkg-field select, body.light .pkg-name-input, body.light .pkg-price-input, body.light .notice-admin-textarea, body.light .coupon-row input { background:#fff; color:#241b3a; border-color:#d9cffb; }
+  body.light .uid-row .inputwrap input, body.light .admin-search, body.light .admin-status-select, body.light .pkg-field input, body.light .pkg-field select, body.light .pkg-name-input, body.light .pkg-price-input, body.light .notice-admin-textarea, body.light .coupon-row input, body.light .pkg-option-manage input, body.light .pkg-option-manage select { background:#fff; color:#241b3a; border-color:#d9cffb; }
+  body.light .pkg-option-manage .pom-toggle { color:#4c4468; border-color:#c9bdf0; }
+  body.light .new-opt-fields .new-opt-hint, body.light .pkg-option-manage .pom-label { color:#8a5a00; }
   body.light .uid-row .paste-btn { background:#f3efff; color:#6d28d9; }
   body.light .order-card .oc-pack, body.light .pkg-admin-card h2 { color:#241b3a; }
   body.light .site-footer { background:#241b3a; }
@@ -1532,6 +1558,70 @@
     .buy-btn { padding: 0 12px; font-size: 15px; }
     .admin-tabs button { font-size: 13.5px; }
     .support-label { display: none; }
+  }
+
+  /* ----- Header + NOTICE: fully responsive at every width -----
+     Logo, nav and tools (lang/theme/account/Admin buttons) wrap onto
+     their own rows instead of overflowing or clipping. */
+  .site-header { width: 100%; }
+  .header-inner { width: 100%; flex-wrap: wrap; row-gap: 8px; }
+  .logo { min-width: 0; flex: 0 1 auto; }
+  .logo .logo-main { overflow: hidden; text-overflow: ellipsis; }
+  .main-nav { flex-wrap: wrap; min-width: 0; }
+  .header-tools { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
+  .account-area { flex: 0 1 auto; flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
+  .notice, .notice-bar, .marquee { min-width: 0; max-width: 100%; }
+  /* NOTICE always runs (owner asked for a running notice); it only
+     pauses while hovered on a real mouse / while touched. */
+  .marquee-track { animation-name: marq; animation-timing-function: linear; animation-iteration-count: infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation-name: marq; animation-timing-function: linear; animation-iteration-count: infinite; }
+  }
+  @media (min-width: 1281px) {
+    .header-inner { flex-wrap: nowrap; }
+    .main-nav { order: 0; flex-wrap: nowrap; }
+    .header-tools { flex-wrap: nowrap; margin-left: auto; }
+    .account-area { flex-wrap: nowrap; }
+  }
+  @media (min-width: 1025px) and (max-width: 1280px) {
+    .header-inner { flex-wrap: wrap; gap: 6px 14px; }
+    .header-tools { margin-left: auto; }
+    .main-nav {
+      display: flex; order: 3; flex: 1 1 100%; flex-wrap: wrap; justify-content: center;
+      margin: 2px 0 0; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.12);
+    }
+    .main-nav button { min-height: 42px; padding: 8px 14px; }
+    body.light .main-nav { border-top-color: #e3ddf5; }
+  }
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .header-tools { flex: 1 1 300px; margin-left: auto; }
+    .logo .logo-main { font-size: 22px; }
+  }
+  @media (max-width: 767px) {
+    /* Compact phone header: logo left, lang/theme/account right,
+       nav on its own wrapped row below — nothing overflows. */
+    .header-inner {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center; column-gap: 10px; row-gap: 8px;
+    }
+    .logo { grid-column: 1; grid-row: 1; }
+    .logo img { width: 36px; height: 36px; }
+    .logo .logo-main {
+      font-size: clamp(15px, 4.6vw, 19px); white-space: normal;
+      overflow: visible; text-overflow: clip; line-height: 1.12;
+    }
+    .header-tools {
+      grid-column: 2; grid-row: 1; width: auto; margin-left: 0;
+      justify-content: flex-end; max-width: 48vw;
+    }
+    .header-tools .account-area { flex: 1 1 100%; margin-left: 0; justify-content: flex-end; }
+    .main-nav { grid-column: 1 / -1; grid-row: 2; }
+    .notice-tag { font-size: 11px; }
+  }
+  @media (max-width: 420px) {
+    .account-area .login-btn { flex: 1 1 auto; justify-content: center; }
+    .user-chip { max-width: 130px; }
+    .account-btn { padding: 0 10px; }
   }
 
   /* ----- Phones in landscape (short screens) ----- */
@@ -2107,7 +2197,7 @@
 
       <form class="pkg-admin-card" id="addPackageForm" novalidate>
         <h2>➕ নতুন প্যাকেজ যোগ করুন</h2>
-        <p>কোন অপশনে প্যাকেজটা যাবে বেছে নিন, প্যাকেজের নাম ও দাম (টাকায়) লিখে যোগ করুন।</p>
+        <p>কোন অপশনে প্যাকেজটা যাবে বেছে নিন, প্যাকেজের নাম ও দাম (টাকায়) লিখে যোগ করুন। একদম নতুন অপশন চাইলে “+ নতুন অপশন তৈরি করুন” বেছে নিন — হোমপেজে নতুন কার্ড তৈরি হয়ে যাবে, আর নিচের তালিকা থেকে অপশনের নাম বদলানো, বন্ধ করা বা মুছে ফেলাও যাবে।</p>
         <div class="pkg-add-grid">
           <div class="pkg-field">
             <label for="newPkgGroup">অপশন / গ্রুপ</label>
@@ -2117,6 +2207,41 @@
               <option value="Level Up">⭐ Level Up Pass</option>
               <option value="Airdrop">🪂 Airdrop Top Up</option>
               <option value="Like">❤️ Like Top Up (BD Server)</option>
+              <option value="__new__">➕ নতুন অপশন তৈরি করুন</option>
+            </select>
+          </div>
+          <div class="new-opt-fields" id="newOptionFields" hidden>
+            <div class="pkg-field">
+              <label for="newOptIcon">নতুন অপশনের আইকন</label>
+              <select id="newOptIcon">
+                <option value="🎁" selected>🎁 Gift</option>
+                <option value="🔥">🔥 Fire</option>
+                <option value="🎮">🎮 Game</option>
+                <option value="🏆">🏆 Trophy</option>
+                <option value="⚡">⚡ Flash</option>
+                <option value="🎯">🎯 Target</option>
+                <option value="🚀">🚀 Rocket</option>
+                <option value="💰">💰 Money</option>
+                <option value="👕">👕 Outfit</option>
+                <option value="🔫">🔫 Gun</option>
+                <option value="🐾">🐾 Pet</option>
+                <option value="💎">💎 Diamond</option>
+                <option value="👑">👑 Crown</option>
+                <option value="⭐">⭐ Star</option>
+                <option value="❤️">❤️ Like</option>
+              </select>
+            </div>
+            <div class="pkg-field">
+              <label for="newOptName">নতুন অপশনের নাম</label>
+              <input id="newOptName" type="text" placeholder="যেমন: Evo Gun Vault / Weekly Lite / Pet Top Up" autocomplete="off" maxlength="60">
+            </div>
+            <p class="new-opt-hint">এই নাম ও আইকন দিয়ে হোমপেজে নতুন অপশন কার্ড আসবে (Like Top Up-এর পরে, FF ID Checker-এর আগে)। নিচে এই অপশনের প্রথম প্যাকেজের নাম ও দাম দিয়ে “যোগ করুন” চাপলেই অপশনটা তৈরি হয়ে যাবে।</p>
+          </div>
+          <div class="pkg-field">
+            <label for="newPkgType">কেনার ধরন (Purchase Type)</label>
+            <select id="newPkgType">
+              <option value="uid" selected>🆔 UID only — শুধু UID দিয়ে অর্ডার</option>
+              <option value="idpass">🔐 ID + Password — আইডি ও পাসওয়ার্ড দিয়ে অর্ডার</option>
             </select>
           </div>
           <div class="pkg-field">
@@ -2358,6 +2483,9 @@
      Null until loaded / when the table is empty — then the hardcoded
      PACKS above are used, so the shop always shows prices. */
   var livePacksByGroup = null;
+  /* Admin-created homepage options (any packages.group_name that is not
+     one of the five built-in groups), in first-appearance order. */
+  var liveCustomGroups = [];
   var byId = {};
   PRODUCTS.forEach(function (p) { byId[p.id] = p; });
   var BN = '০১২৩৪৫৬৭৮৯';
@@ -2408,18 +2536,35 @@
   function renderNotice(text) {
     noticeText = String(text || '').trim() || defaultNoticeText;
     track.textContent = '';
-    for (var i = 0; i < 2; i++) {
+    track.style.animation = 'none';
+    var first = el('span', '', noticeText);
+    track.appendChild(first);
+    /* Duplicate enough copies to fill at least twice the visible width
+       (a short notice with only 2 copies looked frozen / left a gap),
+       always an even count so the -50% loop is seamless. */
+    var boxWidth = track.parentElement ? track.parentElement.clientWidth : 0;
+    var spanWidth = first.offsetWidth || Math.max(200, noticeText.length * 8);
+    var copies = Math.max(2, Math.ceil((boxWidth * 2 + spanWidth) / spanWidth));
+    if (copies % 2) copies++;
+    for (var i = 1; i < copies; i++) {
       var noticeSpan = el('span', '', noticeText);
-      if (i > 0) noticeSpan.setAttribute('aria-hidden', 'true');
+      noticeSpan.setAttribute('aria-hidden', 'true');
       track.appendChild(noticeSpan);
     }
-    /* Restart the loop cleanly; longer text runs longer so speed stays even. */
-    track.style.animation = 'none';
+    /* Restart the loop cleanly; speed stays even (~75px per second). */
     void track.offsetWidth;
     track.style.animation = '';
-    track.style.animationDuration = Math.max(12, Math.min(90, noticeText.length / 9)) + 's';
+    track.style.animationDuration =
+      Math.max(10, Math.min(120, (spanWidth * copies / 2) / 75)) + 's';
   }
   renderNotice(noticeText);
+  var noticeResizeTimer = null, noticeLastWidth = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (Math.abs(window.innerWidth - noticeLastWidth) < 40) return;
+    noticeLastWidth = window.innerWidth;
+    clearTimeout(noticeResizeTimer);
+    noticeResizeTimer = setTimeout(function () { renderNotice(noticeText); }, 250);
+  });
   var marquee = track.parentElement;
   marquee.addEventListener('touchstart', function () { marquee.classList.add('paused'); }, { passive: true });
   marquee.addEventListener('touchend', function () { marquee.classList.remove('paused'); }, { passive: true });
@@ -2523,7 +2668,7 @@
     { name: 'Wallet', color: '#0e9f6e', sub: 'ব্যালান্স' }
   ];
   var PAY_NUMBER = '01859588571';
-  var order = { product: null, pack: null, payment: 'bKash', uid: '', playerName: '', mobile: '', trx: '', orderNo: '', coupon: null, discount: 0 };
+  var order = { product: null, pack: null, payment: 'bKash', uid: '', playerName: '', mobile: '', trx: '', orderNo: '', coupon: null, discount: 0, purchaseType: 'uid', accountId: '', password: '' };
   /* Coupons (Admin-managed via site_settings key='coupons'; fallback below)
      + Spin & Win codes kept in this browser + Wallet balance. */
   var DEFAULT_COUPONS = [{ code: 'BD21OFF5', type: 'percent', value: 5, min: 0, active: true }];
@@ -2644,27 +2789,36 @@
       if (livePacksByGroup) return livePacksByGroup[groupId] || [];
       return PACKS[String(productId)] || [];
     };
+    var ptype = function (groupId) {
+      return (typeof liveGroupTypes !== 'undefined' && liveGroupTypes && liveGroupTypes[groupId]) || 'uid';
+    };
     return [
       { id: 'diamond', productId: 75, productName: 'Free Fire Diamond Top Up',
-        title: '💎 Diamond Packages — ডায়মন্ড প্যাকেজ',
+        title: '💎 Diamond Packages — ডায়মন্ড প্যাকেজ', purchaseType: ptype('diamond'),
         packs: src('diamond', 75) },
       { id: 'membership', productId: 105, productName: 'Free Fire Weekly / Monthly Membership',
-        title: '👑 Weekly / Monthly Membership — সাবস্ক্রিপশন',
+        title: '👑 Weekly / Monthly Membership — সাবস্ক্রিপশন', purchaseType: ptype('membership'),
         packs: rename(src('membership', 105), function (n) {
           return n.replace(/^Weekly x/, 'Weekly Membership x').replace(/^Monthly x/, 'Monthly Membership x');
         }) },
       { id: 'levelup', productId: 127, productName: 'Free Fire Level Up Pass',
-        title: '⭐ Level Up Pass',
+        title: '⭐ Level Up Pass', purchaseType: ptype('levelup'),
         packs: rename(src('levelup', 127), function (n) {
           return /^level up pass/i.test(n) ? n : 'Level Up Pass — ' + n;
         }) },
       { id: 'airdrop', productId: 210, productName: 'Free Fire Airdrop Top Up',
-        title: '🪂 Airdrop Top Up',
+        title: '🪂 Airdrop Top Up', purchaseType: ptype('airdrop'),
         packs: src('airdrop', 210) },
       { id: 'like', productId: 241, productName: 'Free Fire Like Top Up (BD Server)',
-        title: '❤️ Like Top Up (BD Server)',
+        title: '❤️ Like Top Up (BD Server)', purchaseType: ptype('like'),
         packs: src('like', 241) }
-    ].filter(function (g) { return g.packs.length; });
+    ].concat(liveCustomGroups.map(function (g) {
+      /* Admin-created option: same order page, only its own packages.
+         productId 75 is just the page template (image / stock). */
+      return { id: g.id, productId: 75, productName: g.name,
+        title: g.icon + ' ' + g.name, icon: g.icon, custom: true, purchaseType: g.purchaseType || 'uid',
+        packs: livePacksByGroup ? (livePacksByGroup[g.id] || []) : [] };
+    })).filter(function (g) { return g.packs.length; });
   }
   function openProduct(id, ffGroup) {
     var groups = ffGroups();
@@ -2685,7 +2839,7 @@
         max: prices.length ? Math.max.apply(null, prices) : p.max
       });
     }
-    order = { product: p, pack: null, payment: 'bKash', uid: '', playerName: '', mobile: '', trx: '', orderNo: '', coupon: null, discount: 0 };
+    order = { product: p, pack: null, payment: 'bKash', uid: '', playerName: '', mobile: '', trx: '', orderNo: '', coupon: null, discount: 0, purchaseType: (isGroupPage && group.purchaseType) || 'uid', accountId: '', password: '' };
     couponInputEl = null; couponMsgEl = null;
     var box = document.getElementById('productContent');
     box.textContent = '';
@@ -2701,11 +2855,14 @@
     meta.appendChild(el('span', 'pv-chip', badgeText(p)));
     meta.appendChild(el('span', 'pv-chip ' + (p.stock ? 'ok' : 'out'), p.stock ? 'In Stock' : 'Out of Stock'));
     if (isGroupPage) meta.appendChild(el('span', 'pv-chip', group.title));
+    meta.appendChild(el('span', 'pv-chip', order.purchaseType === 'idpass' ? '🔐 ID + Password দিয়ে অর্ডার' : '🆔 UID দিয়ে অর্ডার'));
     meta.appendChild(el('span', 'pv-chip', 'bKash · Nagad · Rocket · Upay · Binance'));
     if (currentUser()) meta.appendChild(el('span', 'pv-chip ok', '✓ লগইন করা আছে: ' + customerName()));
     info.appendChild(meta);
     info.appendChild(el('p', 'pv-desc',
-      isGroupPage
+      isGroupPage && order.purchaseType === 'idpass'
+        ? 'নিচে শুধু ' + group.title + ' প্যাকেজগুলোই আছে — পছন্দেরটি সিলেক্ট করুন। এই অপশনের জন্য Game ID ও Password লাগবে (Step 1)। তারপর 01859588571 নম্বরে (bKash/Nagad/Rocket/Upay) Send Money করে TrxID দিয়ে Buy Now চাপুন।'
+        : isGroupPage
         ? 'নিচে শুধু ' + group.title + ' প্যাকেজগুলোই আছে — পছন্দেরটি সিলেক্ট করুন। সঠিক UID দিয়ে Verify Name করুন, তারপর 01859588571 নম্বরে (bKash/Nagad/Rocket/Upay) Send Money করে TrxID দিয়ে Buy Now চাপুন — সরাসরি আপনার UID-তে ডেলিভারি হবে।'
         : isFF(p)
         ? 'সঠিক UID দিন, প্যাকেজ সিলেক্ট করুন, তারপর 01859588571 নম্বরে (bKash/Nagad/Rocket/Upay) Send Money করে TrxID দিয়ে Buy Now চাপুন — ডায়মন্ড সরাসরি আপনার UID-তে পৌঁছে যাবে।'
@@ -2719,7 +2876,56 @@
     head.appendChild(info);
     box.appendChild(head);
 
-    /* Step 1: ID */
+    /* Step 1: UID only, or Game ID + Password for IDPASS options */
+    if (order.purchaseType === 'idpass') {
+      var step1p = el('section', 'step-card');
+      step1p.appendChild(el('h2', '', '', el('span', 'step-num', '1'),
+        document.createTextNode('🔐 Game ID + Password দিন')));
+      step1p.appendChild(el('label', 'idpass-label', 'Game ID (যে আইডি দিয়ে গেমে লগইন করেন)'));
+      var idRow = el('div', 'uid-row');
+      var idWrap = el('div', 'inputwrap');
+      var accountIdInput = el('input');
+      accountIdInput.type = 'text';
+      accountIdInput.placeholder = 'যেমন: আপনার Game ID / Email / Facebook ID';
+      accountIdInput.autocomplete = 'off';
+      accountIdInput.setAttribute('aria-label', 'Game ID');
+      accountIdInput.style.paddingRight = '14px';
+      idWrap.appendChild(accountIdInput);
+      idRow.appendChild(idWrap);
+      step1p.appendChild(idRow);
+      step1p.appendChild(el('label', 'idpass-label', 'Password (গেমের পাসওয়ার্ড)'));
+      var pwRow = el('div', 'uid-row');
+      var pwWrap = el('div', 'inputwrap');
+      var passwordInput = el('input');
+      passwordInput.type = 'password';
+      passwordInput.placeholder = 'আপনার গেমের পাসওয়ার্ড';
+      passwordInput.autocomplete = 'off';
+      passwordInput.setAttribute('aria-label', 'Game Password');
+      var showPw = el('button', 'paste-btn', 'দেখুন');
+      showPw.type = 'button';
+      showPw.addEventListener('click', function () {
+        var show = passwordInput.type === 'password';
+        passwordInput.type = show ? 'text' : 'password';
+        showPw.textContent = show ? 'লুকান' : 'দেখুন';
+      });
+      pwWrap.appendChild(passwordInput); pwWrap.appendChild(showPw);
+      pwRow.appendChild(pwWrap);
+      step1p.appendChild(pwRow);
+      step1p.appendChild(el('p', 'idpass-warn',
+        '⚠️ সতর্কতা: এই প্যাকেজ ডেলিভারির জন্য ID + Password লাগবেই। পাসওয়ার্ড ওয়েবসাইটে সেভ করা হয় না এবং কোনো লিংকেও যায় না — অর্ডার সাবমিটের পর Telegram চ্যাটে আলাদা মেসেজ হিসেবে শুধু মালিককে (BD21 Hasan) পাঠাতে হবে (কপি বাটন পাবেন)। ' +
+        'অর্ডার সম্পন্ন হলে নিরাপত্তার জন্য পাসওয়ার্ড বদলে নিন। OTP / ভেরিফিকেশন কোড কাউকে দেবেন না — আমরা কখনো OTP চাইব না।'));
+      accountIdInput.addEventListener('input', function () {
+        order.accountId = accountIdInput.value.trim();
+        accountIdInput.removeAttribute('aria-invalid');
+      });
+      passwordInput.addEventListener('input', function () {
+        order.password = passwordInput.value;
+        passwordInput.removeAttribute('aria-invalid');
+      });
+      order.accountIdInputEl = accountIdInput;
+      order.passwordInputEl = passwordInput;
+      box.appendChild(step1p);
+    } else {
     var idf = idLabel(p);
     var step1 = el('section', 'step-card');
     step1.appendChild(el('h2', '', '', el('span', 'step-num', '1'), document.createTextNode(idf.label)));
@@ -2793,6 +2999,7 @@
     step1.appendChild(uidRow);
     step1.appendChild(verifyOut);
     box.appendChild(step1);
+    }
 
     /* Step 2: customer mobile number (order updates by SMS) */
     var stepMob = el('section', 'step-card');
@@ -2934,7 +3141,9 @@
     payNoteEl = el('p', 'pay-number-note');
     payBox.appendChild(payNoteEl);
     step3.appendChild(payBox);
-    step3.appendChild(el('p', 'pv-note', 'পেমেন্টের আগে UID ও প্লেয়ারের নাম ভালো করে মিলিয়ে নিন; ভুল UID-তে ডেলিভারি হলে রিফান্ড দেওয়া সম্ভব নয়। অর্ডারের আপডেট আপনার মোবাইল নম্বরে SMS করা হবে।'));
+    step3.appendChild(el('p', 'pv-note', order.purchaseType === 'idpass'
+      ? 'পেমেন্টের আগে Game ID ঠিকমতো লিখেছেন কিনা মিলিয়ে নিন। পাসওয়ার্ড শুধু মালিকের কাছে যাবে; অর্ডার সম্পন্ন হলে পাসওয়ার্ড বদলে নিন। অর্ডারের আপডেট আপনার মোবাইল নম্বরে SMS করা হবে।'
+      : 'পেমেন্টের আগে UID ও প্লেয়ারের নাম ভালো করে মিলিয়ে নিন; ভুল UID-তে ডেলিভারি হলে রিফান্ড দেওয়া সম্ভব নয়। অর্ডারের আপডেট আপনার মোবাইল নম্বরে SMS করা হবে।'));
     box.appendChild(step3);
 
     /* Step 5: TrxID after paying */
@@ -3034,8 +3243,16 @@
       lines.push('Payable: ' + taka(finalPrice()));
     }
     if (referralCodeUsed()) lines.push('Referral Code: ' + referralCodeUsed());
-    lines.push(idLabel(p).label.replace(/^Enter /, '') + ': ' + (order.uid || '-'));
-    if (order.playerName) lines.push('Player Name: ' + order.playerName);
+    if (order.purchaseType === 'idpass') {
+      lines.push('Purchase Type: 🔐 ID + Password');
+      lines.push('Game ID: ' + (order.accountId || '-'));
+      lines.push('Password: কাস্টমার এই চ্যাটে আলাদা মেসেজে পাঠাবেন (নিরাপত্তার জন্য পাসওয়ার্ড লিংকে দেওয়া হয়নি)।');
+      lines.push('⚠️ Password শুধু মালিকের জন্য — ডেলিভারির পর কাস্টমারকে পাসওয়ার্ড বদলাতে বলুন।');
+    } else {
+      lines.push('Purchase Type: 🆔 UID only');
+      lines.push(idLabel(p).label.replace(/^Enter /, '') + ': ' + (order.uid || '-'));
+      if (order.playerName) lines.push('Player Name: ' + order.playerName);
+    }
     lines.push('Mobile (SMS): ' + order.mobile);
     lines.push('Payment: ' + order.payment + (isMobilePay() ? ' — Send Money: ' + PAY_NUMBER : order.payment === 'Wallet' ? ' — Wallet ব্যালান্স থেকে কাটবেন' : ''));
     if (order.payment !== 'Wallet') lines.push('TrxID: ' + (order.trx || 'দেওয়া হয়নি'));
@@ -3052,15 +3269,38 @@
     }
     if (!p.stock) { openModal('Out of Stock', 'এই প্রোডাক্টটি এখন স্টকে নেই। স্টক আসলে জানতে Telegram-এ মেসেজ দিন: @bd21hasan1'); return; }
     if (!order.pack) { openModal('প্যাকেজ সিলেক্ট করুন', 'আগে Step 3 থেকে একটি প্যাকেজ সিলেক্ট করুন, তারপর Buy Now চাপুন।'); return; }
-    if (!order.uid) {
-      openModal(idLabel(p).label, isFF(p)
-        ? 'আগে Step 1-এ আপনার Player UID দিন। Verify Name চেপে প্লেয়ারের নাম মিলিয়ে নিন, তারপর Buy Now চাপুন।'
-        : 'আগে Step 1-এ তথ্যটি দিন, তারপর Buy Now চাপুন।');
-      return;
-    }
-    if (isFF(p) && !validUid(cleanUid(order.uid))) {
-      openModal('ভুল UID', 'UID শুধু সংখ্যা হবে (6–15 ডিজিট)। গেমের প্রোফাইল থেকে UID কপি করে আবার দিন।');
-      return;
+    if (order.purchaseType === 'idpass') {
+      order.accountId = order.accountIdInputEl ? order.accountIdInputEl.value.trim() : order.accountId;
+      order.password = order.passwordInputEl ? order.passwordInputEl.value : order.password;
+      if (!order.accountId || order.accountId.length < 3) {
+        openModal('Game ID দিন', 'আগে Step 1-এ আপনার Game ID দিন (যে আইডি দিয়ে গেমে লগইন করেন), তারপর Buy Now চাপুন।');
+        if (order.accountIdInputEl) {
+          order.accountIdInputEl.setAttribute('aria-invalid', 'true');
+          order.accountIdInputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(function () { order.accountIdInputEl.focus(); }, 350);
+        }
+        return;
+      }
+      if (!order.password || order.password.length < 4) {
+        openModal('Password দিন', 'এই প্যাকেজের জন্য গেমের Password লাগবে — Step 1-এ সঠিক পাসওয়ার্ড দিন। পাসওয়ার্ড শুধু মালিকের (BD21 Hasan) কাছে যাবে, ওয়েবসাইটে সেভ হয় না।');
+        if (order.passwordInputEl) {
+          order.passwordInputEl.setAttribute('aria-invalid', 'true');
+          order.passwordInputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(function () { order.passwordInputEl.focus(); }, 350);
+        }
+        return;
+      }
+    } else {
+      if (!order.uid) {
+        openModal(idLabel(p).label, isFF(p)
+          ? 'আগে Step 1-এ আপনার Player UID দিন। Verify Name চেপে প্লেয়ারের নাম মিলিয়ে নিন, তারপর Buy Now চাপুন।'
+          : 'আগে Step 1-এ তথ্যটি দিন, তারপর Buy Now চাপুন।');
+        return;
+      }
+      if (isFF(p) && !validUid(cleanUid(order.uid))) {
+        openModal('ভুল UID', 'UID শুধু সংখ্যা হবে (6–15 ডিজিট)। গেমের প্রোফাইল থেকে UID কপি করে আবার দিন।');
+        return;
+      }
     }
     order.mobile = normalizeMobile(mobileInputEl ? mobileInputEl.value : order.mobile);
     if (!validMobile(order.mobile)) {
@@ -3098,7 +3338,10 @@
     var p = order.product;
     var body = document.getElementById('modalBody');
     body.textContent = '';
-    body.appendChild(el('span', '', 'সব তথ্য মিলিয়ে নিচের সাবমিট বাটনে চাপ দিন। অর্ডারটি আপনার “আমার অর্ডার”-এ সেভ হয়ে Telegram Bot খুলে যাবে — সেখানে শুধু Send চাপলেই অর্ডার আমাদের কাছে পৌঁছে যাবে।'));
+    body.appendChild(el('span', '', 'সব তথ্য মিলিয়ে নিচের সাবমিট বাটনে চাপ দিন। অর্ডারটি আপনার “আমার অর্ডার”-এ সেভ হয়ে Telegram Bot খুলে যাবে — সেখানে শুধু Send চাপলেই অর্ডার আমাদের কাছে পৌঁছে যাবে।' +
+      (order.purchaseType === 'idpass'
+        ? ' ⚠️ আপনার Password ওয়েবসাইটে সেভ হয় না এবং লিংকেও যায় না — সাবমিটের পর Telegram চ্যাটে আলাদা মেসেজে শুধু মালিককে পাঠাতে হবে (কপি বাটন আসবে)। অর্ডার সম্পন্ন হলে পাসওয়ার্ড বদলে নিন।'
+        : '')));
     var dl = el('dl', 'order-summary');
     function row(k, v) { dl.appendChild(el('div', '', '', el('dt', '', k), el('dd', '', v))); }
     dl.appendChild(el('div', 'order-no', '', el('dt', '', 'Order No'), el('dd', '', order.orderNo)));
@@ -3113,8 +3356,15 @@
       row('Coupon ' + order.coupon.code, '−' + taka(orderDiscount()));
       row('Payable (পাঠানোর পরিমাণ)', taka(finalPrice()));
     }
-    row(idLabel(p).label.replace(/^Enter /, ''), order.uid);
-    if (order.playerName) row('Player Name', order.playerName);
+    if (order.purchaseType === 'idpass') {
+      row('Purchase Type', '🔐 ID + Password');
+      row('Game ID', order.accountId);
+      row('Password', '•••••• (শুধু মালিকের কাছে যাবে)');
+    } else {
+      row('Purchase Type', '🆔 UID only');
+      row(idLabel(p).label.replace(/^Enter /, ''), order.uid);
+      if (order.playerName) row('Player Name', order.playerName);
+    }
     row('Mobile (SMS)', order.mobile);
     row('Payment', order.payment + (isMobilePay() ? ' (Send Money)' : ''));
     if (isMobilePay()) dl.appendChild(el('div', 'pay-num', '', el('dt', '', 'Payment Number'), el('dd', '', PAY_NUMBER)));
@@ -3153,6 +3403,17 @@
           'আপনার অর্ডার নম্বর: ' + submittedOrderNo + '\n' +
           'Telegram Bot খুলে গেছে — সেখানে শুধু Send চাপলেই অর্ডার আমাদের কাছে পৌঁছে যাবে। ' +
           'ফিরে এসে “আমার অর্ডার”-এ এই অর্ডারটির অবস্থা দেখতে পাবেন।'));
+        if (order.purchaseType === 'idpass') {
+          success.appendChild(el('p', 'order-success-text',
+            '🔐 শেষ ধাপ: Telegram চ্যাটে অর্ডারটা Send করার পর, আপনার গেমের Password আলাদা একটি মেসেজ হিসেবে ওই চ্যাটেই পাঠান — ' +
+            'নিরাপত্তার জন্য পাসওয়ার্ড লিংকে দেওয়া হয়নি। নিচের বাটনে কপি করে Telegram-এ Paste করে Send করুন।'));
+          var copyPwBtn = el('button', 'my-orders-btn', '📋 Password কপি করুন');
+          copyPwBtn.type = 'button';
+          copyPwBtn.addEventListener('click', function () {
+            copyText(order.password, copyPwBtn, '✓ Password কপি হয়েছে — Telegram-এ Paste করে Send করুন');
+          });
+          success.appendChild(copyPwBtn);
+        }
         var myBtn = el('button', 'my-orders-btn', 'আমার অর্ডার দেখুন');
         myBtn.type = 'button';
         myBtn.addEventListener('click', function () {
@@ -3205,7 +3466,7 @@
   function closeModal() { backdrop.hidden = true; }
   var INFO = {
     about: ['About Us', 'BD21 Hasan বাংলাদেশের গেমারদের জন্য বিশ্বস্ত গেম টপ-আপ সার্ভিস। Free Fire ডায়মন্ড, Weekly/Monthly মেম্বারশিপ, Level Up Pass, Like ও Airdrop — বিকাশ, নগদ, রকেটে পেমেন্ট করে দ্রুত ডেলিভারি পান।\n\nসাপোর্ট: Telegram @bd21hasan1'],
-    privacy: ['Privacy Policy', 'অর্ডারের জন্য দেওয়া UID, ইমেইল বা নম্বর শুধুমাত্র ডেলিভারির কাজেই ব্যবহার করা হয়, কারো কাছে বিক্রি বা শেয়ার করা হয় না।\n\nকখনোই আপনার গেমের পাসওয়ার্ড বা OTP চাওয়া হবে না — কেউ চাইলে সেটি প্রতারণা, সাবধান থাকুন।'],
+    privacy: ['Privacy Policy', 'অর্ডারের জন্য দেওয়া UID, ইমেইল বা নম্বর শুধুমাত্র ডেলিভারির কাজেই ব্যবহার করা হয়, কারো কাছে বিক্রি বা শেয়ার করা হয় না।\n\nশুধু “🔐 ID + Password” লেখা প্যাকেজের জন্যই অর্ডার ফর্মে গেমের পাসওয়ার্ড চাওয়া হয়; সেই পাসওয়ার্ড ওয়েবসাইটে সেভ করা হয় না এবং কোনো লিংকেও যায় না — অর্ডারের পর Telegram চ্যাটে আলাদা মেসেজে শুধু মালিককে পাঠাতে হয়। অর্ডার সম্পন্ন হলে পাসওয়ার্ড বদলে নিন। OTP / ভেরিফিকেশন কোড কখনোই চাওয়া হবে না — কেউ চাইলে সেটি প্রতারণা, সাবধান থাকুন।'],
     terms: ['Terms and Conditions', '• ১৮ বছরের নিচে কেউ অর্ডার করবেন না।\n• অর্ডারের আগে UID ও প্লেয়ারের নাম মিলিয়ে নিন — ভুল UID-তে ডেলিভারি হলে দায় ক্রেতার।\n• দাম যেকোনো সময় পরিবর্তন হতে পারে; সাইটে দেখানো প্যাকেজের দাম অনুযায়ী 01859588571 নম্বরে Send Money করুন।\n• পেমেন্ট কনফার্ম হওয়ার পর ডেলিভারি শুরু হয়।'],
     refund: ['Return and Refund Policy', 'ডেলিভারি সম্পন্ন হওয়ার পর ডিজিটাল প্রোডাক্টে রিফান্ড দেওয়া হয় না।\n\nআমাদের ভুলে ডেলিভারি না হলে বা ভুল প্রোডাক্ট গেলে সম্পূর্ণ রিফান্ড অথবা পুনরায় ডেলিভারি দেওয়া হবে। সমস্যা হলে পেমেন্টের স্ক্রিনশটসহ Telegram-এ মেসেজ দিন।'],
     payment: ['Payment Guide', '1. প্রথমে অ্যাকাউন্টে লগইন করুন (অ্যাকাউন্ট না থাকলে উপরে “রেজিস্টার” করে নিন)। তারপর UID, মোবাইল নম্বর ও প্যাকেজ সিলেক্ট করে পেমেন্ট মেথড বেছে নিন।\n2. সব পেমেন্টের একই নম্বর 01859588571 — bKash/Nagad/Rocket/Upay যেটাতেই হোক, এই নম্বরে প্যাকেজের দাম Send Money করুন।\n3. টাকা পাঠানোর পর SMS / অ্যাপে পাওয়া TrxID টা Step 5-এ বসিয়ে Buy Now চাপুন — অর্ডার নম্বর তৈরি হবে।\n4. অর্ডারের বিবরণ মিলিয়ে “সাবমিট করুন” বাটনে চাপ দিন — অর্ডার আপনার অ্যাকাউন্টের “আমার অর্ডার”-এ সেভ হয়ে Telegram Bot খুলে যাবে, সেখানে শুধু Send চাপলেই অর্ডার আমাদের কাছে পৌঁছে যাবে। ডেলিভারির অবস্থা “আমার অর্ডার”-এই দেখতে পাবেন।\n\nসতর্কতা: 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।']
@@ -4811,9 +5072,13 @@
         user_id: currentUser().id,
         customer_name: customerName(),
         mobile: order.mobile,
-        game_uid: order.uid || null,
-        player_name: order.playerName || null,
-        package_name: order.product.name + ' — ' + (order.pack ? order.pack.name : '') + (orderDiscount() ? ' [Coupon ' + order.coupon.code + ' −' + taka(orderDiscount()) + ']' : ''),
+        /* ID+Password orders: Game ID is stored, the password never is —
+           it reaches the owner only inside the Telegram order text. */
+        game_uid: (order.purchaseType === 'idpass' ? order.accountId : order.uid) || null,
+        player_name: order.purchaseType === 'idpass' ? null : (order.playerName || null),
+        package_name: order.product.name + ' — ' + (order.pack ? order.pack.name : '') +
+          (order.purchaseType === 'idpass' ? ' [🔐 ID+Password]' : ' [🆔 UID]') +
+          (orderDiscount() ? ' [Coupon ' + order.coupon.code + ' −' + taka(orderDiscount()) + ']' : ''),
         amount_taka: Math.round(finalPrice()),
         payment_method: order.payment,
         trx_id: order.trx || null,
@@ -4919,7 +5184,7 @@
         if (o.created_at) meta.appendChild(el('span', '', 'তারিখ: ' + orderDateText(o.created_at)));
         card.appendChild(meta);
         var meta2 = el('div', 'oc-meta');
-        if (o.game_uid) meta2.appendChild(el('span', '', 'UID: ' + o.game_uid));
+        if (o.game_uid) meta2.appendChild(el('span', '', (/ID\+Password/.test(o.package_name || '') ? '🔐 Game ID: ' : 'UID: ') + o.game_uid));
         if (o.player_name) meta2.appendChild(el('span', '', 'প্লেয়ার: ' + o.player_name));
         if (o.mobile) meta2.appendChild(el('span', '', 'মোবাইল: ' + o.mobile));
         if (o.trx_id) meta2.appendChild(el('span', '', 'TrxID: ' + o.trx_id));
@@ -5056,7 +5321,8 @@
       if (o.trx_id) meta2.appendChild(el('span', '', 'TrxID: ' + o.trx_id));
       card.appendChild(meta2);
       var meta3 = el('div', 'oc-meta');
-      if (o.game_uid) meta3.appendChild(el('span', '', 'UID: ' + o.game_uid));
+      if (o.game_uid) meta3.appendChild(el('span', '', (/ID\+Password/.test(o.package_name || '') ? '🔐 Game ID: ' : 'UID: ') + o.game_uid));
+      if (/ID\+Password/.test(o.package_name || '')) meta3.appendChild(el('span', '', '🔐 ID+Password অর্ডার — পাসওয়ার্ড কাস্টমার Telegram চ্যাটে আলাদা মেসেজে পাঠাবেন (ওয়েবসাইটে সেভ হয় না)'));
       if (o.player_name) meta3.appendChild(el('span', '', 'প্লেয়ার: ' + o.player_name));
       if (o.created_at) meta3.appendChild(el('span', '', 'তারিখ: ' + orderDateText(o.created_at)));
       if (meta3.children.length) card.appendChild(meta3);
@@ -5168,8 +5434,17 @@
       title: '❤️ Like Top Up (BD Server)',
       liveSub: 'BD Server-এ Like প্যাকেজ' }
   ];
+  /* Purchase type is stored as a group_name suffix — no extra SQL needed:
+     "Diamond" / "🎁 Evo Gun" = UID only (default),
+     "Diamond [IDPASS]" / "🎁 Evo Gun [IDPASS]" = ID + Password. */
+  function pkgGroupBase(dbName) {
+    return String(dbName || '').trim().replace(/\s*\[IDPASS\]\s*$/i, '').trim();
+  }
+  function pkgGroupType(dbName) {
+    return /\[IDPASS\]\s*$/i.test(String(dbName || '').trim()) ? 'idpass' : 'uid';
+  }
   function pkgGroupId(dbName) {
-    var n = String(dbName || '').trim().toLowerCase().replace(/[\s_-]+/g, ' ');
+    var n = pkgGroupBase(dbName).toLowerCase().replace(/[\s_-]+/g, ' ');
     if (n === 'diamond' || n === 'diamonds') return 'diamond';
     if (n === 'membership' || n === 'weekly monthly' || n === 'weekly' || n === 'monthly') return 'membership';
     if (n === 'level up' || n === 'levelup' || n === 'level up pass') return 'levelup';
@@ -5177,6 +5452,34 @@
     if (n === 'like' || n === 'likes') return 'like';
     return '';
   }
+  var OPTION_ICONS = ['🎁', '🔥', '🎮', '🏆', '⚡', '🎯', '🚀', '💰', '👕', '🔫', '🐾', '💎', '👑', '⭐', '❤️'];
+  /* Parse any packages.group_name into an option definition. Built-in
+     groups keep their fixed id/title; anything else is an Admin-created
+     option whose icon is the first token of group_name ("🎁 Evo Gun"). */
+  function parsePkgGroup(dbName) {
+    var raw = String(dbName || '').trim();
+    var base = pkgGroupBase(raw);
+    var type = pkgGroupType(raw);
+    var knownId = pkgGroupId(raw);
+    if (knownId) {
+      var def = pkgGroupById(knownId);
+      return { id: knownId, dbName: raw, baseDbName: base, custom: false,
+        icon: def.title.split(' ')[0], name: def.title.replace(/^\S+\s+/, ''),
+        title: def.title, purchaseType: type };
+    }
+    var icon = '🎁', name = base;
+    var m = base.match(/^(\S+)\s+(.+)$/);
+    if (m && !/[A-Za-z0-9\u0980-\u09FF]/.test(m[1])) { icon = m[1]; name = m[2].trim(); }
+    var hash = 0, key = base.toLowerCase();
+    for (var i = 0; i < key.length; i++) hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
+    return { id: 'custom-' + Math.abs(hash).toString(36), dbName: raw, baseDbName: base,
+      custom: true, icon: icon, name: name, title: icon + ' ' + name, purchaseType: type };
+  }
+  function optionDbName(icon, name, purchaseType) {
+    return (icon ? icon + ' ' : '') + String(name || '').trim() +
+      (purchaseType === 'idpass' ? ' [IDPASS]' : '');
+  }
+  var liveGroupTypes = {};
   function pkgGroupById(id) {
     for (var i = 0; i < PKG_GROUPS.length; i++) if (PKG_GROUPS[i].id === id) return PKG_GROUPS[i];
     return null;
@@ -5208,6 +5511,8 @@
   function updateHomeOptions() {
     var byGroup = {};
     ffGroups().forEach(function (g) { byGroup[g.id] = g; });
+    /* Admin-created option cards are rebuilt from live packages each time. */
+    document.querySelectorAll('.ff-option.custom-option').forEach(function (card) { card.remove(); });
     document.querySelectorAll('.ff-option').forEach(function (card) {
       if (card.hasAttribute('data-open-checker') || card.hasAttribute('data-open-playercard')) { card.hidden = false; return; }
       var gid = card.getAttribute('data-ff-group');
@@ -5229,9 +5534,46 @@
         .filter(function (v) { return v > 0; });
       if (count) count.textContent = group.packs.length + 'টি প্যাকেজ';
       var def = pkgGroupById(gid);
-      if (sub && def) sub.textContent = def.liveSub;
+      if (sub && def) sub.textContent = def.liveSub +
+        (group.purchaseType === 'idpass' ? ' • 🔐 ID + Password দিয়ে অর্ডার' : '');
       if (from && prices.length) from.textContent = taka(Math.min.apply(null, prices));
     });
+    /* New homepage cards for Admin-created options, placed after the
+       built-in options and before FF ID Checker / Player Card Maker. */
+    if (livePacksByGroup && liveCustomGroups.length) {
+      var optionsBox = document.querySelector('.ff-options');
+      var checkerCard = optionsBox ? optionsBox.querySelector('[data-open-checker]') : null;
+      var accents = ['#7c3aed', '#db2777', '#0891b2', '#ea580c', '#059669', '#4f46e5'];
+      liveCustomGroups.forEach(function (g, idx) {
+        var group = byGroup[g.id];
+        if (!optionsBox || !group || !group.packs.length) return;
+        var prices = group.packs.map(function (pk) { return pk.price; })
+          .filter(function (v) { return v > 0; });
+        var card = el('button', 'ff-option third custom-option');
+        card.type = 'button';
+        card.setAttribute('data-ff-group', g.id);
+        card.setAttribute('aria-label', g.name + ' — প্যাকেজ দেখুন');
+        card.style.setProperty('--accent', accents[idx % accents.length]);
+        card.style.setProperty('--accent-soft', 'rgba(124,58,237,.16)');
+        var top = el('span', 'opt-top');
+        top.appendChild(el('span', 'opt-icon', g.icon));
+        top.appendChild(el('span', 'opt-count', group.packs.length + 'টি প্যাকেজ'));
+        card.appendChild(top);
+        card.appendChild(el('h3', '', g.name));
+        card.appendChild(el('p', 'opt-sub', g.name + ' প্যাকেজ — পছন্দেরটি বেছে অর্ডার করুন' +
+          (g.purchaseType === 'idpass' ? ' • 🔐 ID + Password দিয়ে অর্ডার' : ' • UID দিয়ে অর্ডার')));
+        var foot = el('span', 'opt-foot');
+        var fromSpan = el('span', 'opt-from');
+        fromSpan.appendChild(document.createTextNode('From '));
+        fromSpan.appendChild(el('strong', '', prices.length ? taka(Math.min.apply(null, prices)) : ''));
+        foot.appendChild(fromSpan);
+        foot.appendChild(el('span', 'opt-go', 'দেখুন →'));
+        card.appendChild(foot);
+        card.addEventListener('click', function () { openProduct(75, g.id); });
+        if (checkerCard) optionsBox.insertBefore(card, checkerCard);
+        else optionsBox.appendChild(card);
+      });
+    }
     /* Keep the hero membership slide in step with live prices. */
     if (livePacksByGroup && livePacksByGroup.membership) {
       var findPrice = function (re) {
@@ -5253,19 +5595,26 @@
   function applyLivePackageRows(rows) {
     var map = {};
     PKG_GROUPS.forEach(function (g) { map[g.id] = []; });
+    var customs = [];
+    var types = {};
     var valid = 0;
     (rows || []).slice().sort(function (a, b) {
       return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
     }).forEach(function (row) {
-      var gid = pkgGroupId(row.group_name);
+      var parsed = parsePkgGroup(row.group_name);
       var name = String(row.name || '').trim();
       var price = pkgPrice(row);
-      if (!gid || !name || !(price > 0)) return;
-      map[gid].push({ name: name, price: price, regular: price, stock: true, dbId: row.id });
+      if (!parsed.baseDbName || !name || !(price > 0)) return;
+      if (!map[parsed.id]) { map[parsed.id] = []; customs.push(parsed); }
+      if (!types[parsed.id]) types[parsed.id] = parsed.purchaseType;
+      map[parsed.id].push({ name: name, price: price, regular: price, stock: true, dbId: row.id });
       valid++;
     });
+    liveCustomGroups = valid ? customs : [];
+    liveGroupTypes = types;
     livePacksByGroup = valid ? map : null;
     updateHomeOptions();
+    if (typeof refreshNewPkgGroupOptions === 'function') refreshNewPkgGroupOptions();
     return valid;
   }
   /* NOTICE text from Supabase site_settings (key='notice'), set by Admin.
@@ -5329,30 +5678,269 @@
     if (adminTab === 'report' && typeof renderAdminReport === 'function') { if (!adminLoaded) loadAdminOrders(); else renderAdminReport(); }
     if (adminTab === 'customers' && typeof renderAdminCustomers === 'function') { if (!adminLoaded) loadAdminOrders(); else renderAdminCustomers(); }
   }
+  /* Distinct Admin-created options from every package row (including
+     hidden ones), in first-appearance order. */
+  function adminCustomOptions() {
+    var seen = {}, list = [];
+    (adminPackages || []).slice().sort(function (a, b) {
+      return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
+    }).forEach(function (row) {
+      var parsed = parsePkgGroup(row.group_name);
+      if (!parsed.custom || seen[parsed.dbName]) return;
+      seen[parsed.dbName] = true;
+      parsed.anyActive = (adminPackages || []).some(function (r) {
+        return String(r.group_name || '').trim() === parsed.dbName && r.is_active !== false;
+      });
+      list.push(parsed);
+    });
+    return list;
+  }
+  function syncNewOptionFields() {
+    var sel = document.getElementById('newPkgGroup');
+    var fields = document.getElementById('newOptionFields');
+    if (!sel || !fields) return;
+    fields.hidden = sel.value !== '__new__';
+  }
+  /* Add-package dropdown: built-ins + Admin-created options + create-new.
+     Purchase Type select follows the chosen option's current type. */
+  function refreshNewPkgGroupOptions() {
+    var sel = document.getElementById('newPkgGroup');
+    if (!sel) return;
+    var prev = sel.value;
+    var customs = adminCustomOptions();
+    var seenDb = {};
+    customs.forEach(function (g) { seenDb[g.dbName] = true; });
+    (liveCustomGroups || []).forEach(function (g) {
+      if (!seenDb[g.dbName]) { g.anyActive = true; customs.push(g); seenDb[g.dbName] = true; }
+    });
+    sel.textContent = '';
+    PKG_GROUPS.forEach(function (g) {
+      var type = liveGroupTypes[g.id] || 'uid';
+      var rows = (adminPackages || []).filter(function (r) { return pkgGroupId(r.group_name) === g.id; });
+      if (rows.length) type = parsePkgGroup(rows[0].group_name).purchaseType;
+      var o = el('option', '', g.title + (type === 'idpass' ? ' 🔐 ID+Password' : ''));
+      o.value = rows.length ? String(rows[0].group_name).trim() : g.dbName;
+      sel.appendChild(o);
+    });
+    customs.forEach(function (g) {
+      var o = el('option', '', g.icon + ' ' + g.name +
+        (g.purchaseType === 'idpass' ? ' 🔐 ID+Password' : '') +
+        (g.anyActive === false ? ' (বন্ধ আছে)' : ''));
+      o.value = g.dbName;
+      sel.appendChild(o);
+    });
+    var createOpt = el('option', '', '➕ নতুন অপশন তৈরি করুন');
+    createOpt.value = '__new__';
+    sel.appendChild(createOpt);
+    var exists = Array.prototype.some.call(sel.options, function (o) { return o.value === prev; });
+    sel.value = exists ? prev : sel.options[0].value;
+    syncNewOptionFields();
+    if (sel.value !== refreshNewPkgGroupOptions.lastValue) syncNewPkgType();
+    refreshNewPkgGroupOptions.lastValue = sel.value;
+  }
+  function syncNewPkgType() {
+    var sel = document.getElementById('newPkgGroup');
+    var typeSel = document.getElementById('newPkgType');
+    if (!sel || !typeSel) return;
+    if (sel.value === '__new__') { typeSel.value = 'uid'; return; }
+    var gid = pkgGroupId(sel.value);
+    typeSel.value = pkgGroupType(sel.value) === 'idpass' ? 'idpass'
+      : (gid && liveGroupTypes[gid]) || 'uid';
+  }
+  /* PATCH/DELETE every package row of one option in a single request. */
+  function adminOptionRequest(rows, method, body) {
+    var ids = rows.map(function (r) { return r.id; }).filter(function (v) { return v !== undefined && v !== null; });
+    if (!ids.length) return Promise.resolve({ status: 0, data: {} });
+    return sbRestAuthed('/rest/v1/packages?id=in.(' + ids.map(encodeURIComponent).join(',') + ')', {
+      method: method, prefer: 'return=representation', body: body
+    });
+  }
+  function adminOptionManage(def, rows) {
+    var anyActive = rows.some(function (r) { return r.is_active !== false; });
+    var bar = el('div', 'pkg-option-manage');
+    bar.appendChild(el('span', 'pom-label', def.custom ? '⚙️ অপশন ম্যানেজ:' : '⚙️ কেনার ধরন:'));
+    var iconSel = null, nameInput = null;
+    if (def.custom) {
+      iconSel = el('select');
+      iconSel.setAttribute('aria-label', 'অপশনের আইকন');
+      var icons = OPTION_ICONS.slice();
+      if (icons.indexOf(def.icon) === -1) icons.unshift(def.icon);
+      icons.forEach(function (ic) {
+        var o = el('option', '', ic); o.value = ic; iconSel.appendChild(o);
+      });
+      iconSel.value = def.icon;
+      bar.appendChild(iconSel);
+      nameInput = el('input');
+      nameInput.type = 'text';
+      nameInput.value = def.name;
+      nameInput.maxLength = 60;
+      nameInput.setAttribute('aria-label', 'অপশনের নাম');
+      bar.appendChild(nameInput);
+    }
+    var typeSel = el('select');
+    typeSel.setAttribute('aria-label', 'কেনার ধরন (Purchase Type)');
+    typeSel.style.flex = '1 1 190px';
+    [['uid', '🆔 UID only'], ['idpass', '🔐 ID + Password']].forEach(function (pair) {
+      var o = el('option', '', pair[1]); o.value = pair[0]; typeSel.appendChild(o);
+    });
+    typeSel.value = def.purchaseType || 'uid';
+    bar.appendChild(typeSel);
+    var saveBtn = el('button', 'pom-save', def.custom ? 'নাম/টাইপ সেভ করুন' : 'টাইপ সেভ করুন');
+    saveBtn.type = 'button';
+    bar.appendChild(saveBtn);
+    var toggleBtn = el('button', 'pom-toggle', anyActive ? '🙈 অপশন বন্ধ করুন (Hide)' : '👁️ অপশন চালু করুন (Show)');
+    toggleBtn.type = 'button';
+    bar.appendChild(toggleBtn);
+    var delBtn = null;
+    if (def.custom) {
+      delBtn = el('button', 'pom-del', '🗑️ অপশন মুছে ফেলুন');
+      delBtn.type = 'button';
+      bar.appendChild(delBtn);
+    }
+    function setBusy(busy) {
+      [iconSel, nameInput, typeSel, saveBtn, toggleBtn, delBtn].forEach(function (n) { if (n) n.disabled = busy; });
+    }
+    saveBtn.addEventListener('click', function () {
+      var newDbName;
+      if (def.custom) {
+        var newName = nameInput.value.trim();
+        nameInput.removeAttribute('aria-invalid');
+        if (!newName) {
+          nameInput.setAttribute('aria-invalid', 'true');
+          setAdminPkgMsg('err', '❌ অপশনের নাম লিখুন।');
+          nameInput.focus();
+          return;
+        }
+        var clash = adminCustomOptions().some(function (g) {
+          return g.dbName !== def.dbName && g.name.toLowerCase() === newName.toLowerCase();
+        }) || !!pkgGroupId(newName);
+        if (clash) {
+          nameInput.setAttribute('aria-invalid', 'true');
+          setAdminPkgMsg('err', '❌ “' + newName + '” নামে আগেই একটি অপশন আছে — অন্য নাম দিন।');
+          nameInput.focus();
+          return;
+        }
+        newDbName = optionDbName(iconSel.value, newName, typeSel.value);
+      } else {
+        newDbName = def.baseDbName + (typeSel.value === 'idpass' ? ' [IDPASS]' : '');
+      }
+      if (rows.every(function (r) { return String(r.group_name).trim() === newDbName; })) {
+        setAdminPkgMsg('ok', 'কোনো বদল হয়নি — অপশনটা আগের মতোই আছে।');
+        return;
+      }
+      setBusy(true);
+      setAdminPkgMsg('wait', '⏳ অপশন আপডেট করা হচ্ছে…');
+      adminOptionRequest(rows, 'PATCH', { group_name: newDbName }).then(function (r) {
+        if (r.status === 200 && Array.isArray(r.data) && r.data.length) {
+          rows.forEach(function (row) { row.group_name = newDbName; });
+          setAdminPkgMsg('ok', '✓ অপশন আপডেট হয়েছে — হোমপেজ ও অর্ডার পেজে এখন নতুন নাম/টাইপ দেখাবে (' +
+            (typeSel.value === 'idpass' ? '🔐 ID + Password' : '🆔 UID only') + ')।');
+          renderAdminPackages();
+          fetchLivePackages();
+          return;
+        }
+        setBusy(false);
+        setAdminPkgMsg('err', '❌ অপশন আপডেট হয়নি। Supabase-এ packages টেবিলের SQL Run করা আছে কিনা দেখুন।' + pkgErrDetail(r.data));
+      }, function () {
+        setBusy(false);
+        setAdminPkgMsg('err', '❌ নেটওয়ার্ক সমস্যা — অপশন আপডেট হয়নি। আবার চেষ্টা করুন।');
+      });
+    });
+    toggleBtn.addEventListener('click', function () {
+      var next = !anyActive;
+      setBusy(true);
+      setAdminPkgMsg('wait', '⏳ “' + def.name + '” অপশন ' + (next ? 'চালু' : 'বন্ধ') + ' করা হচ্ছে…');
+      adminOptionRequest(rows, 'PATCH', { is_active: next }).then(function (r) {
+        if (r.status === 200 && Array.isArray(r.data) && r.data.length) {
+          rows.forEach(function (row) { row.is_active = next; });
+          setAdminPkgMsg('ok', next
+            ? '✓ “' + def.name + '” চালু হয়েছে — হোমপেজে কার্ড দেখাবে।'
+            : '✓ “' + def.name + '” বন্ধ করা হয়েছে — হোমপেজে কার্ড আর দেখাবে না (প্যাকেজ মুছা হয়নি, পরে চালু করা যাবে)।');
+          renderAdminPackages();
+          fetchLivePackages();
+          return;
+        }
+        setBusy(false);
+        setAdminPkgMsg('err', '❌ হয়নি। Supabase-এ packages টেবিলের SQL Run করা আছে কিনা দেখুন।' + pkgErrDetail(r.data));
+      }, function () {
+        setBusy(false);
+        setAdminPkgMsg('err', '❌ নেটওয়ার্ক সমস্যা — হয়নি। আবার চেষ্টা করুন।');
+      });
+    });
+    if (delBtn) {
+      var delTimer = null;
+      delBtn.addEventListener('click', function () {
+        if (!delBtn.classList.contains('armed')) {
+          delBtn.classList.add('armed');
+          delBtn.textContent = 'সত্যিই মুছবেন? এই অপশনের সব প্যাকেজ মুছে যাবে — আবার চাপুন';
+          clearTimeout(delTimer);
+          delTimer = setTimeout(function () {
+            delBtn.classList.remove('armed');
+            delBtn.textContent = '🗑️ অপশন মুছে ফেলুন';
+          }, 5000);
+          return;
+        }
+        clearTimeout(delTimer);
+        setBusy(true);
+        setAdminPkgMsg('wait', '⏳ “' + def.name + '” অপশন মুছে ফেলা হচ্ছে…');
+        adminOptionRequest(rows, 'DELETE').then(function (r) {
+          if ((r.status === 200 || r.status === 204) && Array.isArray(r.data) && r.data.length) {
+            adminPackages = adminPackages.filter(function (x) { return rows.indexOf(x) === -1; });
+            setAdminPkgMsg('ok', '✓ “' + def.name + '” অপশন ও তার সব প্যাকেজ মুছে ফেলা হয়েছে — হোমপেজে আর দেখাবে না।');
+            renderAdminPackages();
+            fetchLivePackages();
+            return;
+          }
+          setBusy(false);
+          delBtn.classList.remove('armed');
+          delBtn.textContent = '🗑️ অপশন মুছে ফেলুন';
+          setAdminPkgMsg('err', '❌ মুছা যায়নি। Supabase-এ packages টেবিলের SQL Run করা আছে কিনা দেখুন।' + pkgErrDetail(r.data));
+        }, function () {
+          setBusy(false);
+          delBtn.classList.remove('armed');
+          delBtn.textContent = '🗑️ অপশন মুছে ফেলুন';
+          setAdminPkgMsg('err', '❌ নেটওয়ার্ক সমস্যা — মুছা যায়নি। আবার চেষ্টা করুন।');
+        });
+      });
+    }
+    return bar;
+  }
   function renderAdminPackages() {
     var box = document.getElementById('adminPackagesContent');
     var countEl = document.getElementById('adminPkgCount');
     document.getElementById('pkgSeedCard').hidden = !(adminPackagesLoaded && !adminPackages.length);
     box.textContent = '';
+    refreshNewPkgGroupOptions();
     if (!adminPackagesLoaded) { countEl.textContent = ''; return; }
     countEl.textContent = adminPackages.length
       ? 'মোট ' + bnNum(adminPackages.length) + 'টি প্যাকেজ — নাম বা দাম বদলে “সেভ করুন” চাপলেই ওয়েবসাইটে নতুনটা দেখাবে।'
       : 'এখনো কোনো প্যাকেজ যোগ করা হয়নি।';
-    var groupsToShow = PKG_GROUPS.slice();
-    var knownIds = {};
-    PKG_GROUPS.forEach(function (g) { knownIds[g.id] = true; });
-    if (adminPackages.some(function (r) { return !knownIds[pkgGroupId(r.group_name)]; })) {
-      groupsToShow.push({ id: '', dbName: '', title: 'অন্যান্য প্যাকেজ' });
-    }
+    var groupsToShow = PKG_GROUPS.map(function (g) {
+      var rows0 = adminPackages.filter(function (r) { return pkgGroupId(r.group_name) === g.id; });
+      var parsed = rows0.length ? parsePkgGroup(rows0[0].group_name)
+        : { id: g.id, dbName: g.dbName, baseDbName: g.dbName, custom: false, purchaseType: 'uid' };
+      parsed.title = g.title;
+      parsed.name = g.title.replace(/^\S+\s+/, '');
+      return parsed;
+    }).concat(adminCustomOptions());
     groupsToShow.forEach(function (def) {
-      var rows = adminPackages.filter(function (r) { return pkgGroupId(r.group_name) === def.id; })
-        .slice().sort(function (a, b) { return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0); });
+      var rows = adminPackages.filter(function (r) {
+        return def.custom
+          ? String(r.group_name || '').trim() === def.dbName
+          : pkgGroupId(r.group_name) === def.id;
+      }).slice().sort(function (a, b) { return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0); });
       if (!rows.length && adminPackages.length) return;
       var section = el('section', 'pkg-group');
       var head = el('div', 'pkg-group-head');
       head.appendChild(el('h3', '', def.title));
       head.appendChild(el('span', 'pkg-group-count', bnNum(rows.length) + 'টি প্যাকেজ'));
+      head.appendChild(el('span', 'pkg-group-count',
+        def.purchaseType === 'idpass' ? '🔐 ID + Password' : '🆔 UID only'));
+      if (rows.length && !rows.some(function (r) { return r.is_active !== false; })) {
+        head.appendChild(el('span', 'pkg-group-count', '🙈 বন্ধ আছে'));
+      }
       section.appendChild(head);
+      if (rows.length) section.appendChild(adminOptionManage(def, rows));
       if (!rows.length) {
         section.appendChild(el('p', 'admin-count', 'এই অপশনে এখনো কোনো প্যাকেজ নেই — উপরের ফর্ম থেকে যোগ করুন।'));
       }
@@ -5612,18 +6200,57 @@
   });
   document.getElementById('adminPkgRefreshBtn').addEventListener('click', loadAdminPackages);
 
+  document.getElementById('newPkgGroup').addEventListener('change', function () {
+    syncNewOptionFields();
+    syncNewPkgType();
+    refreshNewPkgGroupOptions.lastValue = this.value;
+    if (this.value === '__new__') {
+      var n = document.getElementById('newOptName');
+      if (n) n.focus();
+    }
+  });
   document.getElementById('addPackageForm').addEventListener('submit', function (e) {
     e.preventDefault();
     if (!isAdmin()) return;
     var groupSel = document.getElementById('newPkgGroup');
+    var typeSel = document.getElementById('newPkgType');
+    var optIconSel = document.getElementById('newOptIcon');
+    var optNameInput = document.getElementById('newOptName');
     var nameInput = document.getElementById('newPkgName');
     var priceInput = document.getElementById('newPkgPrice');
     var addBtn = document.getElementById('addPackageBtn');
-    var groupName = groupSel.value;
+    var isNewOption = groupSel.value === '__new__';
+    var purchaseType = typeSel.value === 'idpass' ? 'idpass' : 'uid';
     var name = nameInput.value.trim();
     var price = Math.round(Number(priceInput.value));
-    nameInput.removeAttribute('aria-invalid');
-    priceInput.removeAttribute('aria-invalid');
+    [nameInput, priceInput, optNameInput].forEach(function (i) { i.removeAttribute('aria-invalid'); });
+    var groupName, optLabel;
+    if (isNewOption) {
+      var optName = optNameInput.value.trim();
+      if (!optName) {
+        optNameInput.setAttribute('aria-invalid', 'true');
+        setAdminPkgMsg('err', '❌ নতুন অপশনের নাম লিখুন (যেমন: Evo Gun Vault)।');
+        optNameInput.focus();
+        return;
+      }
+      var clash = adminCustomOptions().some(function (g) {
+        return g.name.toLowerCase() === optName.toLowerCase();
+      }) || (liveCustomGroups || []).some(function (g) {
+        return g.name.toLowerCase() === optName.toLowerCase();
+      }) || !!pkgGroupId(optName);
+      if (clash) {
+        optNameInput.setAttribute('aria-invalid', 'true');
+        setAdminPkgMsg('err', '❌ “' + optName + '” নামে আগেই একটি অপশন আছে — উপরের ড্রপডাউন থেকে সেই অপশনটা বেছে নিন, অথবা অন্য নাম দিন।');
+        optNameInput.focus();
+        return;
+      }
+      groupName = optionDbName(optIconSel.value, optName, purchaseType);
+      optLabel = optIconSel.value + ' ' + optName;
+    } else {
+      var parsed = parsePkgGroup(groupSel.value);
+      groupName = parsed.baseDbName + (purchaseType === 'idpass' ? ' [IDPASS]' : '');
+      optLabel = parsed.title;
+    }
     if (!name) {
       nameInput.setAttribute('aria-invalid', 'true');
       setAdminPkgMsg('err', '❌ নতুন প্যাকেজের নাম লিখুন।');
@@ -5636,35 +6263,68 @@
       priceInput.focus();
       return;
     }
-    var gid = pkgGroupId(groupName);
+    /* Rows of the chosen existing option whose type would change. */
+    var existingRows = isNewOption ? [] : adminPackages.filter(function (r) {
+      var rp = parsePkgGroup(r.group_name);
+      var sp = parsePkgGroup(groupSel.value);
+      return sp.custom ? rp.dbName === sp.dbName : rp.id === sp.id;
+    });
+    var typeChanged = existingRows.some(function (r) {
+      return String(r.group_name).trim() !== groupName;
+    });
     var maxSort = 0;
     adminPackages.forEach(function (r) {
-      if (pkgGroupId(r.group_name) === gid) {
+      if (isNewOption || existingRows.indexOf(r) !== -1) {
         maxSort = Math.max(maxSort, Number(r.sort_order) || 0);
       }
     });
     addBtn.disabled = true;
     addBtn.textContent = 'যোগ হচ্ছে…';
     setAdminPkgMsg('wait', '⏳ “' + name + '” যোগ করা হচ্ছে…');
-    sbRestAuthed('/rest/v1/packages', {
-      method: 'POST',
-      prefer: 'return=representation',
-      body: {
-        group_name: groupName,
-        name: name,
-        price_taka: price,
-        sort_order: maxSort + 1,
-        is_active: true
+    var prepare = (typeChanged && existingRows.length)
+      ? adminOptionRequest(existingRows, 'PATCH', { group_name: groupName })
+      : Promise.resolve({ status: 200, data: [1] });
+    prepare.then(function (pr) {
+      if (pr.status !== 200) {
+        addBtn.disabled = false;
+        addBtn.textContent = 'যোগ করুন';
+        setAdminPkgMsg('err', '❌ অপশনের কেনার ধরন বদলানো যায়নি, তাই প্যাকেজ যোগ হয়নি। Supabase-এ packages টেবিলের SQL Run করা আছে কিনা দেখুন।' + pkgErrDetail(pr.data));
+        return null;
       }
+      existingRows.forEach(function (r) { r.group_name = groupName; });
+      return sbRestAuthed('/rest/v1/packages', {
+        method: 'POST',
+        prefer: 'return=representation',
+        body: {
+          group_name: groupName,
+          name: name,
+          price_taka: price,
+          sort_order: maxSort + 1,
+          is_active: true
+        }
+      });
     }).then(function (r) {
+      if (!r) return;
       addBtn.disabled = false;
       addBtn.textContent = 'যোগ করুন';
       if (r.status === 201 || r.status === 200) {
         nameInput.value = '';
         priceInput.value = '';
+        if (isNewOption) optNameInput.value = '';
         fetchLivePackages();
         return loadAdminPackages().then(function () {
-          setAdminPkgMsg('ok', '✓ নতুন প্যাকেজ “' + name + '” (' + taka(price) + ') যোগ হয়েছে — ওয়েবসাইটে এখন দেখাবে।');
+          /* Keep the (new) option selected so more packages can be added. */
+          groupSel.value = groupName;
+          refreshNewPkgGroupOptions.lastValue = groupName;
+          syncNewOptionFields();
+          typeSel.value = purchaseType;
+          setAdminPkgMsg('ok', isNewOption
+            ? '✓ নতুন অপশন “' + optLabel + '” তৈরি হয়েছে এবং প্যাকেজ “' + name + '” (' + taka(price) + ', ' +
+              (purchaseType === 'idpass' ? '🔐 ID + Password' : '🆔 UID only') +
+              ') যোগ হয়েছে — হোমপেজে নতুন কার্ড দেখাবে। এই অপশনে আরও প্যাকেজ যোগ করতে উপরের ফর্মই ব্যবহার করুন।'
+            : '✓ নতুন প্যাকেজ “' + name + '” (' + taka(price) + ') “' + optLabel + '” অপশনে যোগ হয়েছে' +
+              (typeChanged ? ' এবং অপশনের কেনার ধরন ' + (purchaseType === 'idpass' ? '🔐 ID + Password' : '🆔 UID only') + ' করা হয়েছে' : '') +
+              ' — ওয়েবসাইটে এখন দেখাবে।');
         });
       }
       setAdminPkgMsg('err', '❌ প্যাকেজ যোগ হয়নি। Supabase-এ packages টেবিলের SQL Run করা আছে কিনা দেখুন, তারপর আবার চেষ্টা করুন।' + pkgErrDetail(r.data));
@@ -6377,8 +7037,9 @@
     return '✅ আপনার অর্ডার সম্পন্ন হয়েছে!\n' +
       'Order No: ' + (o.order_number || '') + '\n' +
       'Package: ' + (o.package_name || '') + '\n' +
-      (o.game_uid ? 'UID: ' + o.game_uid + '\n' : '') +
+      (o.game_uid ? ((/ID\+Password/.test(o.package_name || '') ? 'Game ID: ' : 'UID: ') + o.game_uid + '\n') : '') +
       'ডেলিভারি হয়ে গেছে — গেমে ঢুকে চেক করুন।\n' +
+      (/ID\+Password/.test(o.package_name || '') ? 'নিরাপত্তার জন্য এখন আপনার গেমের পাসওয়ার্ড বদলে নিন।\n' : '') +
       'ধন্যবাদ BD21 Hasan Top Up-এর সাথে থাকার জন্য! ❤️\n' +
       'আবার অর্ডার: https://bd21hasan-shop.github.io/';
   }
