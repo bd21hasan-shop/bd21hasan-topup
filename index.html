@@ -72,9 +72,11 @@
   }
   .notice-tag { flex: 0 0 auto; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #ffd7e2; }
   .notice-tag::before { content: "● "; color: #ff5a7a; }
-  .marquee { flex: 1; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
-  .marquee-track { display: inline-flex; gap: 60px; white-space: nowrap; font-family: "Hind Siliguri", sans-serif; font-size: 14.5px; color: #ffe9ef; animation: marq 38s linear infinite; }
-  @keyframes marq { to { transform: translateX(-50%); } }
+  .marquee { flex: 1; min-width: 0; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+  .marquee-track { display: flex; width: max-content; white-space: nowrap; font-family: "Hind Siliguri", sans-serif; font-size: 14.5px; color: #ffe9ef; will-change: transform; animation: marq 24s linear infinite; }
+  .marquee-track > span { flex: 0 0 auto; padding-right: 60px; }
+  .marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee:active .marquee-track, .marquee.paused .marquee-track { animation-play-state: paused; }
+  @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .notice-close { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: none; color: #fff; font-size: 15px; line-height: 1; }
 
   /* ---------- Hero carousel ---------- */
@@ -1045,7 +1047,15 @@
   /* ---------- Notice marquee ---------- */
   var noticeText = '১৮ বছরের নিচে কেউ অর্ডার করবেন না! এই সাইট শুধুমাত্র প্রাপ্তবয়স্কদের জন্য। বাবা/মা বা ফ্যামিলির টাকা চুরি করে অর্ডার করলে তার বিরুদ্ধে ব্যবস্থা নেওয়া হবে! যেকোনো সমস্যা হলে Telegram-এ মেসেজ দিবেন (@bd21hasan1), অন্য কোথাও আমাদের হেল্প লাইন নেই!';
   var track = document.getElementById('marqueeTrack');
-  for (var i = 0; i < 2; i++) track.appendChild(el('span', '', noticeText));
+  for (var i = 0; i < 2; i++) {
+    var noticeSpan = el('span', '', noticeText);
+    if (i > 0) noticeSpan.setAttribute('aria-hidden', 'true');
+    track.appendChild(noticeSpan);
+  }
+  var marquee = track.parentElement;
+  marquee.addEventListener('touchstart', function () { marquee.classList.add('paused'); }, { passive: true });
+  marquee.addEventListener('touchend', function () { marquee.classList.remove('paused'); }, { passive: true });
+  marquee.addEventListener('touchcancel', function () { marquee.classList.remove('paused'); }, { passive: true });
   document.getElementById('noticeClose').addEventListener('click', function () {
     document.getElementById('notice').hidden = true;
   });
