@@ -2334,7 +2334,6 @@
       </div>
       <div class="why-cta">
         <button class="why-order" type="button" data-open-product="75" data-ff-group="diamond">💎 এখনই টপ-আপ করুন</button>
-        <button class="why-faq" type="button" data-nav="sec-faq">❓ সাধারণ প্রশ্ন (FAQ)</button>
       </div>
     </section>
 
@@ -6053,12 +6052,26 @@
      "Diamond" / "🎁 Evo Gun" = UID only (default),
      "Diamond [IDPASS]" / "🎁 Evo Gun [IDPASS]" = ID + Password. */
   function pkgGroupBase(dbName) {
-    return String(dbName || '').trim().replace(/\s*\[IDPASS\]\s*$/i, '').trim();
+    var raw = String(dbName || '').trim();
+    var parts = raw.split('|');
+    if (parts[0] === 'opt' && parts.length >= 3 && parts[2]) return parts[2].trim();
+    return raw.replace(/\s*\[IDPASS\]\s*$/i, '').trim();
   }
   function pkgGroupType(dbName) {
-    return /\[IDPASS\]\s*$/i.test(String(dbName || '').trim()) ? 'idpass' : 'uid';
+    var raw = String(dbName || '').trim();
+    var parts = raw.split('|');
+    if (parts[0] === 'opt' && parts.length >= 3) return parts[4] === 'idpass' ? 'idpass' : 'uid';
+    return /\[IDPASS\]\s*$/i.test(raw) ? 'idpass' : 'uid';
+  }
+  /* One option/package must never show twice: compare names ignoring
+     case, extra spaces and punctuation differences. */
+  function dupKey(text) {
+    return String(text || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   }
   function pkgGroupId(dbName) {
+    /* opt|… rows are Admin-created (new) options even when named
+       Diamond / Membership / Airdrop — never the removed built-ins. */
+    if (/^opt\|/.test(String(dbName || '').trim())) return '';
     var n = pkgGroupBase(dbName).toLowerCase().replace(/[\s_-]+/g, ' ');
     if (n === 'diamond' || n === 'diamonds') return 'diamond';
     if (n === 'membership' || n === 'weekly monthly' || n === 'weekly' || n === 'monthly') return 'membership';
@@ -6082,17 +6095,27 @@
         icon: def.title.split(' ')[0], name: def.title.replace(/^\S+\s+/, ''),
         title: def.title, purchaseType: type };
     }
-    var icon = '🎁', name = base;
-    var m = base.match(/^(\S+)\s+(.+)$/);
-    if (m && !/[A-Za-z0-9\u0980-\u09FF]/.test(m[1])) { icon = m[1]; name = m[2].trim(); }
-    var hash = 0, key = base.toLowerCase();
+    var icon = '🎁', name = base, sub = '';
+    var parts = raw.split('|');
+    if (parts[0] === 'opt' && parts.length >= 3 && parts[2]) {
+      icon = Array.from(parts[1] || '🎁').slice(0, 4).join('') || '🎁';
+      name = parts[2].trim().slice(0, 80);
+      sub = String(parts[3] || '').trim().slice(0, 120);
+    } else {
+      var m = base.match(/^(\S+)\s+(.+)$/);
+      if (m && !/[A-Za-z0-9\u0980-\u09FF]/.test(m[1])) { icon = m[1]; name = m[2].trim(); }
+    }
+    var hash = 0, key = dupKey(name);
     for (var i = 0; i < key.length; i++) hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
     return { id: 'custom-' + Math.abs(hash).toString(36), dbName: raw, baseDbName: base,
-      custom: true, icon: icon, name: name, title: icon + ' ' + name, purchaseType: type };
+      custom: true, icon: icon, name: name, sub: sub, title: icon + ' ' + name, purchaseType: type };
   }
   function optionDbName(icon, name, purchaseType) {
-    return (icon ? icon + ' ' : '') + String(name || '').trim() +
-      (purchaseType === 'idpass' ? ' [IDPASS]' : '');
+    var clean = function (v, n) {
+      return String(v || '').replace(/[|\r\n]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+    };
+    return 'opt|' + (clean(icon, 8) || '🎁') + '|' + clean(name, 60) + '||' +
+      (purchaseType === 'idpass' ? 'idpass' : 'uid');
   }
   var liveGroupTypes = {};
   function pkgGroupById(id) {
@@ -6174,7 +6197,7 @@
         top.appendChild(el('span', 'opt-icon', g.icon));
         card.appendChild(top);
         card.appendChild(el('h3', '', g.name));
-        card.appendChild(el('p', 'opt-sub', g.name + ' প্যাকেজ — পছন্দেরটি বেছে অর্ডার করুন' +
+        card.appendChild(el('p', 'opt-sub', (g.sub || (g.name + ' প্যাকেজ — পছন্দেরটি বেছে অর্ডার করুন')) +
           (g.purchaseType === 'idpass' ? ' • 🔐 ID + Password দিয়ে অর্ডার' : ' • UID দিয়ে অর্ডার')));
         var foot = el('span', 'opt-foot');
         var fromSpan = el('span', 'opt-from');
@@ -6189,9 +6212,12 @@
       });
     }
     /* Keep the hero membership slide in step with live prices. */
-    if (livePacksByGroup && livePacksByGroup.membership) {
+    var membershipGroup = liveCustomGroups.filter(function (g) {
+      return dupKey(g.name) === 'membership';
+    })[0];
+    if (livePacksByGroup && membershipGroup && livePacksByGroup[membershipGroup.id]) {
       var findPrice = function (re) {
-        var pk = livePacksByGroup.membership.filter(function (p) { return re.test(p.name); })[0];
+        var pk = livePacksByGroup[membershipGroup.id].filter(function (p) { return re.test(p.name); })[0];
         return pk ? pk.price : 0;
       };
       var weekly = findPrice(/^weekly$/i), monthly = findPrice(/^monthly$/i);
@@ -6211,6 +6237,7 @@
     PKG_GROUPS.forEach(function (g) { map[g.id] = []; });
     var customs = [];
     var types = {};
+    var seenPack = {};
     var valid = 0;
     (rows || []).slice().sort(function (a, b) {
       return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
@@ -6219,6 +6246,12 @@
       var name = String(row.name || '').trim();
       var price = pkgPrice(row);
       if (!parsed.baseDbName || !name || !(price > 0)) return;
+      /* The five old built-in options were removed — their leftover
+         rows must not resurface next to the new options. */
+      if (!parsed.custom) return;
+      var packKey = parsed.id + '|' + dupKey(name) + '|' + price;
+      if (seenPack[packKey]) return; /* same package twice = show once */
+      seenPack[packKey] = true;
       if (!map[parsed.id]) { map[parsed.id] = []; customs.push(parsed); }
       if (!types[parsed.id]) types[parsed.id] = parsed.purchaseType;
       map[parsed.id].push({ name: name, price: price, regular: price, stock: true, dbId: row.id });
@@ -6303,8 +6336,8 @@
       return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
     }).forEach(function (row) {
       var parsed = parsePkgGroup(row.group_name);
-      if (!parsed.custom || seen[parsed.dbName]) return;
-      seen[parsed.dbName] = true;
+      if (!parsed.custom || seen[dupKey(parsed.name)]) return;
+      seen[dupKey(parsed.name)] = true;
       parsed.anyActive = (adminPackages || []).some(function (r) {
         return String(r.group_name || '').trim() === parsed.dbName && r.is_active !== false;
       });
