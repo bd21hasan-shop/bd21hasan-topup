@@ -682,7 +682,7 @@
     .admin-save-btn { flex: 1 1 140px; }
   }
   /* Admin tabs + package / price management */
-  .admin-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 22px; padding: 6px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+  .admin-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 22px; padding: 6px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
   .admin-tabs button { min-height: 52px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; color: #d9dcf7; font-weight: 800; font-size: 16px; font-family: "Hind Siliguri", "Inter", sans-serif; }
   .admin-tabs button[aria-selected="true"] { background: linear-gradient(180deg, #ffc233, #ff8a00); color: #1a1200; }
   .pkg-admin-card { margin-top: 20px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.12); font-family: "Hind Siliguri", "Inter", sans-serif; }
@@ -704,6 +704,14 @@
   }
   .pkg-add-btn:disabled, .pkg-seed-btn:disabled { opacity: .55; cursor: progress; }
   .pkg-seed-btn { margin-top: 14px; white-space: normal; }
+  .notice-admin-label { display: block; margin: 16px 0 6px; font-size: 14px; font-weight: 700; color: #d9dcf7; }
+  .notice-admin-textarea {
+    width: 100%; min-width: 0; min-height: 118px; padding: 12px; border-radius: 10px;
+    background: #12082e; color: #fff; border: 1.5px solid #45307f; font-size: 15.5px;
+    line-height: 1.65; font-family: "Hind Siliguri", "Inter", sans-serif; resize: vertical;
+  }
+  .notice-admin-textarea::placeholder { color: #8f94c4; }
+  .notice-admin-textarea[aria-invalid="true"] { border-color: #ff5a3c; }
   .pkg-group { margin-top: 24px; }
   .pkg-group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
   .pkg-group-head h3 { margin: 0; font-size: 17.5px; font-weight: 800; font-family: "Hind Siliguri", "Inter", sans-serif; }
@@ -734,7 +742,7 @@
   @media (max-width: 420px) {
     .pkg-admin-card { padding: 16px; }
     .pkg-add-grid { grid-template-columns: 1fr; }
-    .admin-tabs button { font-size: 15px; }
+    .admin-tabs button { font-size: 13.5px; padding: 8px 4px; }
   }
   @media (max-width: 767px) {
     .account-area { margin-left: auto; }
@@ -1019,6 +1027,7 @@
     <div class="admin-tabs" role="tablist" aria-label="Admin অপশন">
       <button type="button" role="tab" id="adminTabOrders" aria-selected="true">📦 সব অর্ডার</button>
       <button type="button" role="tab" id="adminTabPackages" aria-selected="false">💎 প্যাকেজ ও দাম</button>
+      <button type="button" role="tab" id="adminTabNotice" aria-selected="false">📢 NOTICE</button>
     </div>
 
     <div id="adminOrdersPanel">
@@ -1073,6 +1082,17 @@
         <button class="admin-refresh" id="adminPkgRefreshBtn" type="button">↻ রিফ্রেশ</button>
       </div>
       <div id="adminPackagesContent"></div>
+    </div>
+
+    <div id="adminNoticePanel" hidden>
+      <p class="admin-msg" id="adminNoticeMsg" role="status" aria-live="polite"></p>
+      <form class="pkg-admin-card" id="noticeAdminForm" novalidate>
+        <h2>📢 NOTICE বদলান</h2>
+        <p>নিচে নতুন NOTICE লিখে সেভ করুন — হোমপেজের উপরে running NOTICE-এ সবাই নতুন লেখাটাই দেখবে।</p>
+        <label class="notice-admin-label" for="adminNoticeText">NOTICE-এর লেখা</label>
+        <textarea class="notice-admin-textarea" id="adminNoticeText" rows="4" maxlength="1000" placeholder="যেমন: আজকের অফার — 115 Diamond মাত্র ৳85!"></textarea>
+        <button class="pkg-seed-btn" id="saveNoticeBtn" type="submit">NOTICE সেভ করুন</button>
+      </form>
     </div>
   </div>
 </div>
@@ -1276,14 +1296,25 @@
     return m;
   }
 
-  /* ---------- Notice marquee ---------- */
-  var noticeText = '১৮ বছরের নিচে কেউ অর্ডার করবেন না! এই সাইট শুধুমাত্র প্রাপ্তবয়স্কদের জন্য। বাবা/মা বা ফ্যামিলির টাকা চুরি করে অর্ডার করলে তার বিরুদ্ধে ব্যবস্থা নেওয়া হবে! যেকোনো সমস্যা হলে Telegram-এ মেসেজ দিবেন (@bd21hasan1), অন্য কোথাও আমাদের হেল্প লাইন নেই!';
+  /* ---------- Notice marquee (running; Admin can change the text) ---------- */
+  var defaultNoticeText = '১৮ বছরের নিচে কেউ অর্ডার করবেন না! এই সাইট শুধুমাত্র প্রাপ্তবয়স্কদের জন্য। বাবা/মা বা ফ্যামিলির টাকা চুরি করে অর্ডার করলে তার বিরুদ্ধে ব্যবস্থা নেওয়া হবে! যেকোনো সমস্যা হলে Telegram-এ মেসেজ দিবেন (@bd21hasan1), অন্য কোথাও আমাদের হেল্প লাইন নেই!';
+  var noticeText = defaultNoticeText;
   var track = document.getElementById('marqueeTrack');
-  for (var i = 0; i < 2; i++) {
-    var noticeSpan = el('span', '', noticeText);
-    if (i > 0) noticeSpan.setAttribute('aria-hidden', 'true');
-    track.appendChild(noticeSpan);
+  function renderNotice(text) {
+    noticeText = String(text || '').trim() || defaultNoticeText;
+    track.textContent = '';
+    for (var i = 0; i < 2; i++) {
+      var noticeSpan = el('span', '', noticeText);
+      if (i > 0) noticeSpan.setAttribute('aria-hidden', 'true');
+      track.appendChild(noticeSpan);
+    }
+    /* Restart the loop cleanly; longer text runs longer so speed stays even. */
+    track.style.animation = 'none';
+    void track.offsetWidth;
+    track.style.animation = '';
+    track.style.animationDuration = Math.max(12, Math.min(90, noticeText.length / 9)) + 's';
   }
+  renderNotice(noticeText);
   var marquee = track.parentElement;
   marquee.addEventListener('touchstart', function () { marquee.classList.add('paused'); }, { passive: true });
   marquee.addEventListener('touchend', function () { marquee.classList.remove('paused'); }, { passive: true });
@@ -3059,6 +3090,28 @@
     updateHomeOptions();
     return valid;
   }
+  /* NOTICE text from Supabase site_settings (key='notice'), set by Admin.
+     Any error / no row -> the hardcoded notice above keeps running. */
+  var adminNoticeSyncedText = '';
+  function syncAdminNoticeTextarea() {
+    var ta = document.getElementById('adminNoticeText');
+    if (!ta) return;
+    if (!ta.value || ta.value === adminNoticeSyncedText) {
+      ta.value = noticeText;
+      adminNoticeSyncedText = noticeText;
+    }
+  }
+  function fetchSiteNotice() {
+    return fetch(SB_URL + '/rest/v1/site_settings?select=value&key=eq.notice', {
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+    }).then(parseRes).then(function (r) {
+      if (r.status === 200 && Array.isArray(r.data) && r.data[0] &&
+          typeof r.data[0].value === 'string' && r.data[0].value.trim()) {
+        renderNotice(r.data[0].value);
+      }
+      syncAdminNoticeTextarea();
+    }, function () { syncAdminNoticeTextarea(); });
+  }
   function fetchLivePackages() {
     return fetch(SB_URL + '/rest/v1/packages?select=*&is_active=eq.true&order=sort_order.asc', {
       headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
@@ -3079,12 +3132,15 @@
     m.textContent = text || '';
   }
   function switchAdminTab(tab) {
-    adminTab = tab === 'packages' ? 'packages' : 'orders';
+    adminTab = (tab === 'packages' || tab === 'notice') ? tab : 'orders';
     document.getElementById('adminTabOrders').setAttribute('aria-selected', adminTab === 'orders' ? 'true' : 'false');
     document.getElementById('adminTabPackages').setAttribute('aria-selected', adminTab === 'packages' ? 'true' : 'false');
+    document.getElementById('adminTabNotice').setAttribute('aria-selected', adminTab === 'notice' ? 'true' : 'false');
     document.getElementById('adminOrdersPanel').hidden = adminTab !== 'orders';
     document.getElementById('adminPackagesPanel').hidden = adminTab !== 'packages';
+    document.getElementById('adminNoticePanel').hidden = adminTab !== 'notice';
     if (adminTab === 'packages' && !adminPackagesLoaded) loadAdminPackages();
+    if (adminTab === 'notice') { syncAdminNoticeTextarea(); fetchSiteNotice(); }
   }
   function renderAdminPackages() {
     var box = document.getElementById('adminPackagesContent');
@@ -3318,6 +3374,50 @@
   document.getElementById('adminSearch').addEventListener('input', renderAdminList);
   document.getElementById('adminTabOrders').addEventListener('click', function () { switchAdminTab('orders'); });
   document.getElementById('adminTabPackages').addEventListener('click', function () { switchAdminTab('packages'); });
+  document.getElementById('adminTabNotice').addEventListener('click', function () { switchAdminTab('notice'); });
+
+  function setAdminNoticeMsg(kind, text) {
+    var m = document.getElementById('adminNoticeMsg');
+    m.className = 'admin-msg' + (kind ? ' ' + kind : '');
+    m.textContent = text || '';
+  }
+  document.getElementById('noticeAdminForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!isAdmin()) return;
+    var ta = document.getElementById('adminNoticeText');
+    var saveBtn = document.getElementById('saveNoticeBtn');
+    var text = ta.value.trim();
+    ta.removeAttribute('aria-invalid');
+    if (!text) {
+      ta.setAttribute('aria-invalid', 'true');
+      setAdminNoticeMsg('err', '❌ NOTICE-এর লেখা লিখুন — খালি NOTICE সেভ করা যাবে না।');
+      ta.focus();
+      return;
+    }
+    saveBtn.disabled = true;
+    saveBtn.textContent = 'সেভ হচ্ছে…';
+    setAdminNoticeMsg('wait', '⏳ NOTICE সেভ করা হচ্ছে…');
+    sbRestAuthed('/rest/v1/site_settings?on_conflict=key', {
+      method: 'POST',
+      prefer: 'resolution=merge-duplicates,return=representation',
+      body: { key: 'notice', value: text }
+    }).then(function (r) {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'NOTICE সেভ করুন';
+      if (r.status === 200 || r.status === 201) {
+        renderNotice(text);
+        adminNoticeSyncedText = text;
+        ta.value = text;
+        setAdminNoticeMsg('ok', '✓ NOTICE সেভ হয়েছে — হোমপেজে এখন নতুন NOTICE-টাই running হবে, সবাই এটাই দেখবে।');
+        return;
+      }
+      setAdminNoticeMsg('err', '❌ NOTICE সেভ হয়নি। Supabase-এ site_settings টেবিলের SQL Run করা আছে কিনা দেখুন, তারপর আবার চেষ্টা করুন।' + pkgErrDetail(r.data));
+    }, function () {
+      saveBtn.disabled = false;
+      saveBtn.textContent = 'NOTICE সেভ করুন';
+      setAdminNoticeMsg('err', '❌ নেটওয়ার্ক সমস্যা — NOTICE সেভ হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+    });
+  });
   document.getElementById('adminPkgRefreshBtn').addEventListener('click', loadAdminPackages);
 
   document.getElementById('addPackageForm').addEventListener('submit', function (e) {
@@ -3453,6 +3553,7 @@
 
   loadSession();
   renderAccount();
+  fetchSiteNotice();
   fetchLivePackages();
   if (!handleAuthHash() && session) {
     ensureFreshSession().then(function (ok) {
