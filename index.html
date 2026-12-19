@@ -238,15 +238,30 @@
   .ff-option[data-ff-group="offer-coupon"] { --accent: #ffb400; --accent-soft: rgba(255,180,0,.16); }
   .ff-option[data-ff-group="offer-spin"] { --accent: #ff5a7a; --accent-soft: rgba(255,90,122,.15); }
   .ff-option[data-ff-group="offer-refer"] { --accent: #2ee6a8; --accent-soft: rgba(46,230,168,.14); }
-  .ff-option.faq-open, .ff-option.offer-open { border-color: var(--accent); }
-  .faq-panel { margin-top: 14px; animation: packIn .25s ease; }
-  .faq-panel[hidden] { display: none; }
+  .ff-option.offer-open { border-color: var(--accent); }
+  /* FAQ click option: card opens its own FAQ page (like Checker / Card Maker) */
+  .faq-view[hidden] { display: none; }
+  .faq-inner { max-width: 860px; margin: 0 auto; padding: 26px 18px 64px; animation: packIn .25s ease; }
+  .faq-head { text-align: center; margin: 26px auto 24px; max-width: 640px; font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .faq-head-ic { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto; border-radius: 18px; font-size: 32px; background: rgba(56,214,255,.15); border: 1.5px solid #38d6ff; box-shadow: 0 12px 28px rgba(56,214,255,.22); }
+  .faq-head h1 { margin: 16px 0 0; font-size: clamp(28px, 5vw, 40px); font-weight: 900; line-height: 1.25; color: var(--x-text, #eef0ff); }
+  .faq-head h1 span { color: #38d6ff; }
+  .faq-head p { margin: 10px 0 0; color: var(--x-sub, #c6c9ea); font-size: 15.5px; line-height: 1.65; }
+  .faq-help { margin-top: 16px; padding: 18px 20px; border-radius: 16px; text-align: center; background: rgba(56,214,255,.08); border: 1.5px solid rgba(56,214,255,.4); font-family: "Hind Siliguri", "Inter", sans-serif; color: var(--x-sub, #c6c9ea); font-size: 14.5px; line-height: 1.65; }
+  .faq-help strong { color: var(--x-text, #eef0ff); }
+  .faq-help a { color: #38d6ff; font-weight: 900; text-decoration: none; }
+  .faq-help a:hover { text-decoration: underline; }
+  body.light .faq-head h1 { color: #241b3a; }
+  body.light .faq-head p, body.light .faq-help { color: #4c4468; }
+  body.light .faq-help strong { color: #241b3a; }
+  body.light .faq-help { background: #eef9ff; }
+  @media (max-width: 640px) { .faq-inner { padding: 20px 14px 54px; } }
   /* Offers & Benefits, like Free Fire Bangladesh: full-width option
      cards; the tapped offer opens in a panel under its card. */
   .offer-panel { grid-column: span 6; animation: packIn .25s ease; }
   .offer-panel[hidden] { display: none; }
   .offer-panel .x-card > :first-child { margin-top: 0; }
-  @media (prefers-reduced-motion: reduce) { .faq-panel, .offer-panel { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .faq-inner, .offer-panel { animation: none; } }
   .ff-option[data-ff-group="like"] .opt-go, .ff-option[data-ff-group="levelup"] .opt-go, .ff-option[data-ff-group="checker"] .opt-go, .ff-option[data-ff-group="playercard"] .opt-go, .ff-option[data-ff-group="offer-spin"] .opt-go { color: #fff; }
   .pack-panel { animation: packIn .25s ease; }
   @keyframes packIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -2325,26 +2340,38 @@
 
     <section class="block" id="sec-faq" aria-labelledby="faqTitle">
       <div class="ff-options">
-        <button class="ff-option full" type="button" data-open-faq data-ff-group="faq" aria-expanded="false" aria-controls="faqPanel" aria-label="সাধারণ প্রশ্ন (FAQ) — উত্তর দেখুন">
+        <button class="ff-option full" type="button" data-open-faq data-ff-group="faq" aria-label="সাধারণ প্রশ্ন (FAQ) — FAQ পেজ খুলুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">❓</span><span class="opt-count" data-bn="৬টি প্রশ্ন" data-en="6 Questions">৬টি প্রশ্ন</span></span>
           <h3 id="faqTitle" data-bn="সাধারণ প্রশ্ন (FAQ)" data-en="Frequently Asked Questions">সাধারণ প্রশ্ন (FAQ)</h3>
-          <p class="opt-sub" data-bn="অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — কার্ডে ক্লিক করলেই সব উত্তর খুলবে।" data-en="Answers about ordering, payment, delivery and refunds — tap the card to open all answers.">অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — কার্ডে ক্লিক করলেই সব উত্তর খুলবে।</p>
-          <span class="opt-foot"><span class="opt-from">অর্ডার • পেমেন্ট • ডেলিভারি • রিফান্ড</span><span class="opt-go">উত্তর দেখুন ↓</span></span>
+          <p class="opt-sub" data-bn="অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — কার্ডে ক্লিক করলেই FAQ পেজ খুলবে।" data-en="Answers about ordering, payment, delivery and refunds — tap the card to open the FAQ page.">অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — কার্ডে ক্লিক করলেই FAQ পেজ খুলবে।</p>
+          <span class="opt-foot"><span class="opt-from">অর্ডার • পেমেন্ট • ডেলিভারি • রিফান্ড</span><span class="opt-go">FAQ খুলুন →</span></span>
         </button>
       </div>
-      <div class="faq-panel" id="faqPanel" hidden>
+    </section>
+
+  </main>
+</div>
+
+<div id="faqView" class="faq-view" hidden>
+  <div class="faq-inner">
+    <div class="tool-topbar">
+      <button class="tool-back" type="button" id="faqBackBtn">← হোমে ফিরুন</button>
+    </div>
+    <div class="faq-head">
+      <span class="faq-head-ic" aria-hidden="true">❓</span>
+      <h1 data-bn="সাধারণ প্রশ্ন (FAQ)" data-en="Frequently Asked Questions (FAQ)">সাধারণ প্রশ্ন <span>(FAQ)</span></h1>
+      <p data-bn="অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — যেকোনো প্রশ্নে ক্লিক করলেই উত্তর খুলবে।" data-en="Answers to the most common questions about ordering, payment, delivery and refunds — tap any question to open its answer.">অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — যেকোনো প্রশ্নে ক্লিক করলেই উত্তর খুলবে।</p>
+    </div>
       <div class="faq-list">
-        <details class="faq-item"><summary data-bn="কীভাবে ডায়মন্ড টপ-আপ করব?" data-en="How do I top up diamonds?">কীভাবে ডায়মন্ড টপ-আপ করব?</summary><div class="faq-a" data-bn="পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে Telegram Bot খুলবে — অর্ডারের বিবরণ কপি করে Bot চ্যাটে Paste করে Send করুন।" data-en="Pick an option → enter UID and Verify Name → add your mobile → select a package → Send Money to 01859588571 via bKash/Nagad/Rocket/Upay → enter TrxID and press Buy Now. Then copy the order details and paste them into the Telegram bot chat and press Send.">পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে Telegram Bot খুলবে — অর্ডারের বিবরণ কপি করে Bot চ্যাটে Paste করে Send করুন।</div></details>
+        <details class="faq-item" open><summary data-bn="কীভাবে ডায়মন্ড টপ-আপ করব?" data-en="How do I top up diamonds?">কীভাবে ডায়মন্ড টপ-আপ করব?</summary><div class="faq-a" data-bn="পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে Telegram Bot খুলবে — অর্ডারের বিবরণ কপি করে Bot চ্যাটে Paste করে Send করুন।" data-en="Pick an option → enter UID and Verify Name → add your mobile → select a package → Send Money to 01859588571 via bKash/Nagad/Rocket/Upay → enter TrxID and press Buy Now. Then copy the order details and paste them into the Telegram bot chat and press Send.">পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে Telegram Bot খুলবে — অর্ডারের বিবরণ কপি করে Bot চ্যাটে Paste করে Send করুন।</div></details>
         <details class="faq-item"><summary data-bn="ডেলিভারি পেতে কতক্ষণ লাগে?" data-en="How long does delivery take?">ডেলিভারি পেতে কতক্ষণ লাগে?</summary><div class="faq-a" data-bn="পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি দেওয়া হয়। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা; এই সময়ের বাইরে অর্ডার করলে সাপোর্ট শুরু হলেই প্রসেস করা হয়। অর্ডারের স্ট্যাটাস “আমার অর্ডার” বা অর্ডার ট্র্যাকিং থেকে দেখতে পাবেন।" data-en="Delivery is made to your UID as fast as possible after payment verification. Support hours are 11 AM – 10 PM daily; orders outside this time are processed when support opens. Track status in My Orders or Order Tracking.">পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি দেওয়া হয়। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা; এই সময়ের বাইরে অর্ডার করলে সাপোর্ট শুরু হলেই প্রসেস করা হয়। অর্ডারের স্ট্যাটাস “আমার অর্ডার” বা অর্ডার ট্র্যাকিং থেকে দেখতে পাবেন।</div></details>
         <details class="faq-item"><summary data-bn="ভুল UID দিলে কী হবে?" data-en="What if I enter a wrong UID?">ভুল UID দিলে কী হবে?</summary><div class="faq-a" data-bn="অর্ডারের আগে অবশ্যই Verify Name চেপে প্লেয়ারের নাম মিলিয়ে নিন। ভুল UID-তে ডেলিভারি হয়ে গেলে তা ফেরত আনা বা রিফান্ড দেওয়া সম্ভব নয় — তাই UID দুবার যাচাই করুন।" data-en="Always press Verify Name and match the player name before ordering. Delivery to a wrong UID cannot be reversed or refunded — please double-check your UID.">অর্ডারের আগে অবশ্যই Verify Name চেপে প্লেয়ারের নাম মিলিয়ে নিন। ভুল UID-তে ডেলিভারি হয়ে গেলে তা ফেরত আনা বা রিফান্ড দেওয়া সম্ভব নয় — তাই UID দুবার যাচাই করুন।</div></details>
         <details class="faq-item"><summary data-bn="কুপন কোড ও Wallet কীভাবে ব্যবহার করব?" data-en="How do coupons and wallet work?">কুপন কোড ও Wallet কীভাবে ব্যবহার করব?</summary><div class="faq-a" data-bn="অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।" data-en="After selecting a package, enter the coupon code and press Apply — the discounted price is what you Send Money. If you have wallet balance, choose Wallet as payment and order without a TrxID.">অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।</div></details>
         <details class="faq-item"><summary data-bn="পেমেন্ট করেছি কিন্তু ডেলিভারি পাইনি — কী করব?" data-en="I paid but did not receive delivery — what now?">পেমেন্ট করেছি কিন্তু ডেলিভারি পাইনি — কী করব?</summary><div class="faq-a" data-bn="প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Telegram (@bd21hasan1) বা WhatsApp-এ মেসেজ দিন — সকাল ১১টা থেকে রাত ১০টার মধ্যে দ্রুত সমাধান করা হবে। 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।" data-en="First check Order Tracking. Then message Telegram (@bd21hasan1) or WhatsApp with your order number and TrxID — resolved quickly between 11 AM and 10 PM. Never send money to any number other than 01859588571.">প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Telegram (@bd21hasan1) বা WhatsApp-এ মেসেজ দিন — সকাল ১১টা থেকে রাত ১০টার মধ্যে দ্রুত সমাধান করা হবে। 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।</div></details>
         <details class="faq-item"><summary data-bn="রিফান্ড পাওয়া যাবে কি?" data-en="Can I get a refund?">রিফান্ড পাওয়া যাবে কি?</summary><div class="faq-a" data-bn="আমাদের ভুলে ডেলিভারি না হলে বা প্যাকেজ স্টকে না থাকলে টাকা ফেরত দেওয়া হয়। ডেলিভারি সম্পন্ন হওয়ার পর বা ভুল UID-র ক্ষেত্রে রিফান্ড প্রযোজ্য নয়। বিস্তারিত ফুটারের Return and Refund Policy-তে আছে।" data-en="If delivery fails due to our mistake or stock, you get a refund. Completed deliveries and wrong-UID orders are not refundable. See Return and Refund Policy in the footer.">আমাদের ভুলে ডেলিভারি না হলে বা প্যাকেজ স্টকে না থাকলে টাকা ফেরত দেওয়া হয়। ডেলিভারি সম্পন্ন হওয়ার পর বা ভুল UID-র ক্ষেত্রে রিফান্ড প্রযোজ্য নয়। বিস্তারিত ফুটারের Return and Refund Policy-তে আছে।</div></details>
       </div>
-      </div>
-    </section>
-
-  </main>
+    <div class="faq-help"><strong data-bn="উত্তর পাননি?" data-en="Still need help?">উত্তর পাননি?</strong> <span data-bn="অর্ডার নম্বর ও TrxID সহ Telegram-এ মেসেজ দিন —" data-en="Message us on Telegram with your order number and TrxID —">অর্ডার নম্বর ও TrxID সহ Telegram-এ মেসেজ দিন —</span> <a href="https://t.me/bd21hasan1" target="_blank" rel="noopener">@bd21hasan1</a> <span data-bn="(প্রতিদিন সকাল ১১টা – রাত ১০টা)" data-en="(every day 11 AM – 10 PM)">(প্রতিদিন সকাল ১১টা – রাত ১০টা)</span></div>
+  </div>
 </div>
 
 <div id="checkerView" class="checker-view" hidden>
@@ -3066,6 +3093,7 @@
   var adminView = document.getElementById('adminView');
   var checkerView = document.getElementById('checkerView');
   var playerCardView = document.getElementById('playerCardView');
+  var faqView = document.getElementById('faqView');
 
   /* Browser / device Back button: every view (home section, product,
      checker, player card, orders, admin) is one history entry, so Back
@@ -3097,6 +3125,7 @@
     adminView.hidden = view !== 'admin';
     checkerView.hidden = view !== 'checker';
     playerCardView.hidden = view !== 'playercard';
+    faqView.hidden = view !== 'faq';
     document.body.classList.toggle('in-product', view === 'product');
   }
   function restoreNav(state) {
@@ -3131,16 +3160,16 @@
     } else {
       showOnlyView(state.view);
     }
-    if (state.view === 'home' && state.section === 'sec-faq' && typeof setFaqOpen === 'function') setFaqOpen(true);
+    if (state.view === 'home' && state.section === 'sec-faq') { state = { view: 'faq' }; navCurrent = state; showOnlyView('faq'); }
     if (state.view === 'home' && typeof openOfferForSection === 'function') openOfferForSection(state.section);
     if (typeof state.scroll === 'number') {
-      window.scrollTo(0, state.scroll);
+      window.scrollTo({ top: state.scroll, behavior: 'instant' });
     } else if (state.view === 'home' && state.section && state.section !== 'home') {
       var t = document.getElementById(state.section);
-      if (t) t.scrollIntoView({ block: 'start' });
-      else window.scrollTo(0, 0);
+      if (t) t.scrollIntoView({ block: 'start', behavior: 'instant' });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
   }
   window.addEventListener('popstate', function (e) {
@@ -3148,22 +3177,20 @@
   });
   try { history.replaceState({ bd21: navCurrent }, ''); } catch (e) {}
 
-  /* FAQ option card: tap to open/close all answers under the card. */
-  var faqCard = document.querySelector('[data-open-faq]');
-  var faqPanel = document.getElementById('faqPanel');
-  function setFaqOpen(open) {
-    if (!faqCard || !faqPanel) return;
-    faqPanel.hidden = !open;
-    faqCard.setAttribute('aria-expanded', open ? 'true' : 'false');
-    faqCard.classList.toggle('faq-open', !!open);
-    var go = faqCard.querySelector('.opt-go');
-    if (go) go.textContent = open ? 'বন্ধ করুন ↑' : 'উত্তর দেখুন ↓';
+  /* FAQ click option: the bottom card (and every FAQ button) opens
+     its own FAQ page; Back returns one page, to where you tapped. */
+  function openFaq() {
+    navPush({ view: 'faq' });
+    showOnlyView('faq');
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
-  if (faqCard) {
-    faqCard.addEventListener('click', function () {
-      setFaqOpen(faqPanel.hidden);
-    });
-  }
+  document.querySelectorAll('[data-open-faq]').forEach(function (b) {
+    b.addEventListener('click', openFaq);
+  });
+  document.getElementById('faqBackBtn').addEventListener('click', function () {
+    if (navCurrent.view === 'faq') history.back();
+    else goHome('home');
+  });
 
   /* Offers & Benefits option cards, like Free Fire Bangladesh:
      tap an offer to open only that offer under its card. */
@@ -3210,7 +3237,7 @@
   });
 
   function goHome(sectionId) {
-    if (sectionId === 'sec-faq') setFaqOpen(true);
+    if (sectionId === 'sec-faq') { openFaq(); return; }
     openOfferForSection(sectionId);
     navPush({ view: 'home', section: sectionId || 'home' });
     checkerView.hidden = true;
@@ -3218,6 +3245,7 @@
     productView.hidden = true;
     ordersView.hidden = true;
     adminView.hidden = true;
+    faqView.hidden = true;
     homeView.hidden = false;
     document.body.classList.remove('in-product');
     if (sectionId && sectionId !== 'home') {
@@ -3236,6 +3264,7 @@
     ordersView.hidden = true;
     adminView.hidden = true;
     playerCardView.hidden = true;
+    faqView.hidden = true;
     checkerView.hidden = false;
     document.body.classList.remove('in-product');
     window.scrollTo({ top: 0 });
@@ -3250,6 +3279,7 @@
     ordersView.hidden = true;
     adminView.hidden = true;
     checkerView.hidden = true;
+    faqView.hidden = true;
     playerCardView.hidden = false;
     document.body.classList.remove('in-product');
     window.scrollTo({ top: 0 });
@@ -3766,6 +3796,7 @@
     adminView.hidden = true;
     checkerView.hidden = true;
     playerCardView.hidden = true;
+    faqView.hidden = true;
     productView.hidden = false;
     document.body.classList.add('in-product');
     updateBar();
@@ -5710,6 +5741,7 @@
     adminView.hidden = true;
     checkerView.hidden = true;
     playerCardView.hidden = true;
+    faqView.hidden = true;
     ordersView.hidden = false;
     document.body.classList.remove('in-product');
     window.scrollTo({ top: 0 });
@@ -6718,6 +6750,7 @@
     ordersView.hidden = true;
     checkerView.hidden = true;
     playerCardView.hidden = true;
+    faqView.hidden = true;
     adminView.hidden = false;
     document.body.classList.remove('in-product');
     window.scrollTo({ top: 0 });
