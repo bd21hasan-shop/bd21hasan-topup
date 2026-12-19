@@ -1291,6 +1291,259 @@
     body.in-product .live-pop { display:none; }
   }
   @media (prefers-reduced-motion: reduce) { .live-pop, .spin-wheel { transition:none; } }
+
+  /* ============================================================
+     Responsive layer — PC / laptop / tablet (tab) / mobile
+     Breakpoints: >=1440 large PC · 1025–1439 PC/laptop ·
+     768–1024 tablet · <=767 mobile · <=480 small phone · <=360 tiny
+     ============================================================ */
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: clip; }
+  body { overflow-x: clip; }
+  img, video, canvas, svg { max-width: 100%; }
+  .grid > *, .ff-options > *, .x-grid > *, .review-grid > *, .trust-strip > *,
+  .pack-grid > *, .pay-grid > *, .why-grid > *, .popular-list > *,
+  .admin-stats > *, .report-grid > *, .footer-cols > * { min-width: 0; }
+  .wrap, .header-inner, .notice, .footer-inner, .order-bar-inner { width: 100%; }
+
+  /* ----- Large PC / wide monitor ----- */
+  @media (min-width: 1440px) {
+    .wrap, .header-inner, .notice, .footer-inner, .order-bar-inner { max-width: 1280px; }
+    .slide img { height: 460px; }
+    .slide-text { max-width: 700px; }
+    section.block { margin-top: 52px; }
+  }
+
+  /* ----- PC / laptop: keep logo + nav + tools on one row ----- */
+  @media (min-width: 1025px) {
+    .header-inner { flex-wrap: nowrap; }
+    .main-nav { display: flex; flex-wrap: nowrap; }
+    .admin-tabs { grid-template-columns: repeat(6, 1fr); }
+    .admin-tabs button { font-size: 14.5px; padding: 8px 6px; }
+  }
+  @media (min-width: 1025px) and (max-width: 1240px) {
+    .header-inner { gap: 10px; padding-left: 16px; padding-right: 16px; }
+    .logo img { width: 42px; height: 42px; }
+    .logo .logo-main { font-size: 21px; }
+    .main-nav { margin-left: 0; }
+    .main-nav button { font-size: 13.5px; padding: 9px 7px; }
+    .tool-btn { height: 40px; min-width: 40px; padding: 0 9px; }
+    .login-btn, .account-btn, .user-chip { height: 40px; font-size: 13.5px; }
+    .wrap { padding: 0 16px; }
+  }
+
+  /* ----- Tablet (tab): portrait + landscape ----- */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .wrap { padding: 0 18px; }
+    .notice { padding: 0 18px; }
+    /* Nav moves to its own full-width row instead of disappearing */
+    .header-inner { flex-wrap: wrap; gap: 6px 14px; padding: 10px 18px; }
+    .main-nav {
+      display: flex; order: 3; flex: 1 1 100%; flex-wrap: wrap; justify-content: center;
+      margin: 2px 0 0; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.12);
+    }
+    .main-nav button { min-height: 42px; padding: 8px 14px; font-size: 14.5px; }
+    body.light .main-nav { border-top-color: #e3ddf5; }
+    section.block { margin-top: 38px; scroll-margin-top: 132px; }
+    .slide img { height: clamp(300px, 42vw, 400px); }
+    .slide-text { max-width: 580px; }
+    .grid { grid-template-columns: repeat(4, 1fr); }
+    .ff-options { gap: 12px; }
+    .ff-option { padding: 18px; }
+    /* 3-card rows become 2 + 1 wide instead of one tall column */
+    .x-grid.cols3, .review-grid { grid-template-columns: 1fr 1fr; }
+    .x-grid.cols3 > :last-child { grid-column: span 2; }
+    .trust-strip { grid-template-columns: 1fr 1fr; }
+    .why-grid, .popular-list, .x-grid.cols2 { grid-template-columns: 1fr 1fr; }
+    .pack-grid { grid-template-columns: repeat(3, 1fr); }
+    .pay-grid { grid-template-columns: repeat(3, 1fr); }
+    .pv-head { grid-template-columns: 210px minmax(0,1fr); gap: 22px; }
+    .admin-stats, .report-grid { grid-template-columns: repeat(4, 1fr); }
+    .admin-tabs { grid-template-columns: repeat(3, 1fr); }
+    .fft-inner, .pc-inner { padding-left: 20px; padding-right: 20px; }
+    .footer-inner { padding-left: 18px; padding-right: 18px; }
+  }
+  /* Tablet landscape / small laptop: roomier strips */
+  @media (min-width: 901px) and (max-width: 1024px) {
+    .trust-strip { grid-template-columns: repeat(4, 1fr); }
+    .pay-grid { grid-template-columns: repeat(5, 1fr); }
+    .x-grid.cols3, .review-grid { grid-template-columns: repeat(3, 1fr); }
+    .x-grid.cols3 > :last-child { grid-column: auto; }
+  }
+
+  /* ----- Mobile ----- */
+  @media (max-width: 767px) {
+    /* Header scrolls away on phones so it never eats the screen */
+    .site-header { position: static; }
+    .header-inner { flex-wrap: wrap; gap: 8px 10px; padding: 10px 14px; }
+    .logo { order: 1; min-width: 0; }
+    .logo img { width: 38px; height: 38px; border-radius: 10px; }
+    .logo .logo-main { font-size: clamp(16px, 5vw, 20px); }
+    .header-tools { order: 2; flex: 1 1 100%; width: 100%; margin-left: 0; gap: 7px; }
+    .header-tools .account-area { margin-left: auto; justify-content: flex-end; }
+    .tool-btn { height: 38px; min-width: 38px; padding: 0 9px; font-size: 12.5px; }
+    .login-btn, .account-btn { height: 38px; padding: 0 12px; font-size: 13px; }
+    .user-chip { height: 38px; max-width: 96px; padding: 0 10px; font-size: 13px; }
+    /* Nav stays available, wrapped — no sideways scrolling */
+    .main-nav {
+      display: flex; order: 3; flex: 1 1 100%; flex-wrap: wrap; justify-content: center;
+      gap: 2px 4px; margin: 0; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.12);
+    }
+    .main-nav button { min-height: 40px; padding: 7px 9px; font-size: 13.5px; }
+    body.light .main-nav { border-top-color: #e3ddf5; }
+    .wrap { padding: 0 14px; }
+    .notice { margin-top: 12px; padding: 0 14px; }
+    .notice-bar { padding: 8px 10px; gap: 9px; }
+    .notice-close { width: 36px; height: 36px; }
+    .marquee-track { font-size: 13.5px; }
+    section.block { margin-top: 34px; scroll-margin-top: 14px; }
+    .sec-head h2 { font-size: 21px; }
+    /* Hero */
+    .hero { margin-top: 14px; }
+    .carousel { border-radius: 16px; }
+    .slide img { height: clamp(215px, 58vw, 300px); }
+    .slide-shade { background: linear-gradient(90deg, rgba(10,4,36,.9) 0%, rgba(10,4,36,.6) 55%, rgba(10,4,36,.15) 100%); }
+    .slide-text { max-width: 100%; padding: 18px 20px 36px; }
+    .slide-text p.slide-kicker { display: block; font-size: 11px; letter-spacing: .1em; }
+    .slide-text h2 { font-size: clamp(24px, 7vw, 32px); }
+    .slide-cta { height: 46px; padding: 0 22px; font-size: 15px; margin-top: 14px; }
+    .car-dots { bottom: 12px; }
+    .car-dots button { width: 28px; height: 8px; }
+    .pay-strip { gap: 7px; margin-top: 12px; }
+    .pay-chip { padding: 6px 11px; font-size: 12.5px; }
+    /* Trust + countdown */
+    .trust-strip { grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+    .trust-badge { gap: 9px; padding: 11px 12px; border-radius: 13px; }
+    .trust-badge .tb-ic { width: 37px; height: 37px; font-size: 18px; border-radius: 11px; }
+    .trust-badge strong { font-size: 13.5px; }
+    .trust-badge span { font-size: 11.5px; }
+    .countdown-bar { padding: 15px 16px; gap: 12px; border-radius: 15px; }
+    .cd-unit { min-width: 0; }
+    .cd-unit b { font-size: 21px; }
+    /* Cards + grids */
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .why-card { padding: 18px; gap: 12px; }
+    .why-ic { width: 46px; height: 46px; }
+    .pop-card { padding: 11px; gap: 11px; }
+    .pop-card .thumb { flex-basis: 64px; width: 64px; height: 64px; }
+    .pop-card h3 { font-size: 15px; }
+    .x-card { padding: 18px; }
+    .x-row .x-btn { flex: 1 1 128px; }
+    .wallet-balance { flex-wrap: wrap; }
+    .spin-wheel { width: min(220px, 72vw); }
+    /* Product / order page */
+    .product-view { padding: 16px 0 124px; }
+    .pv-head { gap: 16px; margin-top: 16px; }
+    .pv-img { width: min(240px, 72vw); max-width: 240px; margin: 0 auto; }
+    .pv-head h1 { font-size: 24px; text-align: center; }
+    .pv-meta { justify-content: center; }
+    .pv-desc, .pv-price-range { text-align: center; }
+    .step-card { padding: 16px 14px; border-radius: 16px; }
+    .uid-row .inputwrap { flex: 1 1 100%; }
+    .verify-btn { flex: 1 1 100%; width: 100%; }
+    .pack-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pay-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pay-method { padding: 14px 8px; font-size: 15px; }
+    .order-bar { padding-left: 14px; padding-right: 14px; }
+    .order-bar-inner { gap: 12px; }
+    .order-total .t-amount { font-size: 22px; }
+    .order-total .t-pack { max-width: 40vw; }
+    .buy-btn { flex: 1 1 auto; height: 52px; padding: 0 18px; font-size: 16px; }
+    .pay-number { font-size: clamp(24px, 7.4vw, 32px); }
+    .coupon-row input { flex: 1 1 100%; }
+    .coupon-row button { flex: 1 1 100%; width: 100%; }
+    /* Checker + player card */
+    .fft-inner, .pc-inner { padding: 20px 14px 54px; }
+    .fft-card, .pc-card { border-radius: 20px; }
+    .fft-card-head { flex-wrap: wrap; }
+    .fft-panel .inputwrap input, .pc-panel .inputwrap input { padding-right: 78px; }
+    .fft-panel .paste-btn, .pc-panel .paste-btn { padding: 0 12px; }
+    .pc-actions .pc-download, .pc-actions .pc-share { flex: 1 1 100%; }
+    /* Account / admin */
+    .orders-view, .admin-view { padding: 16px 0 60px; }
+    .admin-stats, .report-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .admin-stat { padding: 13px 10px; }
+    .admin-stat .as-num { font-size: 24px; }
+    .admin-tabs { grid-template-columns: 1fr 1fr; gap: 5px; padding: 5px; }
+    .admin-tabs button { min-height: 48px; font-size: 14.5px; padding: 8px 6px; }
+    .admin-toolbar .admin-refresh { flex: 1 1 auto; }
+    .order-card-top .status-pill { margin-left: 0; }
+    /* Footer, modals, floating buttons */
+    .site-footer { margin-top: 52px; }
+    .footer-inner { padding: 34px 14px 24px; }
+    .footer-col a, .footer-col button.linklike { min-height: 40px; }
+    .social-grid { gap: 9px; }
+    .social-grid a { min-height: 56px; padding: 9px 11px; gap: 9px; }
+    .social-grid .soc-ic { width: 34px; height: 34px; }
+    .social-grid .soc-name { font-size: 14px; }
+    .footer-bar { justify-content: center; text-align: center; }
+    .modal-backdrop, .uid-modal-backdrop { padding: 12px; }
+    .modal, .auth-modal, .uid-modal { padding: 22px 17px 18px; border-radius: 15px; }
+    .promo img { height: 170px; }
+    .promo .promo-body { padding: 18px 18px 20px; }
+    .support-wrap { right: 12px; }
+    .support-label { min-height: 42px; padding: 7px 13px; font-size: 14px; }
+    .live-pop { left: 12px; width: min(320px, calc(100vw - 92px)); }
+    /* 16px inputs stop iOS Safari auto-zooming on focus */
+    .x-field input, .x-field select, .x-field textarea, .admin-search,
+    .coupon-row input, .pkg-field input, .pkg-field select,
+    .pkg-name-input, .pkg-price-input, .notice-admin-textarea,
+    .admin-status-select, .header-search input { font-size: 16px; }
+  }
+  /* Wide phones / foldables: logo + tools share the first row again */
+  @media (min-width: 560px) and (max-width: 767px) {
+    .header-tools { flex: 0 1 auto; width: auto; margin-left: auto; }
+    .header-tools .account-area { margin-left: 0; }
+    .trust-strip { grid-template-columns: repeat(4, 1fr); }
+    .grid { grid-template-columns: repeat(4, 1fr); }
+    .pack-grid { grid-template-columns: repeat(3, 1fr); }
+    .pay-grid { grid-template-columns: repeat(3, 1fr); }
+    .admin-tabs { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ----- Small phones ----- */
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .ff-option { padding: 13px; gap: 6px; }
+    .ff-option h3 { font-size: 16.5px; }
+    .ff-option.third h3 { font-size: 15.5px; }
+    .ff-option .opt-sub { font-size: 13px; }
+    .ff-option .opt-icon { width: 42px; height: 42px; font-size: 22px; }
+    .ff-option .opt-go { min-height: 36px; padding: 0 12px; font-size: 13px; }
+    .x-code { flex-wrap: wrap; }
+    .x-code button { flex: 1 1 100%; width: 100%; }
+    .faq-item summary { padding: 15px 16px; font-size: 15px; }
+    .faq-item .faq-a { padding: 0 16px 16px; }
+    .review-card { padding: 17px; }
+    .auth-tabs button { font-size: 14.5px; }
+  }
+
+  /* ----- Tiny phones (<=360px) ----- */
+  @media (max-width: 360px) {
+    .wrap, .notice { padding-left: 11px; padding-right: 11px; }
+    .header-inner { padding-left: 11px; padding-right: 11px; }
+    .logo img { width: 34px; height: 34px; }
+    .logo .logo-main { font-size: 15.5px; }
+    .main-nav button { padding: 7px 8px; font-size: 13.5px; }
+    .trust-strip { grid-template-columns: 1fr; }
+    .trust-badge { padding: 10px 12px; }
+    .ff-options { gap: 8px; }
+    .social-grid { grid-template-columns: 1fr; }
+    .order-total .t-pack { max-width: 34vw; }
+    .buy-btn { padding: 0 12px; font-size: 15px; }
+    .admin-tabs button { font-size: 13.5px; }
+    .support-label { display: none; }
+  }
+
+  /* ----- Phones in landscape (short screens) ----- */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .site-header { position: static; }
+    .slide img { height: 240px; }
+    .slide-text p { display: none; }
+    .modal-backdrop, .uid-modal-backdrop { align-items: flex-start; }
+    .support-wrap { gap: 8px; }
+    .chat-fab { width: 44px; height: 44px; font-size: 20px; }
+    .support-fab { width: 46px; height: 46px; }
+  }
 </style>
 </head>
 <body>
