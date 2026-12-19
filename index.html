@@ -6185,14 +6185,16 @@
         mobile: order.mobile,
         /* ID+Password orders: Game ID is stored, the password never is —
            it reaches the owner only inside the Telegram order text. */
-        game_uid: (order.purchaseType === 'idpass' ? order.accountId : order.uid) || null,
-        player_name: order.purchaseType === 'idpass' ? null : (order.playerName || null),
+        /* orders.game_uid / player_name / trx_id are NOT NULL in Supabase —
+           send '' (never null) or the insert fails with HTTP 400. */
+        game_uid: (order.purchaseType === 'idpass' ? order.accountId : order.uid) || '',
+        player_name: order.purchaseType === 'idpass' ? '' : (order.playerName || ''),
         package_name: cleanOptLabel(order.product.name) + ' — ' + (order.pack ? cleanOptLabel(order.pack.name) : '') +
           (order.purchaseType === 'idpass' ? ' [🔐 ID+Password]' : ' [🆔 UID]') +
           (orderDiscount() ? ' [Coupon ' + order.coupon.code + ' −' + taka(orderDiscount()) + ']' : ''),
         amount_taka: Math.round(finalPrice()),
         payment_method: order.payment,
-        trx_id: order.trx || null,
+        trx_id: order.trx || '',
         status: 'pending'
       }
     }).then(function (r) {
@@ -8448,7 +8450,10 @@
       method: 'POST', prefer: 'return=representation',
       body: {
         order_number: orderNo, user_id: currentUser().id, customer_name: customerName(),
-        mobile: mobile, game_uid: null, player_name: null,
+        /* Wallet Add has no game UID/player, but orders.game_uid and
+           player_name are NOT NULL — '' saves fine, null gave HTTP 400
+           ("অনুরোধ সেভ হয়নি (সার্ভার উত্তর: 400)"). */
+        mobile: mobile, game_uid: '', player_name: '',
         package_name: '💰 Wallet Add Balance — ' + taka(amount),
         amount_taka: amount, payment_method: method, trx_id: trx, status: 'pending'
       }
@@ -8473,7 +8478,8 @@
         openAuth('login', 'আবার লগইন করুন, তারপর Add Money অনুরোধ পাঠান।', function () { refreshWalletUI(); });
         return;
       }
-      finish(false, '❌ অনুরোধ সেভ হয়নি (সার্ভার উত্তর: ' + r.status + ')। একটু পরে আবার চেষ্টা করুন — সমস্যা থাকলে অর্ডার নম্বর ' + orderNo + ' ও TrxID সহ Telegram-এ (@bd21hasan1) মেসেজ দিন।');
+      var serverDetail = (r.data && (r.data.message || r.data.hint || r.data.details)) ? ' [' + (r.data.message || r.data.hint || r.data.details) + ']' : '';
+      finish(false, '❌ অনুরোধ সেভ হয়নি (সার্ভার উত্তর: ' + r.status + ')' + serverDetail + '। একটু পরে আবার চেষ্টা করুন — সমস্যা থাকলে অর্ডার নম্বর ' + orderNo + ' ও TrxID সহ Telegram-এ (@bd21hasan1) মেসেজ দিন।');
     }, function () {
       finish(false, '❌ নেটওয়ার্ক সমস্যা — ইন্টারনেট সংযোগ দেখে আবার বাটনে চাপ দিন।');
     });
