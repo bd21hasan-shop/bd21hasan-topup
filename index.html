@@ -541,6 +541,40 @@
   .save-status.ok { color: #0d6e3f; }
   .save-status.warn { color: #b3261a; }
   .save-status.wait { color: #8a4b00; }
+
+  /* ---------- Admin (owner only) ---------- */
+  .account-area { flex-wrap: wrap; justify-content: flex-end; }
+  .account-btn.admin-btn { background: linear-gradient(180deg, #ff5a3c, #e62e1b); color: #fff; }
+  .account-btn.admin-btn:hover { filter: brightness(1.08); }
+  .admin-view { padding: 22px 0 70px; }
+  .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+  .admin-stat { padding: 16px; border-radius: 14px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.12); text-align: center; font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .admin-stat .as-num { display: block; font-size: 28px; font-weight: 900; color: #ffb400; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .admin-stat .as-label { display: block; margin-top: 2px; color: #b9bde0; font-size: 13.5px; font-weight: 700; }
+  .admin-toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; align-items: center; }
+  .admin-search { flex: 1 1 240px; min-width: 0; height: 48px; padding: 0 14px; border-radius: 10px; background: #12082e; color: #fff; border: 1px solid #45307f; font-size: 15px; font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .admin-search::placeholder { color: #8f94c4; }
+  .admin-refresh { height: 48px; padding: 0 20px; border-radius: 10px; border: 1.5px solid #ffb400; background: none; color: #ffb400; font-weight: 800; font-size: 15px; font-family: "Hind Siliguri", sans-serif; }
+  .admin-refresh:hover { background: rgba(255,180,0,.12); }
+  .admin-refresh:disabled { opacity: .55; cursor: progress; }
+  .admin-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .admin-filters button { min-height: 42px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.28); background: none; color: #d9dcf7; font-weight: 700; font-size: 14.5px; font-family: "Hind Siliguri", sans-serif; }
+  .admin-filters button[aria-pressed="true"] { background: #ffb400; border-color: #ffb400; color: #15181d; }
+  .admin-msg { margin: 16px 0 0; font-size: 15px; line-height: 1.65; font-weight: 700; font-family: "Hind Siliguri", sans-serif; }
+  .admin-msg:empty { display: none; }
+  .admin-msg.ok { color: #7ee2a8; }
+  .admin-msg.err { color: #ff8a7a; }
+  .admin-msg.wait { color: #ffd97a; }
+  .admin-count { margin: 16px 0 0; color: #a9aede; font-size: 14px; font-family: "Hind Siliguri", sans-serif; }
+  .admin-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); }
+  .admin-controls label { font-weight: 700; font-size: 14.5px; color: #d9dcf7; }
+  .admin-status-select { flex: 1 1 170px; min-width: 0; height: 48px; padding: 0 12px; border-radius: 10px; background: #12082e; color: #fff; border: 1.5px solid #45307f; font-size: 15.5px; font-weight: 700; font-family: "Hind Siliguri", sans-serif; }
+  .admin-save-btn { height: 48px; padding: 0 24px; border: 0; border-radius: 10px; background: linear-gradient(180deg, #ffc233, #ff8a00); color: #1a1200; font-weight: 900; font-size: 15.5px; font-family: "Hind Siliguri", sans-serif; }
+  .admin-save-btn:disabled { opacity: .45; cursor: not-allowed; }
+  @media (max-width: 767px) {
+    .admin-stats { grid-template-columns: 1fr 1fr; }
+    .admin-save-btn { flex: 1 1 140px; }
+  }
   @media (max-width: 767px) {
     .account-area { margin-left: auto; }
     .user-chip { height: 40px; max-width: 108px; padding: 0 10px; font-size: 13.5px; }
@@ -742,6 +776,25 @@
       <p id="ordersSub">আপনার অ্যাকাউন্ট থেকে করা সব অর্ডার এখানে দেখতে পাবেন। অর্ডারের অবস্থা (স্ট্যাটাস) এখানেই আপডেট হবে।</p>
     </div>
     <div id="ordersContent"></div>
+  </div>
+</div>
+
+<div id="adminView" class="admin-view" hidden>
+  <div class="wrap">
+    <button class="back-btn" id="adminBackBtn" type="button">← দোকানে ফিরুন</button>
+    <div class="orders-head">
+      <h1>Admin — সব অর্ডার</h1>
+      <p>সব কাস্টমারের অর্ডার এখানে দেখুন। স্ট্যাটাস বদলে “আপডেট করুন” চাপলেই কাস্টমার তার “আমার অর্ডার”-এ নতুন অবস্থা দেখতে পাবে। সব অর্ডার না দেখালে Supabase-এ Admin SQL টা Run করা হয়েছে কিনা দেখুন।</p>
+    </div>
+    <div class="admin-stats" id="adminStats"></div>
+    <div class="admin-toolbar">
+      <input class="admin-search" id="adminSearch" type="search" placeholder="অর্ডার নম্বর, মোবাইল, UID বা নাম দিয়ে খুঁজুন" aria-label="অর্ডার খুঁজুন">
+      <button class="admin-refresh" id="adminRefreshBtn" type="button">↻ রিফ্রেশ</button>
+    </div>
+    <div class="admin-filters" id="adminFilters" role="group" aria-label="স্ট্যাটাস অনুযায়ী ফিল্টার"></div>
+    <p class="admin-msg" id="adminMsg" role="status" aria-live="polite"></p>
+    <p class="admin-count" id="adminCount"></p>
+    <div id="adminContent"></div>
   </div>
 </div>
 
@@ -952,9 +1005,11 @@
   var homeView = document.getElementById('homeView');
   var productView = document.getElementById('productView');
   var ordersView = document.getElementById('ordersView');
+  var adminView = document.getElementById('adminView');
   function goHome(sectionId) {
     productView.hidden = true;
     ordersView.hidden = true;
+    adminView.hidden = true;
     homeView.hidden = false;
     document.body.classList.remove('in-product');
     if (sectionId && sectionId !== 'home') {
@@ -1326,6 +1381,7 @@
 
     homeView.hidden = true;
     ordersView.hidden = true;
+    adminView.hidden = true;
     productView.hidden = false;
     document.body.classList.add('in-product');
     updateBar();
@@ -1950,6 +2006,12 @@
     ordersBtn.type = 'button';
     ordersBtn.addEventListener('click', openOrders);
     area.appendChild(ordersBtn);
+    if (isAdmin()) {
+      var adminBtn = el('button', 'account-btn admin-btn', 'Admin');
+      adminBtn.type = 'button';
+      adminBtn.addEventListener('click', openAdmin);
+      area.appendChild(adminBtn);
+    }
     var outBtn = el('button', 'account-btn ghost', 'লগআউট');
     outBtn.type = 'button';
     outBtn.addEventListener('click', logout);
@@ -1959,7 +2021,7 @@
     var token = session ? session.access_token : '';
     clearSession();
     renderAccount();
-    if (!ordersView.hidden) goHome('home');
+    if (!ordersView.hidden || !adminView.hidden) goHome('home');
     if (token) sbPost('/auth/v1/logout', {}, token).then(function () {}, function () {});
     openModal('লগআউট হয়েছে', 'আপনি লগআউট হয়েছেন। আবার অর্ডার করতে লগইন করুন।');
   }
@@ -2243,6 +2305,7 @@
     }
     homeView.hidden = true;
     productView.hidden = true;
+    adminView.hidden = true;
     ordersView.hidden = false;
     document.body.classList.remove('in-product');
     window.scrollTo({ top: 0 });
@@ -2319,6 +2382,227 @@
       box.appendChild(errP);
     });
   }
+
+  /* ---------- Admin page (owner only) ----------
+     Visible only when logged in with the owner's email. The database
+     row-level-security admin policies (added by the owner via SQL) are
+     what actually grant reading/updating every customer's orders. */
+  function isAdmin() {
+    var u = currentUser();
+    return !!(u && u.email && String(u.email).trim().toLowerCase() === 'bd21hasan@gmail.com');
+  }
+  var ADMIN_STATUS = [
+    { value: 'pending', label: 'অপেক্ষমাণ' },
+    { value: 'processing', label: 'প্রসেসিং' },
+    { value: 'completed', label: 'সম্পন্ন' },
+    { value: 'cancelled', label: 'বাতিল' }
+  ];
+  function adminStatusLabel(v) {
+    for (var i = 0; i < ADMIN_STATUS.length; i++) {
+      if (ADMIN_STATUS[i].value === v) return ADMIN_STATUS[i].label;
+    }
+    return 'অপেক্ষমাণ';
+  }
+  var adminOrders = [];
+  var adminFilter = 'all';
+  var adminLoaded = false;
+  function setAdminMsg(kind, text) {
+    var m = document.getElementById('adminMsg');
+    m.className = 'admin-msg' + (kind ? ' ' + kind : '');
+    m.textContent = text || '';
+  }
+  function bnNum(n) {
+    try { return Number(n).toLocaleString('bn-BD'); } catch (e) { return String(n); }
+  }
+  function renderAdminStats() {
+    var counts = { pending: 0, processing: 0, completed: 0, cancelled: 0 };
+    adminOrders.forEach(function (o) {
+      if (counts.hasOwnProperty(o.status)) counts[o.status]++;
+      else counts.pending++;
+    });
+    var box = document.getElementById('adminStats');
+    box.textContent = '';
+    [
+      [adminOrders.length, 'মোট অর্ডার'],
+      [counts.pending, 'অপেক্ষমাণ'],
+      [counts.processing, 'প্রসেসিং'],
+      [counts.completed, 'সম্পন্ন']
+    ].forEach(function (pair) {
+      var d = el('div', 'admin-stat');
+      d.appendChild(el('span', 'as-num', bnNum(pair[0])));
+      d.appendChild(el('span', 'as-label', pair[1]));
+      box.appendChild(d);
+    });
+    var filters = document.getElementById('adminFilters');
+    filters.textContent = '';
+    [{ value: 'all', label: 'সব' }].concat(ADMIN_STATUS).forEach(function (f) {
+      var b = el('button', '', f.label + (f.value === 'all' ? '' : ' (' + bnNum(counts[f.value]) + ')'));
+      b.type = 'button';
+      b.setAttribute('aria-pressed', adminFilter === f.value ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        adminFilter = f.value;
+        renderAdminStats();
+        renderAdminList();
+      });
+      filters.appendChild(b);
+    });
+  }
+  function adminVisibleOrders() {
+    var q = document.getElementById('adminSearch').value.trim().toLowerCase();
+    return adminOrders.filter(function (o) {
+      var st = STATUS_BN[o.status] ? o.status : 'pending';
+      if (adminFilter !== 'all' && st !== adminFilter) return false;
+      if (!q) return true;
+      return [o.order_number, o.mobile, o.game_uid, o.customer_name, o.player_name, o.trx_id]
+        .some(function (v) { return v && String(v).toLowerCase().indexOf(q) !== -1; });
+    });
+  }
+  function renderAdminList() {
+    var box = document.getElementById('adminContent');
+    var countEl = document.getElementById('adminCount');
+    box.textContent = '';
+    if (!adminLoaded) { countEl.textContent = ''; return; }
+    var rows = adminVisibleOrders();
+    countEl.textContent = rows.length === adminOrders.length
+      ? 'মোট ' + bnNum(rows.length) + 'টি অর্ডার'
+      : bnNum(rows.length) + 'টি অর্ডার দেখানো হচ্ছে (মোট ' + bnNum(adminOrders.length) + 'টির মধ্যে)';
+    if (!adminOrders.length) {
+      var empty = el('div', 'orders-empty');
+      empty.appendChild(el('p', '', 'এখনো কোনো অর্ডার আসেনি। নতুন অর্ডার এলে এখানে দেখতে পাবেন।'));
+      box.appendChild(empty);
+      return;
+    }
+    if (!rows.length) {
+      var none = el('div', 'orders-empty');
+      none.appendChild(el('p', '', 'এই ফিল্টার/খোঁজে কোনো অর্ডার পাওয়া যায়নি।'));
+      box.appendChild(none);
+      return;
+    }
+    var list = el('div', 'orders-list');
+    rows.forEach(function (o) {
+      var st = STATUS_BN[o.status] ? o.status : 'pending';
+      var card = el('article', 'order-card');
+      var top = el('div', 'order-card-top');
+      top.appendChild(el('span', 'oc-no', o.order_number || ''));
+      top.appendChild(el('span', 'status-pill ' + st, STATUS_BN[st]));
+      card.appendChild(top);
+      card.appendChild(el('p', 'oc-pack', o.package_name || ''));
+      var meta = el('div', 'oc-meta');
+      if (o.customer_name) meta.appendChild(el('span', '', 'কাস্টমার: ' + o.customer_name));
+      if (o.mobile) meta.appendChild(el('span', '', 'মোবাইল: ' + o.mobile));
+      card.appendChild(meta);
+      var meta2 = el('div', 'oc-meta');
+      var amt = el('span', '');
+      amt.appendChild(document.createTextNode('পরিমাণ: '));
+      amt.appendChild(el('span', 'oc-amount', taka(o.amount_taka || 0)));
+      meta2.appendChild(amt);
+      if (o.payment_method) meta2.appendChild(el('span', '', 'পেমেন্ট: ' + o.payment_method));
+      if (o.trx_id) meta2.appendChild(el('span', '', 'TrxID: ' + o.trx_id));
+      card.appendChild(meta2);
+      var meta3 = el('div', 'oc-meta');
+      if (o.game_uid) meta3.appendChild(el('span', '', 'UID: ' + o.game_uid));
+      if (o.player_name) meta3.appendChild(el('span', '', 'প্লেয়ার: ' + o.player_name));
+      if (o.created_at) meta3.appendChild(el('span', '', 'তারিখ: ' + orderDateText(o.created_at)));
+      if (meta3.children.length) card.appendChild(meta3);
+
+      var controls = el('div', 'admin-controls');
+      var selId = 'admin-status-' + String(o.id || o.order_number || '');
+      var label = el('label', '', 'স্ট্যাটাস:');
+      label.setAttribute('for', selId);
+      controls.appendChild(label);
+      var select = el('select', 'admin-status-select');
+      select.id = selId;
+      ADMIN_STATUS.forEach(function (s2) {
+        var opt = el('option', '', s2.label);
+        opt.value = s2.value;
+        if (s2.value === st) opt.selected = true;
+        select.appendChild(opt);
+      });
+      controls.appendChild(select);
+      var saveBtn = el('button', 'admin-save-btn', 'আপডেট করুন');
+      saveBtn.type = 'button';
+      saveBtn.disabled = true;
+      controls.appendChild(saveBtn);
+      select.addEventListener('change', function () {
+        saveBtn.disabled = select.value === st;
+      });
+      saveBtn.addEventListener('click', function () {
+        var newStatus = select.value;
+        if (newStatus === st) return;
+        saveBtn.disabled = true;
+        select.disabled = true;
+        saveBtn.textContent = 'আপডেট হচ্ছে…';
+        setAdminMsg('wait', '⏳ অর্ডার ' + (o.order_number || '') + ' আপডেট করা হচ্ছে…');
+        sbRestAuthed('/rest/v1/orders?id=eq.' + encodeURIComponent(o.id), {
+          method: 'PATCH',
+          prefer: 'return=representation',
+          body: { status: newStatus, updated_at: new Date().toISOString() }
+        }).then(function (r) {
+          if (r.status === 200 && Array.isArray(r.data) && r.data.length) {
+            o.status = (r.data[0] && r.data[0].status) || newStatus;
+            setAdminMsg('ok', '✓ অর্ডার ' + (o.order_number || '') + ' এর স্ট্যাটাস “' +
+              adminStatusLabel(o.status) + '” করা হয়েছে। কাস্টমার তার “আমার অর্ডার”-এ এটা দেখতে পাবে।');
+            renderAdminStats();
+            renderAdminList();
+            return;
+          }
+          select.disabled = false;
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'আপডেট করুন';
+          setAdminMsg('err', '❌ স্ট্যাটাস আপডেট হয়নি। Supabase-এ Admin SQL টা Run করা আছে কিনা দেখুন, তারপর আবার চেষ্টা করুন।');
+        }, function () {
+          select.disabled = false;
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'আপডেট করুন';
+          setAdminMsg('err', '❌ নেটওয়ার্ক সমস্যা — স্ট্যাটাস আপডেট হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+        });
+      });
+      card.appendChild(controls);
+      list.appendChild(card);
+    });
+    box.appendChild(list);
+  }
+  function loadAdminOrders() {
+    if (!isAdmin()) return;
+    var refreshBtn = document.getElementById('adminRefreshBtn');
+    refreshBtn.disabled = true;
+    setAdminMsg('wait', '⏳ সব অর্ডার লোড হচ্ছে…');
+    sbRestAuthed('/rest/v1/orders?select=*&order=created_at.desc').then(function (r) {
+      refreshBtn.disabled = false;
+      if (adminView.hidden) return;
+      if (r.status !== 200 || !Array.isArray(r.data)) {
+        adminLoaded = false;
+        setAdminMsg('err', '❌ অর্ডার লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে “রিফ্রেশ” চাপুন। Supabase-এ Admin SQL Run করা না থাকলে সব অর্ডার দেখা যাবে না।');
+        document.getElementById('adminContent').textContent = '';
+        document.getElementById('adminCount').textContent = '';
+        return;
+      }
+      adminOrders = r.data;
+      adminLoaded = true;
+      setAdminMsg('', '');
+      renderAdminStats();
+      renderAdminList();
+    }, function () {
+      refreshBtn.disabled = false;
+      if (adminView.hidden) return;
+      setAdminMsg('err', '❌ নেটওয়ার্ক সমস্যা — অর্ডার লোড করা যায়নি। আবার “রিফ্রেশ” চাপুন।');
+    });
+  }
+  function openAdmin() {
+    if (!isAdmin()) return;
+    homeView.hidden = true;
+    productView.hidden = true;
+    ordersView.hidden = true;
+    adminView.hidden = false;
+    document.body.classList.remove('in-product');
+    window.scrollTo({ top: 0 });
+    renderAdminStats();
+    loadAdminOrders();
+  }
+  document.getElementById('adminBackBtn').addEventListener('click', function () { goHome('home'); });
+  document.getElementById('adminRefreshBtn').addEventListener('click', loadAdminOrders);
+  document.getElementById('adminSearch').addEventListener('input', renderAdminList);
+
   document.getElementById('ordersBackBtn').addEventListener('click', function () { goHome('home'); });
   document.getElementById('footerAccount').addEventListener('click', function () {
     if (currentUser()) openOrders();
