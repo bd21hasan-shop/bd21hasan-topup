@@ -1958,6 +1958,97 @@
     .tool-option:hover .tool-arrow { transform: none; }
   }
 
+  /* ============================================================
+     Offers & Benefits polish: neat centered tiles, short names —
+     3 across on desktop, 2 per line on mobile (the third tile
+     sits centered underneath at the same half width). Tapping a
+     tile opens its panel full-width under that row.
+     ============================================================ */
+  .ff-options.offer-options { grid-auto-flow: dense; }
+  .ff-option.offer-option {
+    grid-column: span 2; align-items: center; text-align: center;
+    padding: 22px 18px 18px; border-radius: 20px; gap: 8px;
+    background:
+      radial-gradient(340px 200px at 50% -12%, var(--accent-soft), transparent 68%),
+      linear-gradient(155deg, var(--accent-soft), rgba(255,255,255,.025) 55%),
+      linear-gradient(180deg, #20124f, #170c3a);
+    border: 1.5px solid rgba(255,255,255,.14); border-bottom: 3px solid var(--accent);
+    box-shadow: 0 18px 42px rgba(0,0,0,.32);
+  }
+  .ff-option.offer-option::before {
+    content: ""; position: absolute; inset: 0 0 auto; height: 4px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .ff-option.offer-option:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 24px 50px rgba(0,0,0,.4); }
+  .ff-option.offer-option.offer-open { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent), 0 20px 44px rgba(0,0,0,.38); }
+  .offer-option .opt-top { width: 100%; flex-direction: column; align-items: center; gap: 10px; }
+  .offer-option .opt-icon {
+    width: 58px; height: 58px; border-radius: 18px; border: 0; font-size: 29px;
+    background: linear-gradient(150deg, #ffc233, #ff8a00);
+    box-shadow: 0 12px 28px rgba(255,138,0,.4);
+  }
+  .offer-option[data-ff-group="offer-spin"] .opt-icon {
+    background: linear-gradient(150deg, #ff7a93, #e62e63);
+    box-shadow: 0 12px 28px rgba(230,46,99,.42);
+  }
+  .offer-option[data-ff-group="offer-refer"] .opt-icon {
+    background: linear-gradient(150deg, #4be3b0, #0dbd7a);
+    box-shadow: 0 12px 28px rgba(13,189,122,.4);
+  }
+  .offer-option .opt-count {
+    padding: 4px 12px; font-size: 12px; font-weight: 900; letter-spacing: .02em;
+    color: #241300; background: var(--accent); border: 0;
+  }
+  .offer-option[data-ff-group="offer-spin"] .opt-count { color: #2b0a14; }
+  .offer-option[data-ff-group="offer-refer"] .opt-count { color: #06301e; }
+  .offer-option h3 { font-size: 20px; font-weight: 900; margin-top: 2px; }
+  .offer-option .opt-sub { font-size: 13.5px; line-height: 1.55; }
+  .offer-option .opt-foot {
+    width: 100%; flex-direction: column; align-items: stretch; gap: 8px;
+    padding-top: 11px; border-top: 1px solid rgba(255,255,255,.11);
+  }
+  .offer-option .opt-from { text-align: center; font-size: 13px; }
+  .offer-option .opt-go {
+    justify-content: center; width: 100%; min-height: 42px; font-size: 14.5px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.28);
+  }
+  .offer-option[data-ff-group="offer-spin"] .opt-go { color: #2b0a14; }
+  /* Spin turned off in Admin: the two remaining tiles share the row */
+  .offer-options.spin-off .offer-option { grid-column: span 3; }
+  body.light .ff-option.offer-option {
+    background:
+      radial-gradient(340px 200px at 50% -12%, var(--accent-soft), transparent 68%),
+      linear-gradient(155deg, var(--accent-soft), rgba(255,255,255,.5) 58%), #fff;
+    border-color: #e3ddf5; border-bottom-color: var(--accent);
+    box-shadow: 0 16px 38px rgba(80,60,180,.12);
+  }
+  body.light .offer-option .opt-count { color: #241300; background: var(--accent); border: 0; }
+  body.light .offer-option[data-ff-group="offer-spin"] .opt-count { color: #2b0a14; }
+  body.light .offer-option[data-ff-group="offer-refer"] .opt-count { color: #06301e; }
+  body.light .offer-option .opt-foot { border-top-color: #ece5fa; }
+  @media (max-width: 767px) {
+    .ff-options.offer-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .ff-option.offer-option { grid-column: span 1; padding: 17px 12px 14px; border-radius: 18px; gap: 7px; }
+    /* Third tile: same half width, centered under the first two */
+    .offer-options .offer-option[data-open-offer="refer"] {
+      grid-column: 1 / -1; justify-self: center; width: calc(50% - 5px);
+    }
+    .offer-options.spin-off .offer-option { grid-column: span 1; }
+    .offer-options.spin-off .offer-option[data-open-offer="refer"] {
+      grid-column: span 1; justify-self: stretch; width: auto;
+    }
+    .offer-option .opt-top { gap: 8px; }
+    .offer-option .opt-icon { width: 50px; height: 50px; border-radius: 15px; font-size: 25px; }
+    .offer-option .opt-count { padding: 3px 10px; font-size: 11.5px; }
+    .offer-option h3 { font-size: 17.5px; line-height: 1.3; }
+    .offer-option .opt-sub { font-size: 13px; }
+    .offer-option .opt-foot { padding-top: 9px; }
+    .offer-option .opt-go { min-height: 40px; font-size: 14px; padding: 0 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ff-option.offer-option:hover { transform: none; }
+  }
+
   /* ----- Free Fire Bangladesh options: 2 per line on mobile -----
      Level Up Pass / Like Top Up / FF ID Checker / Player Card Maker
      (and any Admin-created option) sit side by side in neat equal
@@ -2302,13 +2393,13 @@
     </section>
 
     <section class="block" id="sec-offers" aria-labelledby="offersTitle">
-      <div class="sec-head"><h2 id="offersTitle" data-bn="🎁 অফার ও সুবিধা" data-en="🎁 Offers &amp; Benefits">🎁 অফার ও সুবিধা</h2><p data-bn="পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।" data-en="Tap an offer option — save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends." id="offersSub">পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।</p></div>
-      <div class="ff-options">
-        <button class="ff-option full" type="button" data-open-offer="coupon" data-ff-group="offer-coupon" aria-expanded="false" aria-controls="couponPanel" aria-label="কুপন কোড — ৫% ছাড়, কুপন দেখুন">
+      <div class="sec-head"><h2 id="offersTitle" data-bn="🎁 অফার ও সুবিধা" data-en="🎁 Offers &amp; Benefits">🎁 অফার ও সুবিধা</h2><p data-bn="পছন্দের অফারে ক্লিক করুন — কুপন, Spin ও Refer বোনাস।" data-en="Tap an offer — coupon, spin and refer bonus." id="offersSub">পছন্দের অফারে ক্লিক করুন — কুপন, Spin ও Refer বোনাস।</p></div>
+      <div class="ff-options offer-options" id="offerOptions">
+        <button class="ff-option offer-option" type="button" data-open-offer="coupon" data-ff-group="offer-coupon" aria-expanded="false" aria-controls="couponPanel" aria-label="কুপন কোড — ৫% ছাড়, কুপন দেখুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">🎟️</span><span class="opt-count" data-bn="৫% ছাড়" data-en="5% Off">৫% ছাড়</span></span>
-          <h3 data-bn="কুপন কোড — ৫% ছাড়" data-en="Coupon Code — 5% Off">কুপন কোড — ৫% ছাড়</h3>
-          <p class="opt-sub" data-bn="অর্ডারের সময় প্যাকেজ সিলেক্ট করে কুপন কোড বসালেই দাম কমে যাবে — কার্ডে ক্লিক করলেই কুপন কোড দেখাবে।" data-en="Select a package at checkout and apply the coupon to pay less — tap the card to see the code.">অর্ডারের সময় প্যাকেজ সিলেক্ট করে কুপন কোড বসালেই দাম কমে যাবে — কার্ডে ক্লিক করলেই কুপন কোড দেখাবে।</p>
-          <span class="opt-foot"><span class="opt-from" data-bn="অর্ডারে Apply করুন" data-en="Apply at checkout">অর্ডারে Apply করুন</span><span class="opt-go">কুপন দেখুন ↓</span></span>
+          <h3 data-bn="কুপন কোড" data-en="Coupon Code">কুপন কোড</h3>
+          <p class="opt-sub" data-bn="অর্ডারে কোড বসালেই দাম কমবে।" data-en="Apply the code at checkout to pay less.">অর্ডারে কোড বসালেই দাম কমবে।</p>
+          <span class="opt-foot"><span class="opt-from" data-bn="Checkout-এ Apply করুন" data-en="Apply at checkout">Checkout-এ Apply করুন</span><span class="opt-go">কুপন দেখুন ↓</span></span>
         </button>
         <div class="offer-panel" id="couponPanel" hidden>
           <article class="x-card" id="couponCard" style="--accent:#ffb400">
@@ -2318,11 +2409,11 @@
             <div class="x-row"><button class="x-btn" type="button" data-open-product="75" data-ff-group="diamond" data-bn="ডিসকাউন্টে অর্ডার করুন" data-en="Order with Discount">ডিসকাউন্টে অর্ডার করুন</button></div>
           </article>
         </div>
-        <button class="ff-option full" type="button" data-open-offer="spin" data-ff-group="offer-spin" aria-expanded="false" aria-controls="spinPanel" aria-label="Spin and Win — প্রতিদিন Spin করে ডিসকাউন্ট জিতুন">
+        <button class="ff-option offer-option" type="button" data-open-offer="spin" data-ff-group="offer-spin" aria-expanded="false" aria-controls="spinPanel" aria-label="Spin and Win — প্রতিদিন Spin করে ডিসকাউন্ট জিতুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">🎡</span><span class="opt-count" data-bn="প্রতিদিন ফ্রি" data-en="Free Daily">প্রতিদিন ফ্রি</span></span>
           <h3>Spin &amp; Win</h3>
-          <p class="opt-sub" data-bn="প্রতিদিন একবার Spin করুন — ডিসকাউন্ট কুপন জিততে পারেন! কার্ডে ক্লিক করলেই Spin-এর চাকা খুলবে।" data-en="Spin once a day — win a discount coupon! Tap the card to open the wheel.">প্রতিদিন একবার Spin করুন — ডিসকাউন্ট কুপন জিততে পারেন! কার্ডে ক্লিক করলেই Spin-এর চাকা খুলবে।</p>
-          <span class="opt-foot"><span class="opt-from" data-bn="ডিসকাউন্ট কুপন জিতুন" data-en="Win a discount coupon">ডিসকাউন্ট কুপন জিতুন</span><span class="opt-go">Spin খুলুন ↓</span></span>
+          <p class="opt-sub" data-bn="প্রতিদিন Spin করে ডিসকাউন্ট জিতুন।" data-en="Spin daily to win a discount.">প্রতিদিন Spin করে ডিসকাউন্ট জিতুন।</p>
+          <span class="opt-foot"><span class="opt-from" data-bn="ডিসকাউন্ট কুপন" data-en="Discount coupon">ডিসকাউন্ট কুপন</span><span class="opt-go">Spin খুলুন ↓</span></span>
         </button>
         <div class="offer-panel" id="spinPanel" hidden>
           <article class="x-card" id="spinCard" style="--accent:#ff5a7a">
@@ -2344,11 +2435,11 @@
             <p class="x-msg" id="spinMsg" role="status" aria-live="polite"></p>
           </article>
         </div>
-        <button class="ff-option full" type="button" data-open-offer="refer" data-ff-group="offer-refer" aria-expanded="false" aria-controls="referPanel" aria-label="Refer and Earn — বন্ধুকে invite করে বোনাস পান">
-          <span class="opt-top"><span class="opt-icon" aria-hidden="true">👥</span><span class="opt-count" data-bn="বোনাস ডিসকাউন্ট" data-en="Bonus Discount">বোনাস ডিসকাউন্ট</span></span>
-          <h3 data-bn="Refer &amp; Earn — বন্ধুকে invite করুন" data-en="Refer &amp; Earn — Invite Friends">Refer &amp; Earn — বন্ধুকে invite করুন</h3>
-          <p class="opt-sub" data-bn="আপনার referral link দিয়ে বন্ধু প্রথম অর্ডার করলে দুজনেই বোনাস ডিসকাউন্ট পাবেন — কার্ডে ক্লিক করলেই আপনার link দেখাবে।" data-en="When a friend places their first order with your referral link, you both get a bonus discount — tap the card to see your link.">আপনার referral link দিয়ে বন্ধু প্রথম অর্ডার করলে দুজনেই বোনাস ডিসকাউন্ট পাবেন — কার্ডে ক্লিক করলেই আপনার link দেখাবে।</p>
-          <span class="opt-foot"><span class="opt-from" data-bn="লগইন করলে নিজের কোড" data-en="Your code after login">লগইন করলে নিজের কোড</span><span class="opt-go">Link দেখুন ↓</span></span>
+        <button class="ff-option offer-option" type="button" data-open-offer="refer" data-ff-group="offer-refer" aria-expanded="false" aria-controls="referPanel" aria-label="Refer বোনাস — বন্ধুকে invite করে বোনাস পান">
+          <span class="opt-top"><span class="opt-icon" aria-hidden="true">👥</span><span class="opt-count" data-bn="বোনাস ছাড়" data-en="Bonus Off">বোনাস ছাড়</span></span>
+          <h3 data-bn="Refer বোনাস" data-en="Refer Bonus">Refer বোনাস</h3>
+          <p class="opt-sub" data-bn="বন্ধুর প্রথম অর্ডারে দুজনেই বোনাস।" data-en="Both get a bonus on a friend's first order.">বন্ধুর প্রথম অর্ডারে দুজনেই বোনাস।</p>
+          <span class="opt-foot"><span class="opt-from" data-bn="লগইনে নিজের কোড" data-en="Your code after login">লগইনে নিজের কোড</span><span class="opt-go">Link দেখুন ↓</span></span>
         </button>
         <div class="offer-panel" id="referPanel" hidden>
           <article class="x-card" id="referCard" style="--accent:#2ee6a8">
@@ -7750,6 +7841,8 @@
     if (card) card.hidden = !spinConfig.enabled;
     var spinOption = document.querySelector('[data-open-offer="spin"]');
     if (spinOption) spinOption.hidden = !spinConfig.enabled;
+    var offerOptions = document.getElementById('offerOptions');
+    if (offerOptions) offerOptions.classList.toggle('spin-off', !spinConfig.enabled);
     if (!spinConfig.enabled && typeof setOfferOpen === 'function') setOfferOpen('spin', false);
     var title = document.getElementById('offersTitle');
     var sub = document.getElementById('offersSub');
@@ -7760,11 +7853,11 @@
     }
     if (sub) {
       sub.setAttribute('data-bn', spinConfig.enabled
-        ? 'পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।'
-        : 'পছন্দের অফার অপশনে ক্লিক করুন — কুপন কোডে ছাড় নিন, বন্ধুকে invite করে বোনাস পান।');
+        ? 'পছন্দের অফারে ক্লিক করুন — কুপন, Spin ও Refer বোনাস।'
+        : 'পছন্দের অফারে ক্লিক করুন — কুপন ও Refer বোনাস।');
       sub.setAttribute('data-en', spinConfig.enabled
-        ? 'Tap an offer option — save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends.'
-        : 'Tap an offer option — save with coupon codes and earn a bonus by inviting friends.');
+        ? 'Tap an offer — coupon, spin and refer bonus.'
+        : 'Tap an offer — coupon and refer bonus.');
       sub.textContent = sub.getAttribute(siteLang === 'en' ? 'data-en' : 'data-bn');
     }
     var desc = document.getElementById('spinDesc');
