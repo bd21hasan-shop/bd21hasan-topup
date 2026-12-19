@@ -1802,6 +1802,21 @@
   }
   .menu-profile .mp-name { font-weight: 900; font-size: 16.5px; line-height: 1.3; overflow-wrap: anywhere; }
   .menu-profile .mp-sub { font-size: 13px; font-weight: 600; color: #e8e2ff; line-height: 1.45; overflow-wrap: anywhere; }
+  .menu-profile .mp-wallet { font-size: 15px; font-weight: 900; color: #ffd97a; }
+  /* Top Menu account row: আমার অর্ডার + Admin + লগআউট, right under
+     the name + 💰 balance profile block — all five always visible
+     in the top menu when logged in. */
+  .menu-account-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+  .menu-account-actions button {
+    flex: 1 1 auto; min-height: 46px; padding: 0 12px; border-radius: 10px;
+    font-weight: 800; font-size: 15px; white-space: nowrap; cursor: pointer;
+    font-family: "Hind Siliguri", "Inter", sans-serif;
+  }
+  .menu-account-actions .ma-orders { background: #ffb400; color: #15181d; border: 0; }
+  .menu-account-actions .ma-admin { background: linear-gradient(180deg, #ff5a3c, #e62e1b); color: #fff; border: 0; }
+  .menu-account-actions .ma-logout { background: transparent; color: #ff9a8a; border: 1.5px solid rgba(255,138,122,.6); }
+  .menu-account-actions button:hover { filter: brightness(1.07); }
+  body.light .menu-account-actions .ma-logout { color: #c22a1c; border-color: rgba(194,42,28,.5); }
   .menu-auth-row { display: flex; gap: 8px; margin-bottom: 6px; }
   .menu-auth-row button {
     flex: 1 1 0; min-height: 46px; border-radius: 10px; font-weight: 800; font-size: 15px;
@@ -1851,6 +1866,10 @@
     .header-tools .account-area { order: 2; }
     .menu-btn { height: 40px; padding: 0 12px; }
     .menu-btn-text { display: none; }
+    /* Logged-in top row on phones: name chip never clips, and
+       💰 balance / আমার অর্ডার / Admin / লগআউট wrap fully visible. */
+    .header-tools .account-area { flex-wrap: wrap; row-gap: 8px; }
+    .header-tools .user-chip { max-width: min(190px, 72vw); }
     .menu-panel { width: min(330px, calc(100vw - 20px)); max-height: calc(100dvh - 140px); }
   }
   @media (prefers-reduced-motion: reduce) { .menu-bars i { transition: none; } }
@@ -7334,11 +7353,29 @@
     menuPanel.textContent = '';
     var u = currentUser();
     if (u) {
+      /* Top Menu account block, in the owner's order: name,
+         💰 balance, আমার অর্ডার, Admin (owner only), লগআউট. */
       var prof = el('div', 'menu-profile');
       prof.appendChild(el('div', 'mp-name', '👤 ' + customerName()));
+      prof.appendChild(el('div', 'mp-sub mp-wallet', '💰 ' + taka(walletBalance)));
       prof.appendChild(el('div', 'mp-sub', u.email));
-      prof.appendChild(el('div', 'mp-sub', '💰 Wallet: ' + taka(walletBalance) + (isAdmin() ? ' · Admin' : '')));
       menuPanel.appendChild(prof);
+      var actions = el('div', 'menu-account-actions');
+      var mOrders = el('button', 'ma-orders', mt('আমার অর্ডার', 'My Orders'));
+      mOrders.type = 'button';
+      mOrders.addEventListener('click', function () { closeMenu(); openOrders(); });
+      actions.appendChild(mOrders);
+      if (isAdmin()) {
+        var mAdmin = el('button', 'ma-admin', 'Admin');
+        mAdmin.type = 'button';
+        mAdmin.addEventListener('click', function () { closeMenu(); openAdmin(); });
+        actions.appendChild(mAdmin);
+      }
+      var mLogout = el('button', 'ma-logout', mt('লগআউট', 'Log Out'));
+      mLogout.type = 'button';
+      mLogout.addEventListener('click', function () { closeMenu(); logout(); });
+      actions.appendChild(mLogout);
+      menuPanel.appendChild(actions);
     } else {
       var row = el('div', 'menu-auth-row');
       var lb = el('button', 'ma-login', mt('লগইন করুন', 'Log In'));
@@ -7365,20 +7402,22 @@
     }
     menuItem('👥', 'Refer & Earn', mt('বন্ধুকে invite করে বোনাস পান', 'Invite friends, earn bonus'), function () { goHome('referCard'); });
     menuHead(mt('👤 আমার অ্যাকাউন্ট', '👤 My Account'));
-    menuItem('📦', mt('আমার অর্ডার', 'My Orders'), mt('অর্ডারের হিস্ট্রি ও স্ট্যাটাস', 'Order history & status'), function () { openOrders(); });
+    /* Logged in, আমার অর্ডার sits in the account row at the very top
+       of the menu; this entry stays only for logged-out visitors. */
+    if (!u) {
+      menuItem('📦', mt('আমার অর্ডার', 'My Orders'), mt('অর্ডারের হিস্ট্রি ও স্ট্যাটাস', 'Order history & status'), function () { openOrders(); });
+    }
     menuItem('💰', 'Wallet',
       u ? mt('ব্যালান্স: ', 'Balance: ') + taka(walletBalance) : mt('ব্যালান্স Add করে দ্রুত অর্ডার করুন', 'Add balance for faster orders'),
       function () { goHome('walletCard'); });
     menuItem('🚚', mt('অর্ডার ট্র্যাকিং', 'Order Tracking'), mt('অর্ডার নম্বর দিয়ে স্ট্যাটাস দেখুন', 'Check status by order number'), function () { goHome('trackCard'); });
     menuItem('⭐', mt('কাস্টমার রিভিউ', 'Customer Reviews'), '', function () { goHome('sec-reviews'); });
     menuItem('❓', 'FAQ', mt('সাধারণ প্রশ্নের উত্তর', 'Common questions answered'), function () { goHome('sec-faq'); });
-    if (isAdmin()) {
-      menuItem('🛠️', 'Admin Panel', mt('অর্ডার, প্যাকেজ, NOTICE, Spin সেটিংস', 'Orders, packages, NOTICE, Spin settings'), openAdmin, 'admin');
-    }
-    /* সাপোর্ট ও তথ্য (Settings & Support) section removed from the
-       customer menu at the owner's request — language/theme toggles
-       stay in the header, support/social links stay in the footer,
-       and Log Out stays in the account area. */
+    /* Admin + লগআউট live in the account row at the very top of the
+       menu (with the name and 💰 balance), so they are not repeated
+       here. সাপোর্ট ও তথ্য section stays removed at the owner's
+       request — language/theme toggles stay in the header and
+       support/social links stay in the footer. */
   }
   menuBtn.addEventListener('click', function (e) {
     e.stopPropagation();
