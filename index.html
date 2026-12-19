@@ -6673,17 +6673,8 @@
       menuPanel.appendChild(row);
     }
     menuItem('🏠', mt('হোম', 'Home'), 'BD21 Hasan Top Up', function () { goHome('home'); });
-    var shopGroups = ffGroups();
-    if (shopGroups.length) menuHead(mt('🛒 Shop — সব অপশন', '🛒 Shop — All Options'));
-    shopGroups.forEach(function (g) {
-      var prices = g.packs.map(function (p) { return p.price; }).filter(function (v) { return v > 0; });
-      var min = prices.length ? Math.min.apply(null, prices) : 0;
-      var icon = g.icon || g.title.split(' ')[0];
-      var label = g.title.slice(icon.length).trim() || g.productName;
-      menuItem(icon, label,
-        mt('From ', 'From ') + taka(min),
-        function () { openProduct(g.productId, g.id); });
-    });
+    /* কেনাকাটা (Shop) section removed from the customer menu at the
+       owner's request — shop options stay on the homepage cards. */
     menuHead(mt('🧰 ফ্রি টুলস', '🧰 Free Tools'));
     menuItem('🔍', 'FF ID Checker', mt('UID দিয়ে প্লেয়ারের তথ্য চেক করুন', 'Check player info by UID'), openChecker);
     menuItem('🪪', 'Player Card Maker', mt('UID দিয়ে প্লেয়ার কার্ড বানান', 'Make a player card by UID'), openPlayerCard);
@@ -6705,23 +6696,10 @@
     if (isAdmin()) {
       menuItem('🛠️', 'Admin Panel', mt('অর্ডার, প্যাকেজ, NOTICE, Spin সেটিংস', 'Orders, packages, NOTICE, Spin settings'), openAdmin, 'admin');
     }
-    menuHead(mt('⚙️ সেটিংস ও সাপোর্ট', '⚙️ Settings & Support'));
-    menuItem('🌐', mt('Language: English করুন', 'ভাষা: বাংলা করুন'), mt('Site-এর ভাষা বদলান', 'Switch site language'), function () {
-      document.getElementById('langToggle').click();
-      openMenu();
-    });
-    var isLight = document.body.classList.contains('light');
-    menuItem(isLight ? '🌙' : '☀️',
-      isLight ? mt('Dark Mode করুন', 'Switch to Dark Mode') : mt('Light Mode করুন', 'Switch to Light Mode'),
-      mt('Site-এর থিম বদলান', 'Switch site theme'), function () {
-        document.getElementById('themeToggle').click();
-        openMenu();
-      });
-    menuLink('💬', mt('WhatsApp সাপোর্ট', 'WhatsApp Support'), 'Abu Hasan', 'https://wa.me/AbuHasan.ce?s=t');
-    menuLink('✈️', 'Telegram', '@bd21hasan1', 'https://t.me/bd21hasan1');
-    menuLink('📘', 'Facebook', 'bd21hasan', 'https://www.facebook.com/bd21hasan');
-    menuLink('▶️', 'YouTube', '@bd21hasan', 'https://youtube.com/@bd21hasan?si=NczaW9hmkotupZ8F');
-    if (u) menuItem('🚪', mt('লগআউট', 'Log Out'), u.email, logout, 'danger');
+    /* সাপোর্ট ও তথ্য (Settings & Support) section removed from the
+       customer menu at the owner's request — language/theme toggles
+       stay in the header, support/social links stay in the footer,
+       and Log Out stays in the account area. */
   }
   menuBtn.addEventListener('click', function (e) {
     e.stopPropagation();
