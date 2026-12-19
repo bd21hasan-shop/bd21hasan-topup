@@ -1958,6 +1958,55 @@
     .tool-option:hover .tool-arrow { transform: none; }
   }
 
+  /* ----- Free Fire Bangladesh options: 2 per line on mobile -----
+     Level Up Pass / Like Top Up / FF ID Checker / Player Card Maker
+     (and any Admin-created option) sit side by side in neat equal
+     cards; names are kept short so they fit the half-width card. */
+  @media (max-width: 767px) {
+    #sec-ffbd .ff-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    #sec-ffbd .ff-option,
+    #sec-ffbd .ff-option.wide,
+    #sec-ffbd .ff-option.third {
+      grid-column: span 1; padding: 14px 13px; border-radius: 16px; gap: 6px;
+    }
+    #sec-ffbd .ff-option .opt-top { gap: 7px; }
+    #sec-ffbd .ff-option .opt-icon,
+    #sec-ffbd .tool-option .opt-icon.tool-icon { width: 42px; height: 42px; border-radius: 13px; font-size: 22px; }
+    #sec-ffbd .ff-option .opt-count { padding: 3px 8px; font-size: 11px; }
+    #sec-ffbd .tool-option .opt-count.tool-free { padding: 4px 8px; }
+    #sec-ffbd .ff-option h3,
+    #sec-ffbd .tool-option h3 {
+      font-size: 16.5px; line-height: 1.3; margin-top: 2px;
+    }
+    /* FF ID Checker (1 line) aligns with Player Card Maker (2 lines) */
+    #sec-ffbd .tool-option h3 { min-height: 2.6em; }
+    #sec-ffbd .ff-option .opt-sub,
+    #sec-ffbd .tool-option .opt-sub {
+      font-size: 12.5px; line-height: 1.55;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    #sec-ffbd .tool-chips { display: none; }
+    #sec-ffbd .ff-option .opt-foot {
+      flex-direction: column; align-items: stretch; gap: 8px; padding-top: 10px;
+    }
+    #sec-ffbd .ff-option .opt-from { font-size: 12.5px; }
+    #sec-ffbd .ff-option .opt-from strong,
+    #sec-ffbd .tool-option .opt-from strong { font-size: 18px; }
+    #sec-ffbd .ff-option .opt-go {
+      width: 100%; justify-content: center; min-height: 38px; padding: 0 10px; font-size: 13.5px;
+    }
+  }
+  @media (max-width: 360px) {
+    #sec-ffbd .ff-options { gap: 8px; }
+    #sec-ffbd .ff-option,
+    #sec-ffbd .ff-option.wide,
+    #sec-ffbd .ff-option.third { padding: 12px 11px; }
+    #sec-ffbd .ff-option h3,
+    #sec-ffbd .tool-option h3 { font-size: 15.5px; }
+    #sec-ffbd .ff-option .opt-icon,
+    #sec-ffbd .tool-option .opt-icon.tool-icon { width: 38px; height: 38px; font-size: 20px; }
+  }
+
   /* ----- Inner tool pages: shared header ----- */
   .checker-view { background: radial-gradient(760px 380px at 50% -80px, rgba(168,85,247,.20), transparent 70%), linear-gradient(180deg, #fdfcff 0%, #f6f2ff 340px, #fdfcff 900px); }
   .pc-view { background: radial-gradient(760px 380px at 50% -80px, rgba(255,122,69,.20), transparent 70%), linear-gradient(180deg, #fffaf7 0%, #fff1e8 340px, #fdfcff 900px); }
@@ -2173,7 +2222,7 @@
     </div>
 
     <section class="block" id="sec-ffbd" aria-labelledby="ffbdTitle">
-      <div class="sec-head"><h2 id="ffbdTitle">Free Fire Bangladesh</h2><p>Level Up Pass ও Like Top Up অপশনে ক্লিক করে অর্ডার করুন, ফ্রি টুল দিয়ে UID চেক করুন ও প্লেয়ার কার্ড বানান — প্যাকেজ অপশনে ক্লিক করলে শুধু সেই প্যাকেজগুলোই দেখাবে, UID দিয়ে Verify Name করে bKash / Nagad / Rocket-এ পেমেন্টে অর্ডার করুন।</p></div>
+      <div class="sec-head"><h2 id="ffbdTitle">Free Fire Bangladesh</h2><p>পছন্দের অপশনে ক্লিক করুন — UID দিয়ে Verify Name করে bKash / Nagad / Rocket-এ পেমেন্টে অর্ডার করুন, ফ্রি টুলে UID চেক ও প্লেয়ার কার্ড বানান।</p></div>
       <div class="ff-options">
         <button class="ff-option wide" type="button" data-open-product="127" data-ff-group="levelup" aria-label="Level Up Pass — প্যাকেজ দেখুন ও অর্ডার করুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">⭐</span><span class="opt-count">৭টি প্যাকেজ</span></span>
@@ -2183,7 +2232,7 @@
         </button>
         <button class="ff-option wide" type="button" data-open-product="241" data-ff-group="like" aria-label="Like Top Up (BD Server) — প্যাকেজ দেখুন ও অর্ডার করুন">
           <span class="opt-top"><span class="opt-icon" aria-hidden="true">❤️</span><span class="opt-count">৬টি প্যাকেজ</span></span>
-          <h3>Like Top Up (BD Server)</h3>
+          <h3>Like Top Up</h3>
           <p class="opt-sub">BD Server-এ প্রোফাইল Like বাড়ান — 100 Like থেকে 6000 Like পর্যন্ত, শুধু UID দিলেই হবে।</p>
           <span class="opt-foot"><span class="opt-from">From <strong>৳15</strong></span><span class="opt-go">প্যাকেজ দেখুন →</span></span>
         </button>
@@ -2202,7 +2251,7 @@
             <span class="opt-icon tool-icon" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M15 10h4M15 13.5h4"/></svg></span>
             <span class="tool-badges"><span class="opt-count tool-free">100% FREE</span><span class="tool-nopass">পাসওয়ার্ড লাগবে না</span></span>
           </span>
-          <h3>Free Fire Player Card Maker</h3>
+          <h3>Player Card Maker</h3>
           <p class="opt-sub">UID দিয়ে সুন্দর প্লেয়ার কার্ড বানান — নাম, লেভেল, র‍্যাংক ও গিল্ডসহ, BD21 Hasan লোগো কার্ডের কোণায়।</p>
           <span class="tool-chips" aria-hidden="true"><span>৬টি ব্যাকগ্রাউন্ড</span><span>৩টি স্টাইল</span><span>নিজের ছবি Upload</span><span>PNG ডাউনলোড</span></span>
           <span class="opt-foot"><span class="opt-from"><strong>Free</strong> · PNG 1200×630</span><span class="opt-go">কার্ড বানান <span class="tool-arrow" aria-hidden="true">→</span></span></span>
