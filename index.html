@@ -681,6 +681,61 @@
     .admin-stats { grid-template-columns: 1fr 1fr; }
     .admin-save-btn { flex: 1 1 140px; }
   }
+  /* Admin tabs + package / price management */
+  .admin-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 22px; padding: 6px; border-radius: 14px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+  .admin-tabs button { min-height: 52px; padding: 8px 10px; border: 0; border-radius: 10px; background: none; color: #d9dcf7; font-weight: 800; font-size: 16px; font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .admin-tabs button[aria-selected="true"] { background: linear-gradient(180deg, #ffc233, #ff8a00); color: #1a1200; }
+  .pkg-admin-card { margin-top: 20px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.12); font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .pkg-admin-card h2 { margin: 0; font-size: 19px; font-weight: 800; }
+  .pkg-admin-card > p { margin: 8px 0 0; color: #c6c9ea; font-size: 14.5px; line-height: 1.65; }
+  .pkg-add-grid { display: grid; grid-template-columns: 1.1fr 1.6fr .8fr auto; gap: 10px; margin-top: 16px; align-items: end; }
+  .pkg-field label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #d9dcf7; }
+  .pkg-field input, .pkg-field select, .pkg-name-input, .pkg-price-input {
+    width: 100%; min-width: 0; height: 50px; padding: 0 12px; border-radius: 10px;
+    background: #12082e; color: #fff; border: 1.5px solid #45307f; font-size: 15.5px;
+    font-family: "Hind Siliguri", "Inter", sans-serif;
+  }
+  .pkg-field input::placeholder, .pkg-name-input::placeholder { color: #8f94c4; }
+  .pkg-field input[aria-invalid="true"], .pkg-name-input[aria-invalid="true"], .pkg-price-input[aria-invalid="true"] { border-color: #ff5a3c; }
+  .pkg-add-btn, .pkg-seed-btn {
+    min-height: 50px; padding: 10px 22px; border: 0; border-radius: 10px;
+    background: linear-gradient(180deg, #ffc233, #ff8a00); color: #1a1200;
+    font-weight: 900; font-size: 15.5px; font-family: "Hind Siliguri", sans-serif; white-space: nowrap;
+  }
+  .pkg-add-btn:disabled, .pkg-seed-btn:disabled { opacity: .55; cursor: progress; }
+  .pkg-seed-btn { margin-top: 14px; white-space: normal; }
+  .pkg-group { margin-top: 24px; }
+  .pkg-group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+  .pkg-group-head h3 { margin: 0; font-size: 17.5px; font-weight: 800; font-family: "Hind Siliguri", "Inter", sans-serif; }
+  .pkg-group-head .pkg-group-count { padding: 3px 10px; border-radius: 999px; background: rgba(255,180,0,.15); border: 1px solid rgba(255,180,0,.45); color: #ffd97a; font-size: 12.5px; font-weight: 800; font-family: "Hind Siliguri", sans-serif; }
+  .pkg-row {
+    display: grid; grid-template-columns: minmax(0,1fr) 128px auto auto auto; gap: 9px; align-items: center;
+    padding: 11px; margin-top: 9px; border-radius: 13px;
+    background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.11);
+  }
+  .pkg-row.is-inactive { opacity: .62; }
+  .pkg-price-wrap { position: relative; min-width: 0; }
+  .pkg-price-wrap .taka-sign { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #ffb400; font-weight: 900; pointer-events: none; }
+  .pkg-price-input { padding-left: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pkg-save-btn { height: 50px; padding: 0 18px; border: 0; border-radius: 10px; background: #ffb400; color: #15181d; font-weight: 900; font-size: 15px; font-family: "Hind Siliguri", sans-serif; white-space: nowrap; }
+  .pkg-toggle-btn { height: 50px; padding: 0 14px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.35); background: none; color: #d9dcf7; font-weight: 800; font-size: 14.5px; font-family: "Hind Siliguri", sans-serif; white-space: nowrap; }
+  .pkg-del-btn { height: 50px; padding: 0 15px; border-radius: 10px; border: 1.5px solid rgba(255,90,60,.65); background: rgba(230,46,27,.12); color: #ff9a8a; font-weight: 800; font-size: 14.5px; font-family: "Hind Siliguri", sans-serif; white-space: nowrap; }
+  .pkg-del-btn.armed { background: #e62e1b; border-color: #e62e1b; color: #fff; }
+  .pkg-save-btn:disabled, .pkg-toggle-btn:disabled, .pkg-del-btn:disabled { opacity: .5; cursor: progress; }
+  .pkg-inactive-tag { display: inline-block; margin-top: 5px; padding: 2px 9px; border-radius: 999px; background: rgba(230,46,27,.18); color: #ff9a8a; font-size: 12px; font-weight: 800; font-family: "Hind Siliguri", sans-serif; }
+  @media (max-width: 820px) {
+    .pkg-add-grid { grid-template-columns: 1fr 1fr; }
+    .pkg-add-btn { grid-column: 1 / -1; width: 100%; }
+    .pkg-row { grid-template-columns: 1fr 118px; }
+    .pkg-name-cell { grid-column: 1 / -1; }
+    .pkg-save-btn { flex: 1; }
+    .pkg-row .pkg-save-btn, .pkg-row .pkg-toggle-btn, .pkg-row .pkg-del-btn { width: 100%; }
+  }
+  @media (max-width: 420px) {
+    .pkg-admin-card { padding: 16px; }
+    .pkg-add-grid { grid-template-columns: 1fr; }
+    .admin-tabs button { font-size: 15px; }
+  }
   @media (max-width: 767px) {
     .account-area { margin-left: auto; }
     .user-chip { height: 40px; max-width: 108px; padding: 0 10px; font-size: 13.5px; }
@@ -921,18 +976,67 @@
   <div class="wrap">
     <button class="back-btn" id="adminBackBtn" type="button">← দোকানে ফিরুন</button>
     <div class="orders-head">
-      <h1>Admin — সব অর্ডার</h1>
-      <p>সব কাস্টমারের অর্ডার এখানে দেখুন। স্ট্যাটাস বদলে “আপডেট করুন” চাপলেই কাস্টমার তার “আমার অর্ডার”-এ নতুন অবস্থা দেখতে পাবে। সব অর্ডার না দেখালে Supabase-এ Admin SQL টা Run করা হয়েছে কিনা দেখুন।</p>
+      <h1>Admin — অর্ডার ও প্যাকেজ</h1>
+      <p>এখান থেকে সব কাস্টমারের অর্ডারের স্ট্যাটাস আপডেট করুন, আর প্যাকেজের নাম ও দাম বাড়ানো-কমানো কিংবা নতুন প্যাকেজ যোগ করুন। দাম বদলালেই ওয়েবসাইটে নতুন দাম দেখাবে।</p>
     </div>
-    <div class="admin-stats" id="adminStats"></div>
-    <div class="admin-toolbar">
-      <input class="admin-search" id="adminSearch" type="search" placeholder="অর্ডার নম্বর, মোবাইল, UID বা নাম দিয়ে খুঁজুন" aria-label="অর্ডার খুঁজুন">
-      <button class="admin-refresh" id="adminRefreshBtn" type="button">↻ রিফ্রেশ</button>
+    <div class="admin-tabs" role="tablist" aria-label="Admin অপশন">
+      <button type="button" role="tab" id="adminTabOrders" aria-selected="true">📦 সব অর্ডার</button>
+      <button type="button" role="tab" id="adminTabPackages" aria-selected="false">💎 প্যাকেজ ও দাম</button>
     </div>
-    <div class="admin-filters" id="adminFilters" role="group" aria-label="স্ট্যাটাস অনুযায়ী ফিল্টার"></div>
-    <p class="admin-msg" id="adminMsg" role="status" aria-live="polite"></p>
-    <p class="admin-count" id="adminCount"></p>
-    <div id="adminContent"></div>
+
+    <div id="adminOrdersPanel">
+      <div class="admin-stats" id="adminStats"></div>
+      <div class="admin-toolbar">
+        <input class="admin-search" id="adminSearch" type="search" placeholder="অর্ডার নম্বর, মোবাইল, UID বা নাম দিয়ে খুঁজুন" aria-label="অর্ডার খুঁজুন">
+        <button class="admin-refresh" id="adminRefreshBtn" type="button">↻ রিফ্রেশ</button>
+      </div>
+      <div class="admin-filters" id="adminFilters" role="group" aria-label="স্ট্যাটাস অনুযায়ী ফিল্টার"></div>
+      <p class="admin-msg" id="adminMsg" role="status" aria-live="polite"></p>
+      <p class="admin-count" id="adminCount"></p>
+      <div id="adminContent"></div>
+    </div>
+
+    <div id="adminPackagesPanel" hidden>
+      <p class="admin-msg" id="adminPkgMsg" role="status" aria-live="polite"></p>
+
+      <div class="pkg-admin-card" id="pkgSeedCard" hidden>
+        <h2>প্রথমবার সেটআপ</h2>
+        <p>এখনো কোনো প্যাকেজ যোগ করা হয়নি, তাই ওয়েবসাইটে আগের দামগুলোই দেখাচ্ছে। নিচের বাটনে চাপ দিলে বর্তমান সব প্যাকেজ ও দাম এখানে চলে আসবে — তারপর থেকে এখান থেকেই দাম বাড়াতে-কমাতে ও নতুন প্যাকেজ যোগ করতে পারবেন।</p>
+        <button class="pkg-seed-btn" id="seedPackagesBtn" type="button">বর্তমান প্যাকেজগুলো যোগ করুন</button>
+      </div>
+
+      <form class="pkg-admin-card" id="addPackageForm" novalidate>
+        <h2>➕ নতুন প্যাকেজ যোগ করুন</h2>
+        <p>কোন অপশনে প্যাকেজটা যাবে বেছে নিন, প্যাকেজের নাম ও দাম (টাকায়) লিখে যোগ করুন।</p>
+        <div class="pkg-add-grid">
+          <div class="pkg-field">
+            <label for="newPkgGroup">অপশন / গ্রুপ</label>
+            <select id="newPkgGroup">
+              <option value="Diamond">💎 Diamond Packages</option>
+              <option value="Membership">👑 Weekly / Monthly Membership</option>
+              <option value="Level Up">⭐ Level Up Pass</option>
+              <option value="Airdrop">🪂 Airdrop Top Up</option>
+              <option value="Like">❤️ Like Top Up (BD Server)</option>
+            </select>
+          </div>
+          <div class="pkg-field">
+            <label for="newPkgName">প্যাকেজের নাম</label>
+            <input id="newPkgName" type="text" placeholder="যেমন: 115 Diamond" autocomplete="off" maxlength="80">
+          </div>
+          <div class="pkg-field">
+            <label for="newPkgPrice">দাম (৳)</label>
+            <input id="newPkgPrice" type="number" inputmode="numeric" min="1" step="1" placeholder="যেমন: 85">
+          </div>
+          <button class="pkg-add-btn" id="addPackageBtn" type="submit">যোগ করুন</button>
+        </div>
+      </form>
+
+      <div class="admin-toolbar">
+        <p class="admin-count" id="adminPkgCount" style="margin:0;flex:1 1 200px"></p>
+        <button class="admin-refresh" id="adminPkgRefreshBtn" type="button">↻ রিফ্রেশ</button>
+      </div>
+      <div id="adminPackagesContent"></div>
+    </div>
   </div>
 </div>
 
@@ -1088,6 +1192,10 @@
   'use strict';
   var DATA = {"products":[{"id":75,"name":"Free Fire Diamond Top Up BD bKash","g":"ffbd","min":25,"max":6473,"stock":true,"rev":1442,"rate":4.98,"opts":14,"art":"diamonds","terms":[]},{"id":105,"name":"Free Fire Membership Bangladesh","g":"ffbd","min":165,"max":1588,"stock":true,"rev":367,"rate":4.99,"opts":7,"art":"diamonds","terms":[]},{"id":241,"name":"Free Fire Like Top Up (BD Server)","g":"ffbd","min":15,"max":900,"stock":true,"rev":31,"rate":5.0,"opts":6,"art":"diamonds","terms":[]},{"id":127,"name":"Free Fire Level Up Pass BD Bkash","g":"ffbd","min":45,"max":420,"stock":true,"rev":115,"rate":4.96,"opts":7,"art":"diamonds","terms":[]},{"id":210,"name":"Free Fire Airdrop Top Up BD bKash","g":"ffbd","min":150,"max":300,"stock":true,"rev":114,"rate":4.9,"opts":2,"art":"diamonds","terms":[]}],"packs":{"75":[{"name":"25 Diamond","price":25,"regular":25,"stock":true},{"name":"50 Diamond","price":45,"regular":45,"stock":true},{"name":"115 Diamond","price":85,"regular":85,"stock":true},{"name":"240 Diamond","price":170,"regular":170,"stock":true},{"name":"355 Diamond","price":250,"regular":250,"stock":true},{"name":"480 Diamond","price":325,"regular":325,"stock":true},{"name":"505 Diamond","price":345,"regular":345,"stock":true},{"name":"610 Diamond","price":410,"regular":410,"stock":true},{"name":"850 Diamond","price":565,"regular":565,"stock":true},{"name":"1090 Diamond","price":725,"regular":725,"stock":true},{"name":"1240 Diamond","price":810,"regular":810,"stock":true},{"name":"2530 Diamond","price":1650,"regular":1650,"stock":true},{"name":"5060 Diamond","price":3200,"regular":3200,"stock":true},{"name":"10120 Diamond","price":6473,"regular":6473,"stock":true}],"105":[{"name":"Monthly","price":800,"regular":800,"stock":true},{"name":"Monthly 2x","price":1588,"regular":1588,"stock":true},{"name":"Weekly","price":165,"regular":165,"stock":true},{"name":"Weekly 2x","price":330,"regular":330,"stock":true},{"name":"Weekly 3x","price":495,"regular":495,"stock":true},{"name":"Weekly 4x","price":660,"regular":660,"stock":true},{"name":"Weekly 5x","price":800,"regular":800,"stock":true}],"127":[{"name":"Level 6","price":45,"regular":45,"stock":true},{"name":"Level 10","price":75,"regular":75,"stock":true},{"name":"Level 15","price":75,"regular":75,"stock":true},{"name":"Level 20","price":75,"regular":75,"stock":true},{"name":"Level 25","price":75,"regular":75,"stock":true},{"name":"Level 30","price":105,"regular":105,"stock":true},{"name":"All Level (6~30)","price":420,"regular":420,"stock":true}],"241":[{"name":"FF 100 Like - in 1 Day","price":15,"regular":15,"stock":true},{"name":"FF 200 Like - in 1 Day","price":30,"regular":30,"stock":true},{"name":"FF 600 Like - in 3 Days","price":90,"regular":90,"stock":true},{"name":"FF 1400 Like - in 7 Days","price":210,"regular":210,"stock":true},{"name":"FF 3000 Like - in 15 Days","price":450,"regular":450,"stock":true},{"name":"FF 6000 Like - in 30 Days","price":900,"regular":900,"stock":true}],"210":[{"name":"90 BDT (0.99$) Airdrop","price":150,"regular":150,"stock":true},{"name":"190 BDT (1.99$) Airdrop","price":300,"regular":300,"stock":true}]}};
   var PRODUCTS = DATA.products, PACKS = DATA.packs;
+  /* Live packages from Supabase (public.packages), keyed by group id.
+     Null until loaded / when the table is empty — then the hardcoded
+     PACKS above are used, so the shop always shows prices. */
+  var livePacksByGroup = null;
   var byId = {};
   PRODUCTS.forEach(function (p) { byId[p.id] = p; });
   var BN = '০১২৩৪৫৬৭৮৯';
@@ -1239,24 +1347,32 @@
     var rename = function (list, fn) {
       return (list || []).map(function (pk) { return Object.assign({}, pk, { name: fn(pk.name) }); });
     };
+    /* Admin-managed packages (Supabase) replace the hardcoded ones
+       group by group; without them the hardcoded list is used. */
+    var src = function (groupId, productId) {
+      if (livePacksByGroup) return livePacksByGroup[groupId] || [];
+      return PACKS[String(productId)] || [];
+    };
     return [
       { id: 'diamond', productId: 75, productName: 'Free Fire Diamond Top Up',
         title: '💎 Diamond Packages — ডায়মন্ড প্যাকেজ',
-        packs: (PACKS['75'] || []).filter(function (pk) { return /diamonds?$/i.test(pk.name); }) },
+        packs: src('diamond', 75) },
       { id: 'membership', productId: 105, productName: 'Free Fire Weekly / Monthly Membership',
         title: '👑 Weekly / Monthly Membership — সাবস্ক্রিপশন',
-        packs: rename(PACKS['105'], function (n) {
+        packs: rename(src('membership', 105), function (n) {
           return n.replace(/^Weekly x/, 'Weekly Membership x').replace(/^Monthly x/, 'Monthly Membership x');
         }) },
       { id: 'levelup', productId: 127, productName: 'Free Fire Level Up Pass',
         title: '⭐ Level Up Pass',
-        packs: rename(PACKS['127'], function (n) { return 'Level Up Pass — ' + n; }) },
+        packs: rename(src('levelup', 127), function (n) {
+          return /^level up pass/i.test(n) ? n : 'Level Up Pass — ' + n;
+        }) },
       { id: 'airdrop', productId: 210, productName: 'Free Fire Airdrop Top Up',
         title: '🪂 Airdrop Top Up',
-        packs: PACKS['210'] || [] },
+        packs: src('airdrop', 210) },
       { id: 'like', productId: 241, productName: 'Free Fire Like Top Up (BD Server)',
         title: '❤️ Like Top Up (BD Server)',
-        packs: PACKS['241'] || [] }
+        packs: src('like', 241) }
     ].filter(function (g) { return g.packs.length; });
   }
   function openProduct(id, ffGroup) {
@@ -2751,6 +2867,350 @@
       setAdminMsg('err', '❌ নেটওয়ার্ক সমস্যা — অর্ডার লোড করা যায়নি। আবার “রিফ্রেশ” চাপুন।');
     });
   }
+  /* ---------- Packages & prices (Admin-managed, Supabase) ----------
+     public.packages: id, group_name, name, price_taka, sort_order,
+     is_active. The shop reads active rows with the public key; when the
+     table is empty or unreachable the hardcoded PACKS stay in use. */
+  var PKG_GROUPS = [
+    { id: 'diamond', dbName: 'Diamond', productId: 75,
+      title: '💎 Diamond Packages — ডায়মন্ড প্যাকেজ',
+      liveSub: 'ডায়মন্ড প্যাকেজ — পছন্দের প্যাকেজ বেছে অর্ডার করুন' },
+    { id: 'membership', dbName: 'Membership', productId: 105,
+      title: '👑 Weekly / Monthly Membership — সাবস্ক্রিপশন',
+      liveSub: 'সাবস্ক্রিপশন — Weekly / Monthly মেম্বারশিপ প্যাকেজ' },
+    { id: 'levelup', dbName: 'Level Up', productId: 127,
+      title: '⭐ Level Up Pass',
+      liveSub: 'Level Up Pass প্যাকেজগুলো দেখুন' },
+    { id: 'airdrop', dbName: 'Airdrop', productId: 210,
+      title: '🪂 Airdrop Top Up',
+      liveSub: 'Airdrop প্যাকেজগুলো দেখুন' },
+    { id: 'like', dbName: 'Like', productId: 241,
+      title: '❤️ Like Top Up (BD Server)',
+      liveSub: 'BD Server-এ Like প্যাকেজ' }
+  ];
+  function pkgGroupId(dbName) {
+    var n = String(dbName || '').trim().toLowerCase().replace(/[\s_-]+/g, ' ');
+    if (n === 'diamond' || n === 'diamonds') return 'diamond';
+    if (n === 'membership' || n === 'weekly monthly' || n === 'weekly' || n === 'monthly') return 'membership';
+    if (n === 'level up' || n === 'levelup' || n === 'level up pass') return 'levelup';
+    if (n === 'airdrop') return 'airdrop';
+    if (n === 'like' || n === 'likes') return 'like';
+    return '';
+  }
+  function pkgGroupById(id) {
+    for (var i = 0; i < PKG_GROUPS.length; i++) if (PKG_GROUPS[i].id === id) return PKG_GROUPS[i];
+    return null;
+  }
+  function pkgPrice(row) {
+    var v = (row.price_taka !== undefined && row.price_taka !== null) ? row.price_taka : row.price;
+    return Number(v);
+  }
+  function pkgErrDetail(data) {
+    var raw = String((data && (data.message || data.msg || data.error_description || data.error)) || '');
+    return raw ? ' (' + raw.slice(0, 160) + ')' : '';
+  }
+
+  /* Homepage option cards: remember the hardcoded text so it can be
+     restored when no live packages exist. */
+  var homeOptionOriginals = {};
+  document.querySelectorAll('.ff-option').forEach(function (card) {
+    var gid = card.getAttribute('data-ff-group');
+    var count = card.querySelector('.opt-count');
+    var sub = card.querySelector('.opt-sub');
+    var from = card.querySelector('.opt-from strong');
+    homeOptionOriginals[gid] = {
+      count: count ? count.textContent : '',
+      sub: sub ? sub.textContent : '',
+      from: from ? from.textContent : ''
+    };
+  });
+  function updateHomeOptions() {
+    var byGroup = {};
+    ffGroups().forEach(function (g) { byGroup[g.id] = g; });
+    document.querySelectorAll('.ff-option').forEach(function (card) {
+      var gid = card.getAttribute('data-ff-group');
+      var count = card.querySelector('.opt-count');
+      var sub = card.querySelector('.opt-sub');
+      var from = card.querySelector('.opt-from strong');
+      if (!livePacksByGroup) {
+        var orig = homeOptionOriginals[gid] || {};
+        card.hidden = false;
+        if (count) count.textContent = orig.count || '';
+        if (sub) sub.textContent = orig.sub || '';
+        if (from) from.textContent = orig.from || '';
+        return;
+      }
+      var group = byGroup[gid];
+      if (!group || !group.packs.length) { card.hidden = true; return; }
+      card.hidden = false;
+      var prices = group.packs.map(function (pk) { return pk.price; })
+        .filter(function (v) { return v > 0; });
+      if (count) count.textContent = group.packs.length + 'টি প্যাকেজ';
+      var def = pkgGroupById(gid);
+      if (sub && def) sub.textContent = def.liveSub;
+      if (from && prices.length) from.textContent = taka(Math.min.apply(null, prices));
+    });
+  }
+  function applyLivePackageRows(rows) {
+    var map = {};
+    PKG_GROUPS.forEach(function (g) { map[g.id] = []; });
+    var valid = 0;
+    (rows || []).slice().sort(function (a, b) {
+      return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0);
+    }).forEach(function (row) {
+      var gid = pkgGroupId(row.group_name);
+      var name = String(row.name || '').trim();
+      var price = pkgPrice(row);
+      if (!gid || !name || !(price > 0)) return;
+      map[gid].push({ name: name, price: price, regular: price, stock: true, dbId: row.id });
+      valid++;
+    });
+    livePacksByGroup = valid ? map : null;
+    updateHomeOptions();
+    return valid;
+  }
+  function fetchLivePackages() {
+    return fetch(SB_URL + '/rest/v1/packages?select=*&is_active=eq.true&order=sort_order.asc', {
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+    }).then(parseRes).then(function (r) {
+      if (r.status === 200 && Array.isArray(r.data)) applyLivePackageRows(r.data);
+      /* Empty table -> hardcoded fallback (handled above). Any error ->
+         keep whatever prices are already showing. */
+    }, function () { /* offline etc.: keep hardcoded prices */ });
+  }
+
+  /* Admin: package list, inline name/price edit, add, delete, seed */
+  var adminPackages = [];
+  var adminPackagesLoaded = false;
+  var adminTab = 'orders';
+  function setAdminPkgMsg(kind, text) {
+    var m = document.getElementById('adminPkgMsg');
+    m.className = 'admin-msg' + (kind ? ' ' + kind : '');
+    m.textContent = text || '';
+  }
+  function switchAdminTab(tab) {
+    adminTab = tab === 'packages' ? 'packages' : 'orders';
+    document.getElementById('adminTabOrders').setAttribute('aria-selected', adminTab === 'orders' ? 'true' : 'false');
+    document.getElementById('adminTabPackages').setAttribute('aria-selected', adminTab === 'packages' ? 'true' : 'false');
+    document.getElementById('adminOrdersPanel').hidden = adminTab !== 'orders';
+    document.getElementById('adminPackagesPanel').hidden = adminTab !== 'packages';
+    if (adminTab === 'packages' && !adminPackagesLoaded) loadAdminPackages();
+  }
+  function renderAdminPackages() {
+    var box = document.getElementById('adminPackagesContent');
+    var countEl = document.getElementById('adminPkgCount');
+    document.getElementById('pkgSeedCard').hidden = !(adminPackagesLoaded && !adminPackages.length);
+    box.textContent = '';
+    if (!adminPackagesLoaded) { countEl.textContent = ''; return; }
+    countEl.textContent = adminPackages.length
+      ? 'মোট ' + bnNum(adminPackages.length) + 'টি প্যাকেজ — নাম বা দাম বদলে “সেভ করুন” চাপলেই ওয়েবসাইটে নতুনটা দেখাবে।'
+      : 'এখনো কোনো প্যাকেজ যোগ করা হয়নি।';
+    var groupsToShow = PKG_GROUPS.slice();
+    var knownIds = {};
+    PKG_GROUPS.forEach(function (g) { knownIds[g.id] = true; });
+    if (adminPackages.some(function (r) { return !knownIds[pkgGroupId(r.group_name)]; })) {
+      groupsToShow.push({ id: '', dbName: '', title: 'অন্যান্য প্যাকেজ' });
+    }
+    groupsToShow.forEach(function (def) {
+      var rows = adminPackages.filter(function (r) { return pkgGroupId(r.group_name) === def.id; })
+        .slice().sort(function (a, b) { return (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0); });
+      if (!rows.length && adminPackages.length) return;
+      var section = el('section', 'pkg-group');
+      var head = el('div', 'pkg-group-head');
+      head.appendChild(el('h3', '', def.title));
+      head.appendChild(el('span', 'pkg-group-count', bnNum(rows.length) + 'টি প্যাকেজ'));
+      section.appendChild(head);
+      if (!rows.length) {
+        section.appendChild(el('p', 'admin-count', 'এই অপশনে এখনো কোনো প্যাকেজ নেই — উপরের ফর্ম থেকে যোগ করুন।'));
+      }
+      rows.forEach(function (row) { section.appendChild(adminPackageRow(row)); });
+      box.appendChild(section);
+    });
+  }
+  function adminPackageRow(row) {
+    var isActive = row.is_active !== false;
+    var wrap = el('div', 'pkg-row' + (isActive ? '' : ' is-inactive'));
+    var nameCell = el('div', 'pkg-name-cell');
+    var nameInput = el('input', 'pkg-name-input');
+    nameInput.type = 'text';
+    nameInput.value = row.name || '';
+    nameInput.maxLength = 80;
+    nameInput.setAttribute('aria-label', 'প্যাকেজের নাম');
+    nameCell.appendChild(nameInput);
+    if (!isActive) nameCell.appendChild(el('span', 'pkg-inactive-tag', 'বন্ধ আছে — ওয়েবসাইটে দেখাচ্ছে না'));
+    wrap.appendChild(nameCell);
+    var priceWrap = el('div', 'pkg-price-wrap');
+    priceWrap.appendChild(el('span', 'taka-sign', '৳'));
+    var priceInput = el('input', 'pkg-price-input');
+    priceInput.type = 'number';
+    priceInput.inputMode = 'numeric';
+    priceInput.min = '1';
+    priceInput.step = '1';
+    priceInput.value = pkgPrice(row) > 0 ? String(Math.round(pkgPrice(row))) : '';
+    priceInput.setAttribute('aria-label', 'দাম (টাকা)');
+    priceWrap.appendChild(priceInput);
+    wrap.appendChild(priceWrap);
+    var saveBtn = el('button', 'pkg-save-btn', 'সেভ করুন');
+    saveBtn.type = 'button';
+    var toggleBtn = el('button', 'pkg-toggle-btn', isActive ? 'বন্ধ করুন' : 'চালু করুন');
+    toggleBtn.type = 'button';
+    var delBtn = el('button', 'pkg-del-btn', 'মুছে ফেলুন');
+    delBtn.type = 'button';
+    wrap.appendChild(saveBtn);
+    wrap.appendChild(toggleBtn);
+    wrap.appendChild(delBtn);
+    function setRowBusy(busy) {
+      [nameInput, priceInput, saveBtn, toggleBtn, delBtn].forEach(function (n) { n.disabled = busy; });
+    }
+    saveBtn.addEventListener('click', function () {
+      var name = nameInput.value.trim();
+      var price = Math.round(Number(priceInput.value));
+      nameInput.removeAttribute('aria-invalid');
+      priceInput.removeAttribute('aria-invalid');
+      if (!name) {
+        nameInput.setAttribute('aria-invalid', 'true');
+        setAdminPkgMsg('err', '❌ প্যাকেজের নাম লিখুন।');
+        nameInput.focus();
+        return;
+      }
+      if (!(price > 0)) {
+        priceInput.setAttribute('aria-invalid', 'true');
+        setAdminPkgMsg('err', '❌ সঠিক দাম লিখুন (টাকায়, ০-এর বেশি)।');
+        priceInput.focus();
+        return;
+      }
+      setRowBusy(true);
+      saveBtn.textContent = 'সেভ হচ্ছে…';
+      setAdminPkgMsg('wait', '⏳ “' + name + '” সেভ করা হচ্ছে…');
+      sbRestAuthed('/rest/v1/packages?id=eq.' + encodeURIComponent(row.id), {
+        method: 'PATCH',
+        prefer: 'return=representation',
+        body: { name: name, price_taka: price }
+      }).then(function (r) {
+        setRowBusy(false);
+        saveBtn.textContent = 'সেভ করুন';
+        if (r.status === 200 && Array.isArray(r.data) && r.data.length) {
+          row.name = name;
+          row.price_taka = price;
+          nameInput.value = name;
+          priceInput.value = String(price);
+          setAdminPkgMsg('ok', '✓ “' + name + '” এর দাম ' + taka(price) + ' সেভ হয়েছে — ওয়েবসাইটে এখন নতুন দাম দেখাবে।');
+          fetchLivePackages();
+          return;
+        }
+        setAdminPkgMsg('err', '❌ সেভ হয়নি। Supabase-এ packages টেবিলের SQL Run করা আছে কিনা দেখুন, তারপর আবার চেষ্টা করুন।' + pkgErrDetail(r.data));
+      }, function () {
+        setRowBusy(false);
+        saveBtn.textContent = 'সেভ করুন';
+        setAdminPkgMsg('err', '❌ নেটওয়ার্ক সমস্যা — সেভ হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+      });
+    });
+    toggleBtn.addEventListener('click', function () {
+      var next = !isActive;
+      setRowBusy(true);
+      setAdminPkgMsg('wait', '⏳ “' + (row.name || '') + '” ' + (next ? 'চালু' : 'বন্ধ') + ' করা হচ্ছে…');
+      sbRestAuthed('/rest/v1/packages?id=eq.' + encodeURIComponent(row.id), {
+        method: 'PATCH',
+        prefer: 'return=representation',
+        body: { is_active: next }
+      }).then(function (r) {
+        if (r.status === 200 && Array.isArray(r.data) && r.data.length) {
+          row.is_active = next;
+          setAdminPkgMsg('ok', next
+            ? '✓ “' + (row.name || '') + '” চালু হয়েছে — ওয়েবসাইটে দেখাবে।'
+            : '✓ “' + (row.name || '') + '” বন্ধ করা হয়েছে — ওয়েবসাইটে আর দেখাবে না।');
+          renderAdminPackages();
+          fetchLivePackages();
+          return;
+        }
+        setRowBusy(false);
+        setAdminPkgMsg('err', '❌ হয়নি। Supabase-এ packages টেবিলের SQL Run করা আছে কিনা দেখুন।' + pkgErrDetail(r.data));
+      }, function () {
+        setRowBusy(false);
+        setAdminPkgMsg('err', '❌ নেটওয়ার্ক সমস্যা — হয়নি। আবার চেষ্টা করুন।');
+      });
+    });
+    var delTimer = null;
+    delBtn.addEventListener('click', function () {
+      if (!delBtn.classList.contains('armed')) {
+        delBtn.classList.add('armed');
+        delBtn.textContent = 'সত্যিই মুছবেন? আবার চাপুন';
+        clearTimeout(delTimer);
+        delTimer = setTimeout(function () {
+          delBtn.classList.remove('armed');
+          delBtn.textContent = 'মুছে ফেলুন';
+        }, 4000);
+        return;
+      }
+      clearTimeout(delTimer);
+      setRowBusy(true);
+      delBtn.textContent = 'মুছা হচ্ছে…';
+      setAdminPkgMsg('wait', '⏳ “' + (row.name || '') + '” মুছে ফেলা হচ্ছে…');
+      sbRestAuthed('/rest/v1/packages?id=eq.' + encodeURIComponent(row.id), {
+        method: 'DELETE',
+        prefer: 'return=representation'
+      }).then(function (r) {
+        if ((r.status === 200 || r.status === 204) && Array.isArray(r.data) && r.data.length) {
+          adminPackages = adminPackages.filter(function (x) { return x !== row; });
+          setAdminPkgMsg('ok', '✓ “' + (row.name || '') + '” মুছে ফেলা হয়েছে — ওয়েবসাইটে আর দেখাবে না।');
+          renderAdminPackages();
+          fetchLivePackages();
+          return;
+        }
+        setRowBusy(false);
+        delBtn.classList.remove('armed');
+        delBtn.textContent = 'মুছে ফেলুন';
+        setAdminPkgMsg('err', '❌ মুছা যায়নি। Supabase-এ packages টেবিলের SQL Run করা আছে কিনা দেখুন।' + pkgErrDetail(r.data));
+      }, function () {
+        setRowBusy(false);
+        delBtn.classList.remove('armed');
+        delBtn.textContent = 'মুছে ফেলুন';
+        setAdminPkgMsg('err', '❌ নেটওয়ার্ক সমস্যা — মুছা যায়নি। আবার চেষ্টা করুন।');
+      });
+    });
+    return wrap;
+  }
+  function loadAdminPackages() {
+    if (!isAdmin()) return Promise.resolve(false);
+    var refreshBtn = document.getElementById('adminPkgRefreshBtn');
+    refreshBtn.disabled = true;
+    setAdminPkgMsg('wait', '⏳ প্যাকেজগুলো লোড হচ্ছে…');
+    return sbRestAuthed('/rest/v1/packages?select=*&order=sort_order.asc').then(function (r) {
+      refreshBtn.disabled = false;
+      if (r.status !== 200 || !Array.isArray(r.data)) {
+        adminPackagesLoaded = false;
+        setAdminPkgMsg('err', '❌ প্যাকেজ লোড করা যায়নি। Supabase-এ packages টেবিলের SQL Run করা হয়েছে কিনা দেখুন, তারপর “রিফ্রেশ” চাপুন।' + pkgErrDetail(r.data));
+        renderAdminPackages();
+        return false;
+      }
+      adminPackages = r.data;
+      adminPackagesLoaded = true;
+      setAdminPkgMsg('', '');
+      renderAdminPackages();
+      return true;
+    }, function () {
+      refreshBtn.disabled = false;
+      setAdminPkgMsg('err', '❌ নেটওয়ার্ক সমস্যা — প্যাকেজ লোড করা যায়নি। ইন্টারনেট সংযোগ দেখে “রিফ্রেশ” চাপুন।');
+      return false;
+    });
+  }
+  function hardcodedSeedRows() {
+    var rows = [];
+    var sort = 1;
+    PKG_GROUPS.forEach(function (def) {
+      (PACKS[String(def.productId)] || []).forEach(function (pk) {
+        rows.push({
+          group_name: def.dbName,
+          name: pk.name,
+          price_taka: Math.round(pk.price),
+          sort_order: sort++,
+          is_active: true
+        });
+      });
+    });
+    return rows;
+  }
+
   function openAdmin() {
     if (!isAdmin()) return;
     homeView.hidden = true;
@@ -2761,10 +3221,109 @@
     window.scrollTo({ top: 0 });
     renderAdminStats();
     loadAdminOrders();
+    loadAdminPackages();
   }
   document.getElementById('adminBackBtn').addEventListener('click', function () { goHome('home'); });
   document.getElementById('adminRefreshBtn').addEventListener('click', loadAdminOrders);
   document.getElementById('adminSearch').addEventListener('input', renderAdminList);
+  document.getElementById('adminTabOrders').addEventListener('click', function () { switchAdminTab('orders'); });
+  document.getElementById('adminTabPackages').addEventListener('click', function () { switchAdminTab('packages'); });
+  document.getElementById('adminPkgRefreshBtn').addEventListener('click', loadAdminPackages);
+
+  document.getElementById('addPackageForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!isAdmin()) return;
+    var groupSel = document.getElementById('newPkgGroup');
+    var nameInput = document.getElementById('newPkgName');
+    var priceInput = document.getElementById('newPkgPrice');
+    var addBtn = document.getElementById('addPackageBtn');
+    var groupName = groupSel.value;
+    var name = nameInput.value.trim();
+    var price = Math.round(Number(priceInput.value));
+    nameInput.removeAttribute('aria-invalid');
+    priceInput.removeAttribute('aria-invalid');
+    if (!name) {
+      nameInput.setAttribute('aria-invalid', 'true');
+      setAdminPkgMsg('err', '❌ নতুন প্যাকেজের নাম লিখুন।');
+      nameInput.focus();
+      return;
+    }
+    if (!(price > 0)) {
+      priceInput.setAttribute('aria-invalid', 'true');
+      setAdminPkgMsg('err', '❌ সঠিক দাম লিখুন (টাকায়, ০-এর বেশি)।');
+      priceInput.focus();
+      return;
+    }
+    var gid = pkgGroupId(groupName);
+    var maxSort = 0;
+    adminPackages.forEach(function (r) {
+      if (pkgGroupId(r.group_name) === gid) {
+        maxSort = Math.max(maxSort, Number(r.sort_order) || 0);
+      }
+    });
+    addBtn.disabled = true;
+    addBtn.textContent = 'যোগ হচ্ছে…';
+    setAdminPkgMsg('wait', '⏳ “' + name + '” যোগ করা হচ্ছে…');
+    sbRestAuthed('/rest/v1/packages', {
+      method: 'POST',
+      prefer: 'return=representation',
+      body: {
+        group_name: groupName,
+        name: name,
+        price_taka: price,
+        sort_order: maxSort + 1,
+        is_active: true
+      }
+    }).then(function (r) {
+      addBtn.disabled = false;
+      addBtn.textContent = 'যোগ করুন';
+      if (r.status === 201 || r.status === 200) {
+        nameInput.value = '';
+        priceInput.value = '';
+        fetchLivePackages();
+        return loadAdminPackages().then(function () {
+          setAdminPkgMsg('ok', '✓ নতুন প্যাকেজ “' + name + '” (' + taka(price) + ') যোগ হয়েছে — ওয়েবসাইটে এখন দেখাবে।');
+        });
+      }
+      setAdminPkgMsg('err', '❌ প্যাকেজ যোগ হয়নি। Supabase-এ packages টেবিলের SQL Run করা আছে কিনা দেখুন, তারপর আবার চেষ্টা করুন।' + pkgErrDetail(r.data));
+    }, function () {
+      addBtn.disabled = false;
+      addBtn.textContent = 'যোগ করুন';
+      setAdminPkgMsg('err', '❌ নেটওয়ার্ক সমস্যা — প্যাকেজ যোগ হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+    });
+  });
+
+  document.getElementById('seedPackagesBtn').addEventListener('click', function () {
+    if (!isAdmin()) return;
+    var seedBtn = document.getElementById('seedPackagesBtn');
+    if (adminPackages.length) {
+      setAdminPkgMsg('err', 'প্যাকেজ আগেই যোগ করা আছে — নতুন করে যোগ করার দরকার নেই।');
+      return;
+    }
+    var rows = hardcodedSeedRows();
+    seedBtn.disabled = true;
+    seedBtn.textContent = 'যোগ হচ্ছে… একটু অপেক্ষা করুন';
+    setAdminPkgMsg('wait', '⏳ বর্তমান ' + bnNum(rows.length) + 'টি প্যাকেজ যোগ করা হচ্ছে…');
+    sbRestAuthed('/rest/v1/packages', {
+      method: 'POST',
+      prefer: 'return=representation',
+      body: rows
+    }).then(function (r) {
+      seedBtn.disabled = false;
+      seedBtn.textContent = 'বর্তমান প্যাকেজগুলো যোগ করুন';
+      if (r.status === 201 || r.status === 200) {
+        fetchLivePackages();
+        return loadAdminPackages().then(function () {
+          setAdminPkgMsg('ok', '✓ বর্তমান সব প্যাকেজ যোগ হয়েছে! এখন এখান থেকে যেকোনো প্যাকেজের দাম বাড়াতে-কমাতে, নতুন প্যাকেজ যোগ করতে বা মুছে ফেলতে পারবেন।');
+        });
+      }
+      setAdminPkgMsg('err', '❌ প্যাকেজ যোগ হয়নি। Supabase-এ packages টেবিলের SQL Run করা আছে কিনা দেখুন, তারপর আবার চেষ্টা করুন।' + pkgErrDetail(r.data));
+    }, function () {
+      seedBtn.disabled = false;
+      seedBtn.textContent = 'বর্তমান প্যাকেজগুলো যোগ করুন';
+      setAdminPkgMsg('err', '❌ নেটওয়ার্ক সমস্যা — প্যাকেজ যোগ হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+    });
+  });
 
   document.getElementById('ordersBackBtn').addEventListener('click', function () { goHome('home'); });
   document.getElementById('footerAccount').addEventListener('click', function () {
@@ -2804,6 +3363,7 @@
 
   loadSession();
   renderAccount();
+  fetchLivePackages();
   if (!handleAuthHash() && session) {
     ensureFreshSession().then(function (ok) {
       if (ok) fetchProfile();
