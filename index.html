@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" href="data:," />
+<meta name="theme-color" content="#0d1030" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="BD21 Hasan" />
 <title>BD21 Hasan Top Up — Free Fire Diamond Top Up & FF ID Checker</title>
 <meta name="description" content="Free Fire Diamond Top Up in Bangladesh — Diamond packages, Weekly/Monthly Membership, Level Up Pass, Like and Airdrop. Pay with bKash, Nagad, Rocket or Upay. Check any Free Fire UID free." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -710,6 +717,24 @@
     .spinner { animation-duration: 1.6s; }
     .pcard { transition: none; }
   }
+
+  /* ---------- PWA install button ---------- */
+  .pwa-install {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 10px 20px;
+    border: 0; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(180deg, #ffc233, #ff8a00); color: #1a1200;
+    font-family: "Hind Siliguri", "Inter", sans-serif; font-weight: 800; font-size: 16px; line-height: 1.3;
+    box-shadow: 0 12px 30px rgba(255,138,0,.45), 0 4px 14px rgba(0,0,0,.35);
+    animation: pwaIn .35s ease;
+  }
+  .pwa-install[hidden] { display: none !important; }
+  .pwa-install:hover { filter: brightness(1.05); }
+  .pwa-install:active { transform: translateY(1px); }
+  @keyframes pwaIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 767px) {
+    .pwa-install { min-height: 50px; padding: 9px 17px; font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pwa-install { animation: none; } }
 </style>
 </head>
 <body>
@@ -951,6 +976,7 @@
       </div>
     </div>
   </div>
+  <button class="pwa-install" id="pwaInstallBtn" type="button" hidden>📱 অ্যাপ ইনস্টল করুন</button>
   <div class="support-row">
     <button class="support-label" id="supportLabel" type="button"><span class="dot" aria-hidden="true"></span>সাহায্য লাগবে?</button>
     <button class="support-fab" id="supportFab" type="button" aria-label="Live support" aria-expanded="false">
@@ -2854,6 +2880,62 @@
       requestAnimationFrame(tick);
     })();
   }
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  /* Register the service worker (https only, never break the page) */
+  try {
+    if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+      window.addEventListener('load', function () {
+        try {
+          navigator.serviceWorker.register('sw.js').catch(function () {});
+        } catch (e) { /* ignore */ }
+      });
+    }
+  } catch (e) { /* ignore */ }
+
+  /* Install button: appears only when the browser offers installation */
+  var installBtn = document.getElementById('pwaInstallBtn');
+  if (!installBtn) return;
+  var deferredPrompt = null;
+
+  function isInstalled() {
+    try {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function hideBtn() { installBtn.hidden = true; }
+
+  if (isInstalled()) { hideBtn(); return; }
+
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (!isInstalled()) installBtn.hidden = false;
+  });
+
+  installBtn.addEventListener('click', function () {
+    if (!deferredPrompt) { hideBtn(); return; }
+    var promptEvent = deferredPrompt;
+    deferredPrompt = null;
+    try {
+      promptEvent['prompt'](); /* BeforeInstallPromptEvent install prompt */
+      if (promptEvent.userChoice && promptEvent.userChoice.then) {
+        promptEvent.userChoice.then(function () { hideBtn(); }, function () { hideBtn(); });
+      } else {
+        hideBtn();
+      }
+    } catch (e) { hideBtn(); }
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    hideBtn();
+  });
 })();
 </script>
 </body>
