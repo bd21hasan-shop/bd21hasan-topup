@@ -255,6 +255,29 @@
   .ff-option.offer-open { border-color: var(--accent); }
   /* FAQ click option: card opens its own FAQ page (like Checker / Card Maker) */
   .faq-view[hidden] { display: none; }
+  /* Add Money page (top menu → Add Money): Wallet balance + request form
+     on its own page, no longer on the homepage. */
+  .addmoney-view[hidden] { display: none; }
+  .addmoney-view .faq-head-ic { background: rgba(46,230,168,.15); border-color: #2ee6a8; box-shadow: 0 12px 28px rgba(46,230,168,.22); }
+  .addmoney-view .faq-head h1 span { color: #2ee6a8; }
+  .addmoney-view .x-card { max-width: 680px; margin: 0 auto; }
+  .am-steps { display: grid; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+  .am-steps li { display: flex; gap: 10px; align-items: flex-start; color: var(--x-sub); font-size: 14.5px; line-height: 1.6; }
+  .am-steps b { flex: 0 0 auto; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(46,230,168,.18); border: 1px solid #2ee6a8; color: #7ee2a8; font-size: 13px; }
+  body.light .am-steps b { color: #0d7a43; }
+  .am-paynum { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: rgba(46,230,168,.08); border: 1.5px dashed rgba(46,230,168,.55); }
+  .am-paynum .am-paynum-label { flex: 1 1 180px; min-width: 0; color: var(--x-sub); font-size: 14px; line-height: 1.55; }
+  .am-paynum .am-paynum-num { font-size: 22px; font-weight: 900; letter-spacing: .04em; color: #7ee2a8; font-variant-numeric: tabular-nums; }
+  body.light .am-paynum .am-paynum-num { color: #0d7a43; }
+  .am-paynum button { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #2ee6a8; color: #06281a; font-weight: 900; font-family: inherit; font-size: 14.5px; }
+  .am-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .am-quick button { flex: 1 1 70px; min-height: 44px; padding: 0 10px; border-radius: 11px; border: 1.5px solid rgba(46,230,168,.5); background: rgba(46,230,168,.08); color: #7ee2a8; font-weight: 900; font-family: inherit; font-size: 15px; }
+  .am-quick button:hover, .am-quick button.am-on { background: rgba(46,230,168,.22); border-color: #2ee6a8; }
+  body.light .am-quick button { color: #0d7a43; }
+  .am-success { margin-top: 16px; padding: 16px; border-radius: 14px; background: rgba(46,230,168,.1); border: 1.5px solid rgba(46,230,168,.55); }
+  .am-success[hidden] { display: none; }
+  .am-success p { color: var(--x-text); }
+  #sec-track .x-card { max-width: 680px; }
   .faq-inner { max-width: 860px; margin: 0 auto; padding: 26px 18px 64px; animation: packIn .25s ease; }
   .faq-head { text-align: center; margin: 26px auto 24px; max-width: 640px; font-family: "Hind Siliguri", "Inter", sans-serif; }
   .faq-head-ic { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto; border-radius: 18px; font-size: 32px; background: rgba(56,214,255,.15); border: 1.5px solid #38d6ff; box-shadow: 0 12px 28px rgba(56,214,255,.22); }
@@ -2458,27 +2481,9 @@
       </div>
     </section>
 
-    <section class="block" id="sec-track" aria-labelledby="walletTitle">
-      <div class="sec-head"><h2 id="walletTitle" data-bn="📦 অর্ডার ট্র্যাক করুন" data-en="📦 Track Your Order">📦 অর্ডার ট্র্যাক করুন</h2><p data-bn="Wallet-এ ব্যালান্স রেখে দ্রুত অর্ডার করুন, আর অর্ডার নম্বর দিয়ে যেকোনো সময় স্ট্যাটাস দেখুন।" data-en="Keep a wallet balance for faster orders, and check any order status with its order number.">Wallet-এ ব্যালান্স রেখে দ্রুত অর্ডার করুন, আর অর্ডার নম্বর দিয়ে যেকোনো সময় স্ট্যাটাস দেখুন।</p></div>
-      <div class="x-grid cols2">
-        <article class="x-card" id="walletCard" style="--accent:#2ee6a8">
-          <span class="x-ic" aria-hidden="true">💰</span>
-          <h3 data-bn="আমার Wallet ব্যালান্স" data-en="My Wallet Balance">আমার Wallet ব্যালান্স</h3>
-          <p data-bn="আগে টাকা Add করে রাখুন — পরে অর্ডারের সময় Wallet দিয়ে পেমেন্ট করলে TrxID লাগবে না। ব্যালান্স Add-এর অনুরোধ Admin যাচাই করে Completed করলেই ব্যালান্স যোগ হবে।" data-en="Add balance in advance — then pay orders from your wallet with no TrxID needed. Balance is credited once Admin verifies and completes your request.">আগে টাকা Add করে রাখুন — পরে অর্ডারের সময় Wallet দিয়ে পেমেন্ট করলে TrxID লাগবে না। ব্যালান্স Add-এর অনুরোধ Admin যাচাই করে Completed করলেই ব্যালান্স যোগ হবে।</p>
-          <div class="wallet-balance"><span style="font-size:34px" aria-hidden="true">👛</span><span><span class="wb-num" id="walletBalance">৳0</span><br><span class="wb-label" id="walletBalanceLabel" data-bn="লগইন করলে ব্যালান্স দেখাবে" data-en="Log in to see your balance">লগইন করলে ব্যালান্স দেখাবে</span></span></div>
-          <form id="walletForm" novalidate>
-            <div class="x-form-grid">
-              <div class="x-field"><label for="walletAmount" data-bn="কত টাকা Add করবেন? (৳)" data-en="Amount to add (৳)">কত টাকা Add করবেন? (৳)</label><input id="walletAmount" type="number" inputmode="numeric" min="20" step="1" placeholder="যেমন: 200"></div>
-              <div class="x-field"><label for="walletMethod" data-bn="পেমেন্ট মাধ্যম" data-en="Payment method">পেমেন্ট মাধ্যম</label>
-                <select id="walletMethod"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Upay</option></select></div>
-              <div class="x-field"><label for="walletMobile" data-bn="আপনার মোবাইল নম্বর" data-en="Your mobile number">আপনার মোবাইল নম্বর</label><input id="walletMobile" type="tel" inputmode="tel" maxlength="14" placeholder="01XXXXXXXXX"></div>
-              <div class="x-field"><label for="walletTrx">TrxID</label><input id="walletTrx" type="text" autocomplete="off" maxlength="24" placeholder="যেমন: CHK7AB12XY"></div>
-            </div>
-            <p style="margin-top:12px" data-bn="আগে 01859588571 নম্বরে Send Money করুন, তারপর TrxID দিয়ে নিচের বাটন চাপুন।" data-en="First Send Money to 01859588571, then enter the TrxID and press the button.">আগে <strong>01859588571</strong> নম্বরে Send Money করুন, তারপর TrxID দিয়ে নিচের বাটন চাপুন।</p>
-            <div class="x-row"><button class="x-btn" type="submit" id="walletSubmit" data-bn="💰 ব্যালান্স Add-এর অনুরোধ পাঠান" data-en="💰 Request Balance Add">💰 ব্যালান্স Add-এর অনুরোধ পাঠান</button></div>
-            <p class="x-msg" id="walletMsg" role="status" aria-live="polite"></p>
-          </form>
-        </article>
+    <section class="block" id="sec-track" aria-labelledby="trackTitle">
+      <div class="sec-head"><h2 id="trackTitle" data-bn="📦 অর্ডার ট্র্যাক করুন" data-en="📦 Track Your Order">📦 অর্ডার ট্র্যাক করুন</h2><p data-bn="অর্ডার নম্বর দিয়ে যেকোনো সময় অর্ডারের স্ট্যাটাস দেখুন।" data-en="Check any order status anytime with its order number.">অর্ডার নম্বর দিয়ে যেকোনো সময় অর্ডারের স্ট্যাটাস দেখুন।</p></div>
+      <div class="x-grid">
         <article class="x-card" id="trackCard" style="--accent:#38d6ff">
           <span class="x-ic" aria-hidden="true">📦</span>
           <h3 data-bn="অর্ডার ট্র্যাকিং" data-en="Order Tracking">অর্ডার ট্র্যাকিং</h3>
@@ -2600,13 +2605,67 @@
         <details class="faq-item"><summary data-bn="পেমেন্ট কোন নম্বরে পাঠাবো?" data-en="Which number do I pay to?">পেমেন্ট কোন নম্বরে পাঠাবো?</summary><div class="faq-a" data-bn="bKash, Nagad, Rocket, Upay — সব পেমেন্টের নম্বর একটাই: 01859588571 (Send Money)। এই নম্বর ছাড়া অন্য কোথাও টাকা পাঠাবেন না। Binance-এ পেমেন্ট করতে চাইলে Telegram-এ (@bd21hasan1) মেসেজ দিন।" data-en="One number for bKash, Nagad, Rocket and Upay: 01859588571 (Send Money). Never send money anywhere else. For Binance payment, message us on Telegram (@bd21hasan1).">bKash, Nagad, Rocket, Upay — সব পেমেন্টের নম্বর একটাই: <strong>01859588571</strong> (Send Money)। এই নম্বর ছাড়া অন্য কোথাও টাকা পাঠাবেন না। Binance-এ পেমেন্ট করতে চাইলে Telegram-এ (@bd21hasan1) মেসেজ দিন।</div></details>
         <details class="faq-item"><summary data-bn="ডেলিভারি পেতে কতক্ষণ লাগে?" data-en="How long does delivery take?">ডেলিভারি পেতে কতক্ষণ লাগে?</summary><div class="faq-a" data-bn="পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি দেওয়া হয়। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা; এই সময়ের বাইরে অর্ডার করলে সাপোর্ট শুরু হলেই প্রসেস করা হয়। অর্ডারের স্ট্যাটাস “আমার অর্ডার” বা অর্ডার ট্র্যাকিং থেকে দেখতে পাবেন।" data-en="Delivery is made to your UID as fast as possible after payment verification. Support hours are 11 AM – 10 PM daily; orders outside this time are processed when support opens. Track status in My Orders or Order Tracking.">পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি দেওয়া হয়। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা; এই সময়ের বাইরে অর্ডার করলে সাপোর্ট শুরু হলেই প্রসেস করা হয়। অর্ডারের স্ট্যাটাস “আমার অর্ডার” বা অর্ডার ট্র্যাকিং থেকে দেখতে পাবেন।</div></details>
         <details class="faq-item"><summary data-bn="ভুল UID দিলে কী হবে?" data-en="What if I enter a wrong UID?">ভুল UID দিলে কী হবে?</summary><div class="faq-a" data-bn="অর্ডারের আগে অবশ্যই Verify Name চেপে প্লেয়ারের নাম মিলিয়ে নিন। ভুল UID-তে ডেলিভারি হয়ে গেলে তা ফেরত আনা বা রিফান্ড দেওয়া সম্ভব নয় — তাই UID দুবার যাচাই করুন।" data-en="Always press Verify Name and match the player name before ordering. Delivery to a wrong UID cannot be reversed or refunded — please double-check your UID.">অর্ডারের আগে অবশ্যই Verify Name চেপে প্লেয়ারের নাম মিলিয়ে নিন। ভুল UID-তে ডেলিভারি হয়ে গেলে তা ফেরত আনা বা রিফান্ড দেওয়া সম্ভব নয় — তাই UID দুবার যাচাই করুন।</div></details>
-        <details class="faq-item"><summary data-bn="কুপন কোড ও Wallet কীভাবে ব্যবহার করব?" data-en="How do coupons and wallet work?">কুপন কোড ও Wallet কীভাবে ব্যবহার করব?</summary><div class="faq-a" data-bn="অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।" data-en="After selecting a package, enter the coupon code and press Apply — the discounted price is what you Send Money. If you have wallet balance, choose Wallet as payment and order without a TrxID.">অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।</div></details>
+        <details class="faq-item"><summary data-bn="কুপন কোড ও Wallet কীভাবে ব্যবহার করব?" data-en="How do coupons and wallet work?">কুপন কোড ও Wallet কীভাবে ব্যবহার করব?</summary><div class="faq-a" data-bn="অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ টাকা Add করতে উপরের মেনু (☰) থেকে Add Money-তে যান। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।" data-en="After selecting a package, enter the coupon code and press Apply — the discounted price is what you Send Money. If you have wallet balance, choose Wallet as payment and order without a TrxID.">অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ টাকা Add করতে উপরের মেনু (☰) থেকে <strong>Add Money</strong>-তে যান। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।</div></details>
         <details class="faq-item"><summary data-bn="পেমেন্ট করেছি কিন্তু ডেলিভারি পাইনি — কী করব?" data-en="I paid but did not receive delivery — what now?">পেমেন্ট করেছি কিন্তু ডেলিভারি পাইনি — কী করব?</summary><div class="faq-a" data-bn="প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Telegram (@bd21hasan1) বা WhatsApp-এ মেসেজ দিন — সকাল ১১টা থেকে রাত ১০টার মধ্যে দ্রুত সমাধান করা হবে। 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।" data-en="First check Order Tracking. Then message Telegram (@bd21hasan1) or WhatsApp with your order number and TrxID — resolved quickly between 11 AM and 10 PM. Never send money to any number other than 01859588571.">প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Telegram (@bd21hasan1) বা WhatsApp-এ মেসেজ দিন — সকাল ১১টা থেকে রাত ১০টার মধ্যে দ্রুত সমাধান করা হবে। 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।</div></details>
         <details class="faq-item"><summary data-bn="অর্ডারের অবস্থা কিভাবে দেখবো?" data-en="How do I check my order status?">অর্ডারের অবস্থা কিভাবে দেখবো?</summary><div class="faq-a" data-bn="লগইন থাকলে উপরের মেনু (☰) থেকে “আমার অর্ডার” দেখবেন। লগইন ছাড়া হোমপেজের “অর্ডার ট্র্যাক করুন” অংশে অর্ডার নম্বর ও অর্ডারের মোবাইল নম্বর দিলেই অবস্থা দেখতে পাবেন।" data-en="If logged in, open My Orders from the top menu (☰). Without login, use Track Your Order on the homepage with your order number and mobile number.">লগইন থাকলে উপরের মেনু (☰) থেকে “আমার অর্ডার” দেখবেন। লগইন ছাড়া হোমপেজের “অর্ডার ট্র্যাক করুন” অংশে অর্ডার নম্বর ও অর্ডারের মোবাইল নম্বর দিলেই অবস্থা দেখতে পাবেন।</div></details>
         <details class="faq-item"><summary data-bn="সমস্যা হলে কোথায় মেসেজ দিবো?" data-en="Where do I message if there is a problem?">সমস্যা হলে কোথায় মেসেজ দিবো?</summary><div class="faq-a" data-bn="Telegram: @bd21hasan1 অথবা WhatsApp-এ মেসেজ দিন (পেজের নিচে ডানদিকে Live Support বাটন আছে)। অর্ডার নম্বর ও TrxID জানালে দ্রুত সমাধান পাবেন। UID অপশনে কখনোই আপনার গেমের পাসওয়ার্ড চাওয়া হবে না — শুধু “ID + Password” লেখা অপশনেই ডেলিভারির জন্য Password লাগবে। OTP কাউকে দিবেন না।" data-en="Message Telegram @bd21hasan1 or WhatsApp (Live Support button at the bottom right). Share your order number and TrxID for a fast fix. We never ask for your game password on UID options — only ID + Password options need it for delivery. Never share your OTP.">Telegram: @bd21hasan1 অথবা WhatsApp-এ মেসেজ দিন (পেজের নিচে ডানদিকে Live Support বাটন আছে)। অর্ডার নম্বর ও TrxID জানালে দ্রুত সমাধান পাবেন। UID অপশনে কখনোই আপনার গেমের পাসওয়ার্ড চাওয়া হবে না — শুধু “ID + Password” লেখা অপশনেই ডেলিভারির জন্য Password লাগবে। OTP কাউকে দিবেন না।</div></details>
         <details class="faq-item"><summary data-bn="রিফান্ড পাওয়া যাবে কি?" data-en="Can I get a refund?">রিফান্ড পাওয়া যাবে কি?</summary><div class="faq-a" data-bn="আমাদের ভুলে ডেলিভারি না হলে বা প্যাকেজ স্টকে না থাকলে টাকা ফেরত দেওয়া হয়। ডেলিভারি সম্পন্ন হওয়ার পর বা ভুল UID-র ক্ষেত্রে রিফান্ড প্রযোজ্য নয়। বিস্তারিত ফুটারের Return and Refund Policy-তে আছে।" data-en="If delivery fails due to our mistake or stock, you get a refund. Completed deliveries and wrong-UID orders are not refundable. See Return and Refund Policy in the footer.">আমাদের ভুলে ডেলিভারি না হলে বা প্যাকেজ স্টকে না থাকলে টাকা ফেরত দেওয়া হয়। ডেলিভারি সম্পন্ন হওয়ার পর বা ভুল UID-র ক্ষেত্রে রিফান্ড প্রযোজ্য নয়। বিস্তারিত ফুটারের Return and Refund Policy-তে আছে।</div></details>
       </div>
     <div class="faq-help"><strong data-bn="উত্তর পাননি?" data-en="Still need help?">উত্তর পাননি?</strong> <span data-bn="অর্ডার নম্বর ও TrxID সহ Telegram-এ মেসেজ দিন —" data-en="Message us on Telegram with your order number and TrxID —">অর্ডার নম্বর ও TrxID সহ Telegram-এ মেসেজ দিন —</span> <a href="https://t.me/bd21hasan1" target="_blank" rel="noopener">@bd21hasan1</a> <span data-bn="(প্রতিদিন সকাল ১১টা – রাত ১০টা)" data-en="(every day 11 AM – 10 PM)">(প্রতিদিন সকাল ১১টা – রাত ১০টা)</span></div>
+  </div>
+</div>
+
+<div id="addMoneyView" class="addmoney-view" hidden>
+  <div class="faq-inner">
+    <div class="tool-topbar">
+      <button class="tool-back" type="button" id="addMoneyBackBtn">← হোমে ফিরুন</button>
+    </div>
+    <div class="faq-head">
+      <span class="faq-head-ic" aria-hidden="true">💰</span>
+      <h1>Add Money <span>— Wallet ব্যালান্স</span></h1>
+      <p data-bn="আগে টাকা Add করে রাখুন — পরে অর্ডারের সময় Wallet দিয়ে পেমেন্ট করলে TrxID লাগবে না। ব্যালান্স Add-এর অনুরোধ Admin যাচাই করে Completed করলেই ব্যালান্স যোগ হবে।" data-en="Add balance in advance — then pay orders from your wallet with no TrxID needed. Balance is credited once Admin verifies and completes your request.">আগে টাকা Add করে রাখুন — পরে অর্ডারের সময় Wallet দিয়ে পেমেন্ট করলে TrxID লাগবে না। ব্যালান্স Add-এর অনুরোধ Admin যাচাই করে Completed করলেই ব্যালান্স যোগ হবে।</p>
+    </div>
+    <article class="x-card" id="walletCard" style="--accent:#2ee6a8">
+      <span class="x-ic" aria-hidden="true">👛</span>
+      <h3 data-bn="আমার Wallet ব্যালান্স" data-en="My Wallet Balance">আমার Wallet ব্যালান্স</h3>
+      <div class="wallet-balance"><span style="font-size:34px" aria-hidden="true">👛</span><span><span class="wb-num" id="walletBalance">৳0</span><br><span class="wb-label" id="walletBalanceLabel" data-bn="লগইন করলে ব্যালান্স দেখাবে" data-en="Log in to see your balance">লগইন করলে ব্যালান্স দেখাবে</span></span></div>
+      <ol class="am-steps">
+        <li><b>1</b><span data-bn="নিচের নম্বরে bKash / Nagad / Rocket / Upay দিয়ে Send Money করুন।" data-en="Send Money to the number below via bKash / Nagad / Rocket / Upay.">নিচের নম্বরে bKash / Nagad / Rocket / Upay দিয়ে Send Money করুন।</span></li>
+        <li><b>2</b><span data-bn="পরিমাণ, পেমেন্ট মাধ্যম, মোবাইল নম্বর আর TrxID দিয়ে অনুরোধ পাঠান।" data-en="Enter the amount, payment method, mobile number and TrxID, then send the request.">পরিমাণ, পেমেন্ট মাধ্যম, মোবাইল নম্বর আর TrxID দিয়ে অনুরোধ পাঠান।</span></li>
+        <li><b>3</b><span data-bn="Admin যাচাই করে Completed করলেই টাকা Wallet ব্যালান্সে যোগ হবে।" data-en="Once Admin verifies and completes it, the money is added to your wallet balance.">Admin যাচাই করে Completed করলেই টাকা Wallet ব্যালান্সে যোগ হবে।</span></li>
+      </ol>
+      <div class="am-paynum">
+        <span class="am-paynum-label" data-bn="Send Money নম্বর (bKash / Nagad / Rocket / Upay — সব একই নম্বর)" data-en="Send Money number (bKash / Nagad / Rocket / Upay — same number)">Send Money নম্বর (bKash / Nagad / Rocket / Upay — সব একই নম্বর)</span>
+        <span class="am-paynum-num">01859588571</span>
+        <button type="button" id="walletCopyNum" data-bn="📋 নম্বর কপি" data-en="📋 Copy Number">📋 নম্বর কপি</button>
+      </div>
+      <form id="walletForm" novalidate>
+        <div class="x-field"><label for="walletAmount" data-bn="কত টাকা Add করবেন? (৳)" data-en="Amount to add (৳)">কত টাকা Add করবেন? (৳)</label><input id="walletAmount" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="যেমন: 200">
+          <div class="am-quick" role="group" aria-label="Quick amount">
+            <button type="button" data-am-amount="100">৳100</button>
+            <button type="button" data-am-amount="200">৳200</button>
+            <button type="button" data-am-amount="500">৳500</button>
+            <button type="button" data-am-amount="1000">৳1000</button>
+          </div>
+        </div>
+        <div class="x-form-grid">
+          <div class="x-field"><label for="walletMethod" data-bn="পেমেন্ট মাধ্যম" data-en="Payment method">পেমেন্ট মাধ্যম</label>
+            <select id="walletMethod"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Upay</option></select></div>
+          <div class="x-field"><label for="walletMobile" data-bn="আপনার মোবাইল নম্বর" data-en="Your mobile number">আপনার মোবাইল নম্বর</label><input id="walletMobile" type="tel" inputmode="tel" maxlength="14" placeholder="01XXXXXXXXX"></div>
+        </div>
+        <div class="x-field"><label for="walletTrx">TrxID</label><input id="walletTrx" type="text" autocomplete="off" maxlength="24" placeholder="যেমন: CHK7AB12XY"></div>
+        <div class="x-row"><button class="x-btn" type="submit" id="walletSubmit" data-bn="💰 ব্যালান্স Add-এর অনুরোধ পাঠান" data-en="💰 Request Balance Add">💰 ব্যালান্স Add-এর অনুরোধ পাঠান</button></div>
+        <p class="x-msg" id="walletMsg" role="status" aria-live="polite"></p>
+        <div class="am-success" id="walletSuccess" hidden>
+          <p id="walletSuccessText"></p>
+          <div class="x-row">
+            <button class="x-btn ghost" type="button" id="walletCopyDetails">📋 বিবরণ কপি করুন</button>
+            <a class="x-btn tg" href="https://t.me/BD21_Hasan_Bot" target="_blank" rel="noopener">✈️ Telegram Bot খুলুন</a>
+          </div>
+          <p style="margin-top:10px" data-bn="দ্রুত যাচাইয়ের জন্য বিবরণ কপি করে Telegram Bot চ্যাটে Paste করে Send করুন।" data-en="For faster verification, copy the details and paste them into the Telegram bot chat and press Send.">দ্রুত যাচাইয়ের জন্য বিবরণ কপি করে Telegram Bot চ্যাটে Paste করে Send করুন।</p>
+        </div>
+      </form>
+    </article>
   </div>
 </div>
 
@@ -3372,6 +3431,7 @@
   var checkerView = document.getElementById('checkerView');
   var playerCardView = document.getElementById('playerCardView');
   var faqView = document.getElementById('faqView');
+  var addMoneyView = document.getElementById('addMoneyView');
 
   /* Browser / device Back button: every view (home section, product,
      checker, player card, orders, admin) is one history entry, so Back
@@ -3404,6 +3464,7 @@
     checkerView.hidden = view !== 'checker';
     playerCardView.hidden = view !== 'playercard';
     faqView.hidden = view !== 'faq';
+    addMoneyView.hidden = view !== 'addmoney';
     document.body.classList.toggle('in-product', view === 'product');
   }
   function restoreNav(state) {
@@ -3439,6 +3500,7 @@
       showOnlyView(state.view);
     }
     if (state.view === 'home' && state.section === 'sec-faq') { state = { view: 'faq' }; navCurrent = state; showOnlyView('faq'); }
+    if (state.view === 'home' && state.section === 'walletCard') { state = { view: 'addmoney' }; navCurrent = state; showOnlyView('addmoney'); }
     if (state.view === 'home' && typeof openOfferForSection === 'function') openOfferForSection(state.section);
     if (typeof state.scroll === 'number') {
       window.scrollTo({ top: state.scroll, behavior: 'instant' });
@@ -3467,6 +3529,19 @@
   });
   document.getElementById('faqBackBtn').addEventListener('click', function () {
     if (navCurrent.view === 'faq') history.back();
+    else goHome('home');
+  });
+
+  /* Add Money (top menu): its own page with the Wallet balance and the
+     balance-add request form — moved off the homepage. */
+  function openAddMoney() {
+    navPush({ view: 'addmoney' });
+    showOnlyView('addmoney');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (typeof refreshWalletUI === 'function') refreshWalletUI();
+  }
+  document.getElementById('addMoneyBackBtn').addEventListener('click', function () {
+    if (navCurrent.view === 'addmoney') history.back();
     else goHome('home');
   });
 
@@ -3516,6 +3591,7 @@
 
   function goHome(sectionId) {
     if (sectionId === 'sec-faq') { openFaq(); return; }
+    if (sectionId === 'walletCard') { openAddMoney(); return; }
     openOfferForSection(sectionId);
     navPush({ view: 'home', section: sectionId || 'home' });
     checkerView.hidden = true;
@@ -3524,6 +3600,7 @@
     ordersView.hidden = true;
     adminView.hidden = true;
     faqView.hidden = true;
+    addMoneyView.hidden = true;
     homeView.hidden = false;
     document.body.classList.remove('in-product');
     if (sectionId && sectionId !== 'home') {
@@ -3543,6 +3620,7 @@
     adminView.hidden = true;
     playerCardView.hidden = true;
     faqView.hidden = true;
+    addMoneyView.hidden = true;
     checkerView.hidden = false;
     document.body.classList.remove('in-product');
     window.scrollTo({ top: 0 });
@@ -3558,6 +3636,7 @@
     adminView.hidden = true;
     checkerView.hidden = true;
     faqView.hidden = true;
+    addMoneyView.hidden = true;
     playerCardView.hidden = false;
     document.body.classList.remove('in-product');
     window.scrollTo({ top: 0 });
@@ -3618,7 +3697,7 @@
       { title: '🎟️ কুপন কোড — ৫% ছাড়', sub: 'অর্ডারের সময় কুপন কোডে ছাড় নিন', price: '5% Off', keys: 'coupon code discount কুপন ছাড় অফার', go: function () { goHome('couponCard'); } },
       { title: '🎡 Spin & Win', sub: 'প্রতিদিন Spin করে ডিসকাউন্ট কুপন জিতুন', price: 'Free', keys: 'spin win wheel স্পিন অফার', go: function () { goHome('spinCard'); } },
       { title: '👥 Refer & Earn', sub: 'বন্ধুকে invite করে দুজনেই বোনাস পান', price: 'Bonus', keys: 'refer earn invite বন্ধু বোনাস', go: function () { goHome('referCard'); } },
-      { title: '💰 Wallet ব্যালান্স', sub: 'ব্যালান্স Add করে TrxID ছাড়াই অর্ডার করুন', price: '', keys: 'wallet balance ওয়ালেট ব্যালান্স টাকা যোগ', go: function () { goHome('walletCard'); } },
+      { title: '💰 Add Money — Wallet ব্যালান্স', sub: 'Wallet-এ টাকা Add করে TrxID ছাড়াই অর্ডার করুন', price: '', keys: 'add money wallet balance ওয়ালেট ব্যালান্স টাকা যোগ', go: openAddMoney },
       { title: '📦 অর্ডার ট্র্যাক করুন', sub: 'অর্ডার নম্বর + মোবাইল দিয়ে অবস্থা দেখুন', price: '', keys: 'order track tracking অর্ডার ট্র্যাক অবস্থা', go: function () { goHome('trackCard'); } },
       { title: '⭐ কাস্টমার রিভিউ', sub: 'রিভিউ দেখুন ও নিজে দিন', price: '', keys: 'review rating রিভিউ মতামত', go: function () { goHome('sec-reviews'); } },
       { title: '❓ সাধারণ প্রশ্ন (FAQ)', sub: 'অর্ডার, পেমেন্ট নম্বর, ডেলিভারি ও রিফান্ডের উত্তর', price: '', keys: 'faq question help payment number প্রশ্ন সাহায্য পেমেন্ট নম্বর', go: openFaq }
@@ -3734,7 +3813,7 @@
       payLabelEl.textContent = '💰 Wallet ব্যালান্স দিয়ে পেমেন্ট — আপনার ব্যালান্স: ' + taka(walletBalance);
       payNumRowEl.hidden = true;
       payNoteEl.textContent = (order.pack && finalPrice() > walletBalance)
-        ? '⚠️ ব্যালান্স যথেষ্ট নয় — হোমপেজের Wallet থেকে ব্যালান্স Add করুন, অথবা bKash/Nagad দিয়ে পেমেন্ট করুন।'
+        ? '⚠️ ব্যালান্স যথেষ্ট নয় — উপরের মেনু (☰) থেকে Add Money-তে গিয়ে ব্যালান্স Add করুন, অথবা bKash/Nagad দিয়ে পেমেন্ট করুন।'
         : 'Wallet দিয়ে পেমেন্টে TrxID লাগবে না — সরাসরি Buy Now চাপুন। অর্ডার Completed হলে ব্যালান্স থেকে টাকা কাটবে।';
     } else {
       payLabelEl.textContent = 'Binance-এ পেমেন্টের জন্য Telegram-এ মেসেজ দিন (@bd21hasan1)';
@@ -4208,6 +4287,7 @@
     checkerView.hidden = true;
     playerCardView.hidden = true;
     faqView.hidden = true;
+    addMoneyView.hidden = true;
     productView.hidden = false;
     document.body.classList.add('in-product');
     updateBar();
@@ -4334,7 +4414,7 @@
     }
     if (mobileInputEl) mobileInputEl.value = order.mobile;
     if (order.payment === 'Wallet' && finalPrice() > walletBalance) {
-      openModal('Wallet ব্যালান্স যথেষ্ট নয়', 'আপনার Wallet ব্যালান্স ' + taka(walletBalance) + ', কিন্তু এই প্যাকেজের দাম ' + taka(finalPrice()) + '। হোমপেজের Wallet থেকে ব্যালান্স Add করুন, অথবা bKash/Nagad/Rocket/Upay দিয়ে পেমেন্ট করুন।');
+      openModal('Wallet ব্যালান্স যথেষ্ট নয়', 'আপনার Wallet ব্যালান্স ' + taka(walletBalance) + ', কিন্তু এই প্যাকেজের দাম ' + taka(finalPrice()) + '। উপরের মেনু (☰) থেকে Add Money-তে গিয়ে ব্যালান্স Add করুন, অথবা bKash/Nagad/Rocket/Upay দিয়ে পেমেন্ট করুন।');
       return;
     }
     order.trx = normalizeTrx(trxInputEl ? trxInputEl.value : order.trx);
@@ -6160,6 +6240,7 @@
     checkerView.hidden = true;
     playerCardView.hidden = true;
     faqView.hidden = true;
+    addMoneyView.hidden = true;
     ordersView.hidden = false;
     document.body.classList.remove('in-product');
     window.scrollTo({ top: 0 });
@@ -7224,6 +7305,7 @@
     checkerView.hidden = true;
     playerCardView.hidden = true;
     faqView.hidden = true;
+    addMoneyView.hidden = true;
     adminView.hidden = false;
     document.body.classList.remove('in-product');
     window.scrollTo({ top: 0 });
@@ -7649,9 +7731,9 @@
     if (!u) {
       menuItem('📦', mt('আমার অর্ডার', 'My Orders'), mt('অর্ডারের হিস্ট্রি ও স্ট্যাটাস', 'Order history & status'), function () { openOrders(); });
     }
-    menuItem('💰', 'Wallet',
-      u ? mt('ব্যালান্স: ', 'Balance: ') + taka(walletBalance) : mt('ব্যালান্স Add করে দ্রুত অর্ডার করুন', 'Add balance for faster orders'),
-      function () { goHome('walletCard'); });
+    menuItem('💰', 'Add Money',
+      u ? mt('Wallet ব্যালান্স: ', 'Wallet balance: ') + taka(walletBalance) + mt(' — টাকা Add করুন', ' — add money') : mt('Wallet-এ টাকা Add করে দ্রুত অর্ডার করুন', 'Add money to your wallet for faster orders'),
+      openAddMoney);
     menuItem('🚚', mt('অর্ডার ট্র্যাকিং', 'Order Tracking'), mt('অর্ডার নম্বর দিয়ে স্ট্যাটাস দেখুন', 'Check status by order number'), function () { goHome('trackCard'); });
     menuItem('⭐', mt('কাস্টমার রিভিউ', 'Customer Reviews'), '', function () { goHome('sec-reviews'); });
     menuItem('❓', 'FAQ', mt('সাধারণ প্রশ্নের উত্তর', 'Common questions answered'), function () { goHome('sec-faq'); });
@@ -8293,23 +8375,61 @@
         return walletBalance;
       });
   }
-  document.getElementById('walletForm').addEventListener('submit', function (e) {
-    e.preventDefault();
+  /* Add Money request submit. Wired to BOTH the button click and the
+     form submit (Enter key), with an in-flight guard, so the button
+     always responds — including in in-app browsers where a plain form
+     submission or a pre-opened blank tab can silently do nothing.
+     Success shows copy + Telegram buttons on the page itself instead
+     of relying on auto-copy / auto-opened tabs. */
+  var walletSubmitting = false;
+  var walletLastDetails = '';
+  function walletBtnLabel() {
+    return (typeof siteLang !== 'undefined' && siteLang === 'en')
+      ? '💰 Request Balance Add' : '💰 ব্যালান্স Add-এর অনুরোধ পাঠান';
+  }
+  function walletFieldError(id, msg) {
+    var f = document.getElementById(id);
+    xMsg('walletMsg', 'err', msg);
+    if (f) {
+      f.setAttribute('aria-invalid', 'true');
+      f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { f.focus({ preventScroll: true }); }, 300);
+    }
+  }
+  function submitWalletRequest() {
+    if (walletSubmitting) return;
+    var successBox = document.getElementById('walletSuccess');
+    if (successBox) successBox.hidden = true;
     if (!currentUser()) {
-      xMsg('walletMsg', 'err', 'Wallet-এ ব্যালান্স Add করতে আগে লগইন করুন।');
-      openAuth('login', 'Wallet ব্যবহার করতে আগে লগইন করুন।', function () { refreshWalletUI(); });
+      xMsg('walletMsg', 'err', '❌ Wallet-এ টাকা Add করতে আগে লগইন করুন — লগইন হলেই এই পেজ থেকেই অনুরোধ পাঠাতে পারবেন।');
+      openAuth('login', 'Add Money ব্যবহার করতে আগে লগইন করুন।', function () {
+        refreshWalletUI();
+        xMsg('walletMsg', 'ok', '✅ লগইন হয়েছে — এখন পরিমাণ ও TrxID দিয়ে অনুরোধ পাঠান।');
+      });
       return;
     }
-    var amount = Math.round(Number(document.getElementById('walletAmount').value));
+    /* Accept Bengali digits, ৳ sign, commas and spaces in the amount. */
+    var amountRaw = String(document.getElementById('walletAmount').value || '')
+      .replace(/[০-৯]/g, function (d) { return BN.indexOf(d); })
+      .replace(/[^0-9]/g, '');
+    var amount = Math.round(Number(amountRaw));
     var method = document.getElementById('walletMethod').value;
     var mobile = normalizeMobile(document.getElementById('walletMobile').value);
     var trx = normalizeTrx(document.getElementById('walletTrx').value);
-    if (!(amount >= 20)) { xMsg('walletMsg', 'err', '❌ কমপক্ষে ৳20 Add করতে হবে।'); return; }
-    if (!validMobile(mobile)) { xMsg('walletMsg', 'err', '❌ সঠিক মোবাইল নম্বর দিন (01 দিয়ে শুরু, ১১ ডিজিট)।'); return; }
-    if (!validTrx(trx)) { xMsg('walletMsg', 'err', '❌ আগে ' + PAY_NUMBER + ' নম্বরে ' + taka(amount) + ' Send Money করে TrxID টা দিন।'); return; }
+    ['walletAmount', 'walletMobile', 'walletTrx'].forEach(function (id) {
+      document.getElementById(id).removeAttribute('aria-invalid');
+    });
+    if (!(amount >= 20)) { walletFieldError('walletAmount', '❌ কমপক্ষে ৳20 Add করতে হবে — কত টাকা Add করবেন লিখুন (যেমন: 200)।'); return; }
+    if (amount > 100000) { walletFieldError('walletAmount', '❌ একবারে সর্বোচ্চ ৳1,00,000 Add করা যাবে।'); return; }
+    document.getElementById('walletAmount').value = amount;
+    if (!validMobile(mobile)) { walletFieldError('walletMobile', '❌ সঠিক মোবাইল নম্বর দিন (01 দিয়ে শুরু, ১১ ডিজিট)।'); return; }
+    document.getElementById('walletMobile').value = mobile;
+    if (!validTrx(trx)) { walletFieldError('walletTrx', '❌ আগে ' + PAY_NUMBER + ' নম্বরে ' + taka(amount) + ' Send Money করুন, তারপর SMS / অ্যাপে পাওয়া TrxID টা এখানে দিন।'); return; }
+    document.getElementById('walletTrx').value = trx;
     var btn = document.getElementById('walletSubmit');
+    walletSubmitting = true;
     btn.disabled = true;
-    btn.textContent = 'অনুরোধ পাঠানো হচ্ছে…';
+    btn.textContent = '⏳ অনুরোধ পাঠানো হচ্ছে…';
     xMsg('walletMsg', 'wait', '⏳ ব্যালান্স Add-এর অনুরোধ সেভ করা হচ্ছে…');
     var orderNo = makeOrderNo();
     var tgText = ['💰 Wallet Balance Add — BD21 Hasan', 'Order No: ' + orderNo,
@@ -8317,8 +8437,13 @@
       'Amount: ' + taka(amount), 'Mobile: ' + mobile,
       'Payment: ' + method + ' — Send Money: ' + PAY_NUMBER, 'TrxID: ' + trx,
       'টাকা পাঠিয়েছি — যাচাই করে Wallet ব্যালান্স Add করে দিন, প্লিজ।'].join('\n');
-    var tgWin = null;
-    try { tgWin = window.open('', '_blank'); if (tgWin) tgWin.opener = null; } catch (err) {}
+    function finish(ok, msg) {
+      walletSubmitting = false;
+      btn.disabled = false;
+      btn.textContent = walletBtnLabel();
+      xMsg('walletMsg', ok ? 'ok' : 'err', msg);
+      document.getElementById('walletMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
     sbRestAuthed('/rest/v1/orders', {
       method: 'POST', prefer: 'return=representation',
       body: {
@@ -8328,30 +8453,63 @@
         amount_taka: amount, payment_method: method, trx_id: trx, status: 'pending'
       }
     }).then(function (r) {
-      btn.disabled = false;
-      btn.textContent = '💰 ব্যালান্স Add-এর অনুরোধ পাঠান';
       if (r.status === 201 || r.status === 200 || r.status === 409) {
+        walletLastDetails = tgText;
         copyText(tgText, null);
-        xMsg('walletMsg', 'ok', '✅ অনুরোধ পাঠানো হয়েছে! অর্ডার নম্বর: ' + orderNo + ' — Admin যাচাই করে Completed করলেই ' + taka(amount) + ' ব্যালান্সে যোগ হবে। বিবরণ কপি হয়েছে — খোলা Telegram Bot চ্যাটে Paste করে Send করুন।');
         document.getElementById('walletTrx').value = '';
         walletPendingAdd += amount;
         paintWallet();
-        var tgUrl = 'https://t.me/BD21_Hasan_Bot'; /* no personal data in URL */
-        if (tgWin && !tgWin.closed) { try { tgWin.location.assign(tgUrl); } catch (err) {} }
-        else window.open(tgUrl, '_blank');
+        var st = document.getElementById('walletSuccessText');
+        if (st) st.textContent = '✅ অনুরোধ পাঠানো হয়েছে! অর্ডার নম্বর: ' + orderNo +
+          ' — Admin যাচাই করে Completed করলেই ' + taka(amount) + ' আপনার Wallet ব্যালান্সে যোগ হবে।' +
+          ' অনুরোধটি “আমার অর্ডার”-এও দেখতে পাবেন।';
+        if (successBox) successBox.hidden = false;
+        finish(true, '✅ ব্যালান্স Add-এর অনুরোধ সফলভাবে পাঠানো হয়েছে! অর্ডার নম্বর: ' + orderNo);
         refreshWalletUI();
         return;
       }
-      if (tgWin) { try { tgWin.close(); } catch (err) {} }
-      xMsg('walletMsg', 'err', '❌ অনুরোধ সেভ হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+      if (r.status === 401) {
+        finish(false, '❌ লগইনের মেয়াদ শেষ হয়ে গেছে — আবার লগইন করে অনুরোধ পাঠান।');
+        openAuth('login', 'আবার লগইন করুন, তারপর Add Money অনুরোধ পাঠান।', function () { refreshWalletUI(); });
+        return;
+      }
+      finish(false, '❌ অনুরোধ সেভ হয়নি (সার্ভার উত্তর: ' + r.status + ')। একটু পরে আবার চেষ্টা করুন — সমস্যা থাকলে অর্ডার নম্বর ' + orderNo + ' ও TrxID সহ Telegram-এ (@bd21hasan1) মেসেজ দিন।');
     }, function () {
-      btn.disabled = false;
-      btn.textContent = '💰 ব্যালান্স Add-এর অনুরোধ পাঠান';
-      if (tgWin) { try { tgWin.close(); } catch (err) {} }
-      xMsg('walletMsg', 'err', '❌ নেটওয়ার্ক সমস্যা — আবার চেষ্টা করুন।');
+      finish(false, '❌ নেটওয়ার্ক সমস্যা — ইন্টারনেট সংযোগ দেখে আবার বাটনে চাপ দিন।');
+    });
+  }
+  document.getElementById('walletForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    submitWalletRequest();
+  });
+  document.getElementById('walletSubmit').addEventListener('click', function (e) {
+    e.preventDefault();
+    submitWalletRequest();
+  });
+  document.querySelectorAll('[data-am-amount]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var amt = document.getElementById('walletAmount');
+      amt.value = b.getAttribute('data-am-amount');
+      amt.removeAttribute('aria-invalid');
+      document.querySelectorAll('[data-am-amount]').forEach(function (x) {
+        x.classList.toggle('am-on', x === b);
+      });
+      xMsg('walletMsg', '', '');
     });
   });
-
+  document.getElementById('walletAmount').addEventListener('input', function () {
+    document.querySelectorAll('[data-am-amount]').forEach(function (x) {
+      x.classList.toggle('am-on', x.getAttribute('data-am-amount') === document.getElementById('walletAmount').value.trim());
+    });
+  });
+  document.getElementById('walletCopyNum').addEventListener('click', function () {
+    copyText(PAY_NUMBER, this, '✓ নম্বর কপি হয়েছে');
+    var b = this;
+    setTimeout(function () { b.textContent = (typeof siteLang !== 'undefined' && siteLang === 'en') ? '📋 Copy Number' : '📋 নম্বর কপি'; }, 2200);
+  });
+  document.getElementById('walletCopyDetails').addEventListener('click', function () {
+    if (walletLastDetails) copyText(walletLastDetails, this, '✓ বিবরণ কপি হয়েছে — Telegram-এ Paste করে Send করুন');
+  });
   /* ----- Order tracking (order number + mobile, no login) ----- */
   document.getElementById('trackForm').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -8588,7 +8746,7 @@
     { icon: '💎', title: '115 Diamond মাত্র ৳85', text: 'BD21OFF5 কুপনে আরও ৫% ছাড় — এখনই অর্ডার করুন!', target: 'diamond' },
     { icon: '👑', title: 'Weekly Membership ৳165', text: 'Monthly মাত্র ৳800 — পেমেন্টের পর দ্রুত ডেলিভারি।', target: 'membership' },
     { icon: '🎡', title: 'Spin & Win — প্রতিদিন ফ্রি', text: 'Spin করে ডিসকাউন্ট কুপন জিতুন!', target: 'spinCard', spin: true },
-    { icon: '💰', title: 'Wallet ব্যালান্স সুবিধা', text: 'আগে ব্যালান্স Add রাখলে TrxID ছাড়াই অর্ডার করা যায়।', target: 'sec-track' },
+    { icon: '💰', title: 'Add Money — Wallet ব্যালান্স', text: 'আগে ব্যালান্স Add রাখলে TrxID ছাড়াই অর্ডার করা যায়।', target: 'addmoney' },
     { icon: '❤️', title: '100 Like মাত্র ৳15 থেকে', text: 'BD Server Like Top Up — UID দিলেই Like বাড়বে।', target: 'like' }
   ];
   var liveIdx = 0, liveStopped = false;
@@ -8624,6 +8782,7 @@
     if (target === 'diamond') openProduct(75, 'diamond');
     else if (target === 'membership') openProduct(105, 'membership');
     else if (target === 'like') openProduct(241, 'like');
+    else if (target === 'addmoney') openAddMoney();
     else goHome(target);
   });
   setTimeout(showLivePop, 6000);
