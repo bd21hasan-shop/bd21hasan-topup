@@ -70,6 +70,10 @@
   }
   .login-btn:hover { filter: brightness(.94); }
   .login-btn .sep { width: 1px; height: 18px; background: rgba(21,24,29,.35); }
+  /* Product/order page: no search + login/register row (homepage keeps it).
+     Login still opens from Buy Now; back button stays in the product view. */
+  body.in-product .header-tools,
+  body.in-product .searchbox { display: none; }
 
   /* ---------- Notice ---------- */
   .notice { max-width: 1200px; margin: 14px auto 0; padding: 0 20px; }
