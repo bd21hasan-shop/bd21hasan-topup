@@ -123,6 +123,7 @@
   /* ---------- Sections & product cards ---------- */
   section.block { margin-top: 42px; scroll-margin-top: 86px; }
   #sec-ffbd { margin-top: 18px; }
+  #sec-reviews + .pay-strip { margin-top: 28px; }
   .sec-head { border-left: 4px solid #7c4dff; padding-left: 14px; margin-bottom: 18px; }
   .sec-head h2 { margin: 0; font-size: clamp(21px, 3vw, 27px); font-weight: 800; }
   .sec-head p { margin: 4px 0 0; color: #b9bde0; font-size: 14.5px; }
@@ -841,7 +842,11 @@
   @media (min-width: 1020px) { .footer-cols { grid-template-columns: 1.5fr 1fr 1fr; } .footer-col.stay { grid-row: auto; } }
 
   /* ---------- Support / modal / promo ---------- */
-  .support-wrap { position: fixed; right: 16px; z-index: 70; bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .support-wrap { position: fixed; right: 16px; z-index: 70; bottom: calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+  /* Only the actual floating controls catch taps — the transparent gaps
+     between them pass through to the page underneath. */
+  .support-wrap .support-panel, .support-wrap .chat-fab, .support-wrap .pwa-install,
+  .support-wrap .support-label, .support-wrap .support-fab { pointer-events: auto; }
   body.in-product .support-wrap { bottom: calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
   .support-panel { width: min(330px, calc(100vw - 32px)); background: #fff; color: #1c2230; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.45); overflow: hidden; }
   .support-panel header { background: #5b3df0; color: #fff; padding: 14px 16px; font-weight: 700; font-size: 15px; }
@@ -1842,30 +1847,6 @@
         <button class="car-btn next" id="carNext" type="button" aria-label="Next slide">›</button>
         <div class="car-dots" id="carDots"></div>
       </div>
-      <div class="pay-strip" aria-label="Payment methods">
-        <span class="pay-chip"><i style="background:#e2136e"></i>bKash</span>
-        <span class="pay-chip"><i style="background:#f6921e"></i>Nagad</span>
-        <span class="pay-chip"><i style="background:#8c3494"></i>Rocket</span>
-        <span class="pay-chip"><i style="background:#0057b8"></i>Upay</span>
-        <span class="pay-chip"><i style="background:#f0b90b"></i>Binance</span>
-        <span class="pay-chip"><i style="background:#22c55e"></i>Fast Delivery</span>
-      </div>
-      <div class="trust-strip" aria-label="Trust badges">
-        <div class="trust-badge"><span class="tb-ic" aria-hidden="true">🛡️</span><span><strong data-bn="১০০% নিরাপদ" data-en="100% Safe">১০০% নিরাপদ</strong><span data-bn="UID Verify করে ডেলিভারি" data-en="UID-verified delivery">UID Verify করে ডেলিভারি</span></span></div>
-        <div class="trust-badge"><span class="tb-ic" aria-hidden="true">⚡</span><span><strong data-bn="দ্রুত ডেলিভারি" data-en="Fast Delivery">দ্রুত ডেলিভারি</strong><span data-bn="পেমেন্ট কনফার্মের পর যত দ্রুত সম্ভব" data-en="As fast as possible after payment">পেমেন্ট কনফার্মের পর যত দ্রুত সম্ভব</span></span></div>
-        <div class="trust-badge"><span class="tb-ic" aria-hidden="true">💳</span><span><strong data-bn="সহজ পেমেন্ট" data-en="Easy Payment">সহজ পেমেন্ট</strong><span>bKash • Nagad • Rocket • Upay</span></span></div>
-        <div class="trust-badge"><span class="tb-ic" aria-hidden="true">🎧</span><span><strong data-bn="লাইভ সাপোর্ট" data-en="Live Support">লাইভ সাপোর্ট</strong><span data-bn="প্রতিদিন সকাল ১১টা – রাত ১০টা" data-en="Every day 11 AM – 10 PM">প্রতিদিন সকাল ১১টা – রাত ১০টা</span></span></div>
-      </div>
-      <div class="countdown-bar" aria-label="Offer countdown">
-        <div><div class="cd-title">⏰ <span data-bn="আজকের অফার শেষ হতে বাকি" data-en="Today's offer ends in">আজকের অফার শেষ হতে বাকি</span></div>
-        <div class="cd-sub" data-bn="BD21OFF5 কুপনে ৫% ছাড় + Spin &amp; Win ডিসকাউন্ট — আজ রাত ১২টার আগেই অর্ডার করুন!" data-en="5% off with BD21OFF5 + Spin &amp; Win discount — order before midnight!">BD21OFF5 কুপনে ৫% ছাড় + Spin &amp; Win ডিসকাউন্ট — আজ রাত ১২টার আগেই অর্ডার করুন!</div></div>
-        <div class="cd-clock" role="timer" aria-label="Countdown timer">
-          <div class="cd-unit"><b id="cdH">--</b><span data-bn="ঘণ্টা" data-en="HOURS">ঘণ্টা</span></div>
-          <div class="cd-unit"><b id="cdM">--</b><span data-bn="মিনিট" data-en="MINUTES">মিনিট</span></div>
-          <div class="cd-unit"><b id="cdS">--</b><span data-bn="সেকেন্ড" data-en="SECONDS">সেকেন্ড</span></div>
-        </div>
-        <button class="cd-cta" type="button" data-open-product="75" data-ff-group="diamond" data-bn="এখনই অর্ডার করুন" data-en="Order Now">এখনই অর্ডার করুন</button>
-      </div>
     </div>
 
     <section class="block" id="sec-ffbd" aria-labelledby="ffbdTitle">
@@ -1886,9 +1867,8 @@
       </div>
     </section>
 
-
     <section class="block" id="sec-offers" aria-labelledby="offersTitle">
-      <div class="sec-head"><h2 id="offersTitle" data-bn="🎁 অফার, কুপন ও Spin &amp; Win" data-en="🎁 Offers, Coupons &amp; Spin &amp; Win">🎁 অফার, কুপন ও Spin &amp; Win</h2><p data-bn="কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।" data-en="Save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends." id="offersSub">কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।</p></div>
+      <div class="sec-head"><h2 id="offersTitle" data-bn="🎁 অফার ও সুবিধা" data-en="🎁 Offers &amp; Benefits">🎁 অফার ও সুবিধা</h2><p data-bn="কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।" data-en="Save with coupon codes, spin daily to win a discount, and earn a bonus by inviting friends." id="offersSub">কুপন কোডে ছাড় নিন, প্রতিদিন Spin করে ডিসকাউন্ট জিতুন, বন্ধুকে invite করে বোনাস পান।</p></div>
       <div class="x-grid cols3" id="offersGrid">
         <article class="x-card" id="couponCard" style="--accent:#ffb400">
           <span class="x-ic" aria-hidden="true">🎟️</span>
@@ -1933,7 +1913,7 @@
     </section>
 
     <section class="block" id="sec-track" aria-labelledby="walletTitle">
-      <div class="sec-head"><h2 id="walletTitle" data-bn="💰 Wallet ও অর্ডার ট্র্যাকিং" data-en="💰 Wallet &amp; Order Tracking">💰 Wallet ও অর্ডার ট্র্যাকিং</h2><p data-bn="Wallet-এ ব্যালান্স রেখে দ্রুত অর্ডার করুন, আর অর্ডার নম্বর দিয়ে যেকোনো সময় স্ট্যাটাস দেখুন।" data-en="Keep a wallet balance for faster orders, and check any order status with its order number.">Wallet-এ ব্যালান্স রেখে দ্রুত অর্ডার করুন, আর অর্ডার নম্বর দিয়ে যেকোনো সময় স্ট্যাটাস দেখুন।</p></div>
+      <div class="sec-head"><h2 id="walletTitle" data-bn="📦 অর্ডার ট্র্যাক করুন" data-en="📦 Track Your Order">📦 অর্ডার ট্র্যাক করুন</h2><p data-bn="Wallet-এ ব্যালান্স রেখে দ্রুত অর্ডার করুন, আর অর্ডার নম্বর দিয়ে যেকোনো সময় স্ট্যাটাস দেখুন।" data-en="Keep a wallet balance for faster orders, and check any order status with its order number.">Wallet-এ ব্যালান্স রেখে দ্রুত অর্ডার করুন, আর অর্ডার নম্বর দিয়ে যেকোনো সময় স্ট্যাটাস দেখুন।</p></div>
       <div class="x-grid cols2">
         <article class="x-card" id="walletCard" style="--accent:#2ee6a8">
           <span class="x-ic" aria-hidden="true">💰</span>
@@ -1992,10 +1972,36 @@
       </article>
     </section>
 
+    <div class="pay-strip" aria-label="Payment methods">
+      <span class="pay-chip"><i style="background:#e2136e"></i>bKash</span>
+      <span class="pay-chip"><i style="background:#f6921e"></i>Nagad</span>
+      <span class="pay-chip"><i style="background:#8c3494"></i>Rocket</span>
+      <span class="pay-chip"><i style="background:#0057b8"></i>Upay</span>
+      <span class="pay-chip"><i style="background:#f0b90b"></i>Binance</span>
+      <span class="pay-chip"><i style="background:#22c55e"></i>Fast Delivery</span>
+    </div>
+    <div class="trust-strip" aria-label="Trust badges">
+      <div class="trust-badge"><span class="tb-ic" aria-hidden="true">🛡️</span><span><strong data-bn="১০০% নিরাপদ" data-en="100% Safe">১০০% নিরাপদ</strong><span data-bn="UID Verify করে ডেলিভারি" data-en="UID-verified delivery">UID Verify করে ডেলিভারি</span></span></div>
+      <div class="trust-badge"><span class="tb-ic" aria-hidden="true">⚡</span><span><strong data-bn="দ্রুত ডেলিভারি" data-en="Fast Delivery">দ্রুত ডেলিভারি</strong><span data-bn="পেমেন্ট কনফার্মের পর যত দ্রুত সম্ভব" data-en="As fast as possible after payment">পেমেন্ট কনফার্মের পর যত দ্রুত সম্ভব</span></span></div>
+      <div class="trust-badge"><span class="tb-ic" aria-hidden="true">💳</span><span><strong data-bn="সহজ পেমেন্ট" data-en="Easy Payment">সহজ পেমেন্ট</strong><span>bKash • Nagad • Rocket • Upay</span></span></div>
+      <div class="trust-badge"><span class="tb-ic" aria-hidden="true">🎧</span><span><strong data-bn="লাইভ সাপোর্ট" data-en="Live Support">লাইভ সাপোর্ট</strong><span data-bn="প্রতিদিন সকাল ১১টা – রাত ১০টা" data-en="Every day 11 AM – 10 PM">প্রতিদিন সকাল ১১টা – রাত ১০টা</span></span></div>
+    </div>
+    <div class="countdown-bar" aria-label="Offer countdown">
+      <div><div class="cd-title">⏰ <span data-bn="আজকের অফার শেষ হতে বাকি" data-en="Today's offer ends in">আজকের অফার শেষ হতে বাকি</span></div>
+      <div class="cd-sub" data-bn="BD21OFF5 কুপনে ৫% ছাড় + Spin &amp; Win ডিসকাউন্ট — আজ রাত ১২টার আগেই অর্ডার করুন!" data-en="5% off with BD21OFF5 + Spin &amp; Win discount — order before midnight!">BD21OFF5 কুপনে ৫% ছাড় + Spin &amp; Win ডিসকাউন্ট — আজ রাত ১২টার আগেই অর্ডার করুন!</div></div>
+      <div class="cd-clock" role="timer" aria-label="Countdown timer">
+        <div class="cd-unit"><b id="cdH">--</b><span data-bn="ঘণ্টা" data-en="HOURS">ঘণ্টা</span></div>
+        <div class="cd-unit"><b id="cdM">--</b><span data-bn="মিনিট" data-en="MINUTES">মিনিট</span></div>
+        <div class="cd-unit"><b id="cdS">--</b><span data-bn="সেকেন্ড" data-en="SECONDS">সেকেন্ড</span></div>
+      </div>
+      <button class="cd-cta" type="button" data-open-product="75" data-ff-group="diamond" data-bn="এখনই অর্ডার করুন" data-en="Order Now">এখনই অর্ডার করুন</button>
+    </div>
+
+
     <section class="block" id="sec-faq" aria-labelledby="faqTitle">
       <div class="sec-head"><h2 id="faqTitle" data-bn="❓ সাধারণ প্রশ্ন (FAQ)" data-en="❓ Frequently Asked Questions">❓ সাধারণ প্রশ্ন (FAQ)</h2><p data-bn="অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর।" data-en="Answers about ordering, payment, delivery and refunds.">অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর।</p></div>
       <div class="faq-list">
-        <details class="faq-item"><summary data-bn="কীভাবে ডায়মন্ড টপ-আপ করব?" data-en="How do I top up diamonds?">কীভাবে ডায়মন্ড টপ-আপ করব?</summary><div class="faq-a" data-bn="পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে Telegram Bot খুলবে, সেখানে Send চাপলেই অর্ডার পৌঁছে যাবে।" data-en="Pick an option → enter UID and Verify Name → add your mobile → select a package → Send Money to 01859588571 via bKash/Nagad/Rocket/Upay → enter TrxID and press Buy Now. Then press Send in the Telegram bot to confirm.">পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে Telegram Bot খুলবে, সেখানে Send চাপলেই অর্ডার পৌঁছে যাবে।</div></details>
+        <details class="faq-item"><summary data-bn="কীভাবে ডায়মন্ড টপ-আপ করব?" data-en="How do I top up diamonds?">কীভাবে ডায়মন্ড টপ-আপ করব?</summary><div class="faq-a" data-bn="পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে Telegram Bot খুলবে — অর্ডারের বিবরণ কপি করে Bot চ্যাটে Paste করে Send করুন।" data-en="Pick an option → enter UID and Verify Name → add your mobile → select a package → Send Money to 01859588571 via bKash/Nagad/Rocket/Upay → enter TrxID and press Buy Now. Then copy the order details and paste them into the Telegram bot chat and press Send.">পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে Telegram Bot খুলবে — অর্ডারের বিবরণ কপি করে Bot চ্যাটে Paste করে Send করুন।</div></details>
         <details class="faq-item"><summary data-bn="ডেলিভারি পেতে কতক্ষণ লাগে?" data-en="How long does delivery take?">ডেলিভারি পেতে কতক্ষণ লাগে?</summary><div class="faq-a" data-bn="পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি দেওয়া হয়। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা; এই সময়ের বাইরে অর্ডার করলে সাপোর্ট শুরু হলেই প্রসেস করা হয়। অর্ডারের স্ট্যাটাস “আমার অর্ডার” বা অর্ডার ট্র্যাকিং থেকে দেখতে পাবেন।" data-en="Delivery is made to your UID as fast as possible after payment verification. Support hours are 11 AM – 10 PM daily; orders outside this time are processed when support opens. Track status in My Orders or Order Tracking.">পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি দেওয়া হয়। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা; এই সময়ের বাইরে অর্ডার করলে সাপোর্ট শুরু হলেই প্রসেস করা হয়। অর্ডারের স্ট্যাটাস “আমার অর্ডার” বা অর্ডার ট্র্যাকিং থেকে দেখতে পাবেন।</div></details>
         <details class="faq-item"><summary data-bn="ভুল UID দিলে কী হবে?" data-en="What if I enter a wrong UID?">ভুল UID দিলে কী হবে?</summary><div class="faq-a" data-bn="অর্ডারের আগে অবশ্যই Verify Name চেপে প্লেয়ারের নাম মিলিয়ে নিন। ভুল UID-তে ডেলিভারি হয়ে গেলে তা ফেরত আনা বা রিফান্ড দেওয়া সম্ভব নয় — তাই UID দুবার যাচাই করুন।" data-en="Always press Verify Name and match the player name before ordering. Delivery to a wrong UID cannot be reversed or refunded — please double-check your UID.">অর্ডারের আগে অবশ্যই Verify Name চেপে প্লেয়ারের নাম মিলিয়ে নিন। ভুল UID-তে ডেলিভারি হয়ে গেলে তা ফেরত আনা বা রিফান্ড দেওয়া সম্ভব নয় — তাই UID দুবার যাচাই করুন।</div></details>
         <details class="faq-item"><summary data-bn="কুপন কোড ও Wallet কীভাবে ব্যবহার করব?" data-en="How do coupons and wallet work?">কুপন কোড ও Wallet কীভাবে ব্যবহার করব?</summary><div class="faq-a" data-bn="অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।" data-en="After selecting a package, enter the coupon code and press Apply — the discounted price is what you Send Money. If you have wallet balance, choose Wallet as payment and order without a TrxID.">অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।</div></details>
@@ -3499,7 +3505,7 @@
     var p = order.product;
     var body = document.getElementById('modalBody');
     body.textContent = '';
-    body.appendChild(el('span', '', 'সব তথ্য মিলিয়ে নিচের সাবমিট বাটনে চাপ দিন। অর্ডারটি আপনার “আমার অর্ডার”-এ সেভ হয়ে Telegram Bot খুলে যাবে — সেখানে শুধু Send চাপলেই অর্ডার আমাদের কাছে পৌঁছে যাবে।' +
+    body.appendChild(el('span', '', 'সব তথ্য মিলিয়ে নিচের সাবমিট বাটনে চাপ দিন। অর্ডারটি আপনার “আমার অর্ডার”-এ সেভ হয়ে Telegram Bot খুলে যাবে — নিরাপত্তার জন্য অর্ডারের বিবরণ লিংকে যায় না, সাবমিটের পর কপি বাটনে বিবরণ কপি করে Bot চ্যাটে Paste করে Send করুন।' +
       (order.purchaseType === 'idpass'
         ? ' ⚠️ আপনার Password ওয়েবসাইটে সেভ হয় না এবং লিংকেও যায় না — সাবমিটের পর Telegram চ্যাটে আলাদা মেসেজে শুধু মালিককে পাঠাতে হবে (কপি বাটন আসবে)। অর্ডার সম্পন্ন হলে পাসওয়ার্ড বদলে নিন।'
         : '')));
@@ -3542,7 +3548,11 @@
       if (submitBtn.disabled) return;
       submitBtn.disabled = true;
       submitBtn.textContent = 'সাবমিট হচ্ছে…';
-      var tgUrl = 'https://t.me/BD21_Hasan_Bot?text=' + encodeURIComponent(orderText());
+      /* Security: never put order details (mobile, email, TrxID, Game ID)
+         in a URL query string — browser history/logs/referrers can capture
+         them. The order is saved to Supabase (My Orders + Admin); the
+         customer copies the details and pastes them into the bot chat. */
+      var tgUrl = 'https://t.me/BD21_Hasan_Bot';
       /* Open the tab inside the tap so the browser does not block it after
          the save finishes; it is sent to the bot once the order is saved. */
       var tgWin = null;
@@ -3562,8 +3572,14 @@
         success.appendChild(el('p', 'order-success-title', '✅ অর্ডার সাবমিট হয়েছে!'));
         success.appendChild(el('p', 'order-success-text',
           'আপনার অর্ডার নম্বর: ' + submittedOrderNo + '\n' +
-          'Telegram Bot খুলে গেছে — সেখানে শুধু Send চাপলেই অর্ডার আমাদের কাছে পৌঁছে যাবে। ' +
+          'অর্ডারটি সেভ হয়ে গেছে। দ্রুত ডেলিভারির জন্য নিচের বাটনে অর্ডারের বিবরণ কপি করে খোলা Telegram Bot চ্যাটে Paste করে Send করুন। ' +
           'ফিরে এসে “আমার অর্ডার”-এ এই অর্ডারটির অবস্থা দেখতে পাবেন।'));
+        var copyOrderBtn = el('button', 'my-orders-btn', '📋 অর্ডারের বিবরণ কপি করুন');
+        copyOrderBtn.type = 'button';
+        copyOrderBtn.addEventListener('click', function () {
+          copyText(orderText(), copyOrderBtn, '✓ কপি হয়েছে — Telegram Bot চ্যাটে Paste করে Send করুন');
+        });
+        success.appendChild(copyOrderBtn);
         if (order.purchaseType === 'idpass') {
           success.appendChild(el('p', 'order-success-text',
             '🔐 শেষ ধাপ: Telegram চ্যাটে অর্ডারটা Send করার পর, আপনার গেমের Password আলাদা একটি মেসেজ হিসেবে ওই চ্যাটেই পাঠান — ' +
@@ -3594,7 +3610,7 @@
           var openedWin = null;
           try { openedWin = window.open(tgUrl, '_blank'); } catch (e) { openedWin = null; }
           if (!openedWin) {
-            var tgLink = el('a', 'tg-fallback-btn', 'Telegram Bot খুলুন — Send চাপুন');
+            var tgLink = el('a', 'tg-fallback-btn', 'Telegram Bot খুলুন — বিবরণ Paste করে Send করুন');
             tgLink.href = tgUrl;
             tgLink.target = '_blank';
             tgLink.rel = 'noopener';
@@ -3630,7 +3646,7 @@
     privacy: ['Privacy Policy', 'অর্ডারের জন্য দেওয়া UID, ইমেইল বা নম্বর শুধুমাত্র ডেলিভারির কাজেই ব্যবহার করা হয়, কারো কাছে বিক্রি বা শেয়ার করা হয় না।\n\nশুধু “🔐 ID + Password” লেখা প্যাকেজের জন্যই অর্ডার ফর্মে গেমের পাসওয়ার্ড চাওয়া হয়; সেই পাসওয়ার্ড ওয়েবসাইটে সেভ করা হয় না এবং কোনো লিংকেও যায় না — অর্ডারের পর Telegram চ্যাটে আলাদা মেসেজে শুধু মালিককে পাঠাতে হয়। অর্ডার সম্পন্ন হলে পাসওয়ার্ড বদলে নিন। OTP / ভেরিফিকেশন কোড কখনোই চাওয়া হবে না — কেউ চাইলে সেটি প্রতারণা, সাবধান থাকুন।'],
     terms: ['Terms and Conditions', '• ১৮ বছরের নিচে কেউ অর্ডার করবেন না।\n• অর্ডারের আগে UID ও প্লেয়ারের নাম মিলিয়ে নিন — ভুল UID-তে ডেলিভারি হলে দায় ক্রেতার।\n• দাম যেকোনো সময় পরিবর্তন হতে পারে; সাইটে দেখানো প্যাকেজের দাম অনুযায়ী 01859588571 নম্বরে Send Money করুন।\n• পেমেন্ট কনফার্ম হওয়ার পর ডেলিভারি শুরু হয়।'],
     refund: ['Return and Refund Policy', 'ডেলিভারি সম্পন্ন হওয়ার পর ডিজিটাল প্রোডাক্টে রিফান্ড দেওয়া হয় না।\n\nআমাদের ভুলে ডেলিভারি না হলে বা ভুল প্রোডাক্ট গেলে সম্পূর্ণ রিফান্ড অথবা পুনরায় ডেলিভারি দেওয়া হবে। সমস্যা হলে পেমেন্টের স্ক্রিনশটসহ Telegram-এ মেসেজ দিন।'],
-    payment: ['Payment Guide', '1. প্রথমে অ্যাকাউন্টে লগইন করুন (অ্যাকাউন্ট না থাকলে উপরে “রেজিস্টার” করে নিন)। তারপর UID, মোবাইল নম্বর ও প্যাকেজ সিলেক্ট করে পেমেন্ট মেথড বেছে নিন।\n2. সব পেমেন্টের একই নম্বর 01859588571 — bKash/Nagad/Rocket/Upay যেটাতেই হোক, এই নম্বরে প্যাকেজের দাম Send Money করুন।\n3. টাকা পাঠানোর পর SMS / অ্যাপে পাওয়া TrxID টা Step 5-এ বসিয়ে Buy Now চাপুন — অর্ডার নম্বর তৈরি হবে।\n4. অর্ডারের বিবরণ মিলিয়ে “সাবমিট করুন” বাটনে চাপ দিন — অর্ডার আপনার অ্যাকাউন্টের “আমার অর্ডার”-এ সেভ হয়ে Telegram Bot খুলে যাবে, সেখানে শুধু Send চাপলেই অর্ডার আমাদের কাছে পৌঁছে যাবে। ডেলিভারির অবস্থা “আমার অর্ডার”-এই দেখতে পাবেন।\n\nসতর্কতা: 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।']
+    payment: ['Payment Guide', '1. প্রথমে অ্যাকাউন্টে লগইন করুন (অ্যাকাউন্ট না থাকলে উপরে “রেজিস্টার” করে নিন)। তারপর UID, মোবাইল নম্বর ও প্যাকেজ সিলেক্ট করে পেমেন্ট মেথড বেছে নিন।\n2. সব পেমেন্টের একই নম্বর 01859588571 — bKash/Nagad/Rocket/Upay যেটাতেই হোক, এই নম্বরে প্যাকেজের দাম Send Money করুন।\n3. টাকা পাঠানোর পর SMS / অ্যাপে পাওয়া TrxID টা Step 5-এ বসিয়ে Buy Now চাপুন — অর্ডার নম্বর তৈরি হবে।\n4. অর্ডারের বিবরণ মিলিয়ে “সাবমিট করুন” বাটনে চাপ দিন — অর্ডার আপনার অ্যাকাউন্টের “আমার অর্ডার”-এ সেভ হয়ে Telegram Bot খুলে যাবে — নিরাপত্তার জন্য বিবরণ লিংকে যায় না, কপি বাটনে অর্ডারের বিবরণ কপি করে Bot চ্যাটে Paste করে Send করুন। ডেলিভারির অবস্থা “আমার অর্ডার”-এই দেখতে পাবেন।\n\nসতর্কতা: 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।']
   };
   document.querySelectorAll('[data-info]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -6894,8 +6910,8 @@
     var title = document.getElementById('offersTitle');
     var sub = document.getElementById('offersSub');
     if (title) {
-      title.setAttribute('data-bn', spinConfig.enabled ? '🎁 অফার, কুপন ও Spin & Win' : '🎁 অফার ও কুপন');
-      title.setAttribute('data-en', spinConfig.enabled ? '🎁 Offers, Coupons & Spin & Win' : '🎁 Offers & Coupons');
+      title.setAttribute('data-bn', '🎁 অফার ও সুবিধা');
+      title.setAttribute('data-en', '🎁 Offers & Benefits');
       title.textContent = title.getAttribute(siteLang === 'en' ? 'data-en' : 'data-bn');
     }
     if (sub) {
@@ -7371,11 +7387,12 @@
       btn.disabled = false;
       btn.textContent = '💰 ব্যালান্স Add-এর অনুরোধ পাঠান';
       if (r.status === 201 || r.status === 200 || r.status === 409) {
-        xMsg('walletMsg', 'ok', '✅ অনুরোধ পাঠানো হয়েছে! অর্ডার নম্বর: ' + orderNo + ' — Admin যাচাই করে Completed করলেই ' + taka(amount) + ' ব্যালান্সে যোগ হবে। Telegram Bot খুললে Send চাপুন।');
+        copyText(tgText, null);
+        xMsg('walletMsg', 'ok', '✅ অনুরোধ পাঠানো হয়েছে! অর্ডার নম্বর: ' + orderNo + ' — Admin যাচাই করে Completed করলেই ' + taka(amount) + ' ব্যালান্সে যোগ হবে। বিবরণ কপি হয়েছে — খোলা Telegram Bot চ্যাটে Paste করে Send করুন।');
         document.getElementById('walletTrx').value = '';
         walletPendingAdd += amount;
         paintWallet();
-        var tgUrl = 'https://t.me/BD21_Hasan_Bot?text=' + encodeURIComponent(tgText);
+        var tgUrl = 'https://t.me/BD21_Hasan_Bot'; /* no personal data in URL */
         if (tgWin && !tgWin.closed) { try { tgWin.location.assign(tgUrl); } catch (err) {} }
         else window.open(tgUrl, '_blank');
         refreshWalletUI();
@@ -7524,8 +7541,9 @@
     var msg = ['⭐ নতুন রিভিউ — BD21 Hasan', 'নাম: ' + name,
       'রেটিং: ' + '★★★★★'.slice(0, Number(stars)) + ' (' + stars + '/5)',
       'মতামত: ' + text].join('\n');
-    window.open('https://t.me/BD21_Hasan_Bot?text=' + encodeURIComponent(msg), '_blank');
-    xMsg('reviewMsg', 'ok', '✅ ধন্যবাদ! Telegram Bot খুলেছে — Send চাপলেই রিভিউ পৌঁছে যাবে। যাচাইয়ের পর ওয়েবসাইটে প্রকাশ করা হবে।');
+    copyText(msg, null);
+    window.open('https://t.me/BD21_Hasan_Bot', '_blank');
+    xMsg('reviewMsg', 'ok', '✅ ধন্যবাদ! রিভিউ কপি হয়েছে — খোলা Telegram Bot চ্যাটে Paste করে Send করুন। যাচাইয়ের পর ওয়েবসাইটে প্রকাশ করা হবে।');
   });
 
   /* ----- Live offer popup (real offers, rotating) ----- */
