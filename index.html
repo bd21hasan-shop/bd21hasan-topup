@@ -417,6 +417,26 @@
   .order-summary div.order-no { background: #fff7e0; }
   .order-summary div.order-no dd { color: #b3261a; font-size: 16px; letter-spacing: .03em; }
   .order-hint { margin: 12px 0 0; color: #5a6374; font-size: 13.5px; line-height: 1.6; font-family: "Hind Siliguri", sans-serif; }
+  .submit-order-btn {
+    display: grid; place-items: center; width: 100%; min-height: 60px; margin-top: 18px; padding: 12px 20px;
+    border: 0; border-radius: 12px; background: linear-gradient(180deg, #ffc233, #ff8a00); color: #1a1200;
+    font-weight: 900; font-size: 19px; font-family: "Hind Siliguri", sans-serif;
+    box-shadow: 0 10px 26px rgba(255,138,0,.35);
+  }
+  .submit-order-btn:hover { filter: brightness(1.05); }
+  .submit-order-btn:disabled { opacity: .65; cursor: progress; }
+  .order-success { margin-top: 18px; padding: 18px 16px; border-radius: 14px; background: #e7f8ee; border: 1.5px solid #9adbb4; text-align: center; }
+  .order-success-title { margin: 0; color: #0d6e3f; font-size: 20px; font-weight: 800; font-family: "Hind Siliguri", sans-serif; }
+  .order-success-text { margin: 8px 0 0; color: #1c4a33; font-size: 15px; line-height: 1.7; white-space: pre-line; font-family: "Hind Siliguri", sans-serif; }
+  .my-orders-btn, .tg-fallback-btn {
+    display: grid; place-items: center; width: 100%; min-height: 54px; margin-top: 14px; padding: 10px 18px;
+    border: 0; border-radius: 11px; text-decoration: none; font-weight: 900; font-size: 16.5px;
+    font-family: "Hind Siliguri", sans-serif;
+  }
+  .my-orders-btn { background: linear-gradient(180deg, #ffc233, #ff8a00); color: #1a1200; }
+  .tg-fallback-btn { background: #229ed9; color: #fff; }
+  .order-card.just-added { border-color: #ffb400; box-shadow: 0 0 0 1px #ffb400 inset; }
+  .new-order-tag { padding: 4px 10px; border-radius: 999px; background: #ffb400; color: #15181d; font-size: 12.5px; font-weight: 800; }
   .mob-hint { margin: 8px 0 0; color: #a9aede; font-size: 13.5px; line-height: 1.55; font-family: "Hind Siliguri", sans-serif; }
   .mob-err { margin: 8px 0 0; color: #ff8a7a; font-size: 14.5px; font-weight: 600; font-family: "Hind Siliguri", sans-serif; }
   .pay-number-box { margin-top: 16px; padding: 18px 16px; border-radius: 14px; background: rgba(255,180,0,.1); border: 1.5px solid #ffb400; text-align: center; }
@@ -890,7 +910,7 @@
     <button class="close-x" id="modalClose" type="button" aria-label="Close">×</button>
     <h2 id="modalTitle">Login / Register</h2>
     <div class="modal-body" id="modalBody"></div>
-    <button class="ok-btn" id="modalOk" type="button">Got it</button>
+    <button class="ok-btn" id="modalOk" type="button">ঠিক আছে</button>
   </div>
 </div>
 
@@ -1616,7 +1636,7 @@
     var p = order.product;
     var body = document.getElementById('modalBody');
     body.textContent = '';
-    body.appendChild(el('span', '', 'অর্ডারের বিবরণ তৈরি। নিচের Telegram বাটনে চাপ দিলেই অর্ডার সরাসরি আমাদের কাছে পৌঁছে যাবে এবং আপনার অ্যাকাউন্টের “আমার অর্ডার”-এ সেভ হয়ে যাবে।'));
+    body.appendChild(el('span', '', 'সব তথ্য মিলিয়ে নিচের সাবমিট বাটনে চাপ দিন। অর্ডারটি আপনার “আমার অর্ডার”-এ সেভ হয়ে Telegram Bot খুলে যাবে — সেখানে শুধু Send চাপলেই অর্ডার আমাদের কাছে পৌঁছে যাবে।'));
     var dl = el('dl', 'order-summary');
     function row(k, v) { dl.appendChild(el('div', '', '', el('dt', '', k), el('dd', '', v))); }
     dl.appendChild(el('div', 'order-no', '', el('dt', '', 'Order No'), el('dd', '', order.orderNo)));
@@ -1637,47 +1657,79 @@
     orderSaveStatusEl = el('p', 'save-status');
     orderSaveStatusEl.setAttribute('aria-live', 'polite');
     body.appendChild(orderSaveStatusEl);
-    var actions = el('div', 'order-actions');
-    var text = orderText();
-    function autoCopy() {
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () {}, function () {});
-    }
-    var tg = el('a', '', '✈️ এক ট্যাপে Telegram Bot-এ অর্ডার পাঠান');
-    tg.href = 'https://t.me/BD21_Hasan_Bot?text=' + encodeURIComponent(text);
-    tg.target = '_blank'; tg.rel = 'noopener';
-    tg.style.background = '#229ed9'; tg.style.color = '#fff';
-    tg.addEventListener('click', function () { autoCopy(); saveOrderOnce(); });
-    actions.appendChild(tg);
-    var copyBtn = el('button', '', '📋 অর্ডার বিবরণ কপি করুন');
-    copyBtn.type = 'button';
-    copyBtn.style.background = '#ffb400'; copyBtn.style.color = '#15181d';
-    copyBtn.addEventListener('click', function () {
-      saveOrderOnce();
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(text).then(function () {
-        copyBtn.textContent = '✓ কপি হয়েছে — এখন Telegram/WhatsApp-এ পেস্ট করুন';
-      }, function () { copyBtn.textContent = 'কপি হয়নি — আবার চেষ্টা করুন'; });
+    var submittedOrderNo = order.orderNo;
+    var submitBtn = el('button', 'submit-order-btn', '✓ সাবমিট করুন');
+    submitBtn.type = 'button';
+    submitBtn.addEventListener('click', function () {
+      if (submitBtn.disabled) return;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'সাবমিট হচ্ছে…';
+      var tgUrl = 'https://t.me/BD21_Hasan_Bot?text=' + encodeURIComponent(orderText());
+      /* Open the tab inside the tap so the browser does not block it after
+         the save finishes; it is sent to the bot once the order is saved. */
+      var tgWin = null;
+      try { tgWin = window.open('', '_blank'); } catch (e) { tgWin = null; }
+      if (tgWin) { try { tgWin.opener = null; } catch (e) {} }
+      saveOrderOnce().then(function (saved) {
+        if (!saved) {
+          if (tgWin) { try { tgWin.close(); } catch (e) {} }
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'আবার সাবমিট করুন';
+          return;
+        }
+        if (orderSaveStatusEl) orderSaveStatusEl.textContent = '';
+        submitBtn.remove();
+        document.getElementById('modalTitle').textContent = 'অর্ডার সাবমিট হয়েছে';
+        var success = el('div', 'order-success');
+        success.appendChild(el('p', 'order-success-title', '✅ অর্ডার সাবমিট হয়েছে!'));
+        success.appendChild(el('p', 'order-success-text',
+          'আপনার অর্ডার নম্বর: ' + submittedOrderNo + '\n' +
+          'Telegram Bot খুলে গেছে — সেখানে শুধু Send চাপলেই অর্ডার আমাদের কাছে পৌঁছে যাবে। ' +
+          'ফিরে এসে “আমার অর্ডার”-এ এই অর্ডারটির অবস্থা দেখতে পাবেন।'));
+        var myBtn = el('button', 'my-orders-btn', 'আমার অর্ডার দেখুন');
+        myBtn.type = 'button';
+        myBtn.addEventListener('click', function () {
+          closeModal();
+          openOrders(submittedOrderNo);
+        });
+        success.appendChild(myBtn);
+        body.appendChild(success);
+        /* Refresh My Orders underneath the modal, so the new order is
+           already at the top when the customer returns from Telegram. */
+        openOrders(submittedOrderNo);
+        var opened = false;
+        if (tgWin && !tgWin.closed) {
+          try { tgWin.location.assign(tgUrl); opened = true; } catch (e) { opened = false; }
+        }
+        if (!opened) {
+          var openedWin = null;
+          try { openedWin = window.open(tgUrl, '_blank'); } catch (e) { openedWin = null; }
+          if (!openedWin) {
+            var tgLink = el('a', 'tg-fallback-btn', 'Telegram Bot খুলুন — Send চাপুন');
+            tgLink.href = tgUrl;
+            tgLink.target = '_blank';
+            tgLink.rel = 'noopener';
+            success.insertBefore(tgLink, myBtn);
+          }
+        }
+      });
     });
-    actions.appendChild(copyBtn);
-    var wa = el('a', '', 'WhatsApp-এ অর্ডার পাঠান');
-    wa.href = 'https://wa.me/AbuHasan.ce?s=t'; wa.target = '_blank'; wa.rel = 'noopener';
-    wa.style.background = '#1faa55'; wa.style.color = '#fff';
-    wa.addEventListener('click', function () { autoCopy(); saveOrderOnce(); });
-    actions.appendChild(wa);
-    body.appendChild(actions);
-    body.appendChild(el('p', 'order-hint', 'Telegram খুললে Send চাপলেই অর্ডার পৌঁছে যাবে। মেসেজ বক্স খালি থাকলে পেস্ট করে Send করুন — অর্ডারের বিবরণ অটো কপি হয়ে যাবে। আপনার অর্ডার নম্বর: ' + order.orderNo));
-    openModalRaw('অর্ডার কনফার্ম করুন');
+    body.appendChild(submitBtn);
+    openModalRaw('অর্ডার কনফার্ম করুন', true);
+    submitBtn.focus({ preventScroll: true });
   }
 
   /* ---------- Modal / info / support / promo ---------- */
   var backdrop = document.getElementById('modalBackdrop');
   var modalTitle = document.getElementById('modalTitle');
   var modalBody = document.getElementById('modalBody');
-  function openModalRaw(title) {
+  function openModalRaw(title, hideOk) {
     modalTitle.textContent = title;
+    var okBtn = document.getElementById('modalOk');
+    okBtn.hidden = !!hideOk;
     backdrop.hidden = false;
     backdrop.scrollTop = 0;
-    document.getElementById('modalOk').focus({ preventScroll: true });
+    if (!hideOk) okBtn.focus({ preventScroll: true });
   }
   function openModal(title, text) {
     modalBody.textContent = text;
@@ -1689,7 +1741,7 @@
     privacy: ['Privacy Policy', 'অর্ডারের জন্য দেওয়া UID, ইমেইল বা নম্বর শুধুমাত্র ডেলিভারির কাজেই ব্যবহার করা হয়, কারো কাছে বিক্রি বা শেয়ার করা হয় না।\n\nকখনোই আপনার গেমের পাসওয়ার্ড বা OTP চাওয়া হবে না — কেউ চাইলে সেটি প্রতারণা, সাবধান থাকুন।'],
     terms: ['Terms and Conditions', '• ১৮ বছরের নিচে কেউ অর্ডার করবেন না।\n• অর্ডারের আগে UID ও প্লেয়ারের নাম মিলিয়ে নিন — ভুল UID-তে ডেলিভারি হলে দায় ক্রেতার।\n• দাম যেকোনো সময় পরিবর্তন হতে পারে; সাইটে দেখানো প্যাকেজের দাম অনুযায়ী 01859588571 নম্বরে Send Money করুন।\n• পেমেন্ট কনফার্ম হওয়ার পর ডেলিভারি শুরু হয়।'],
     refund: ['Return and Refund Policy', 'ডেলিভারি সম্পন্ন হওয়ার পর ডিজিটাল প্রোডাক্টে রিফান্ড দেওয়া হয় না।\n\nআমাদের ভুলে ডেলিভারি না হলে বা ভুল প্রোডাক্ট গেলে সম্পূর্ণ রিফান্ড অথবা পুনরায় ডেলিভারি দেওয়া হবে। সমস্যা হলে পেমেন্টের স্ক্রিনশটসহ Telegram-এ মেসেজ দিন।'],
-    payment: ['Payment Guide', '1. প্রথমে অ্যাকাউন্টে লগইন করুন (অ্যাকাউন্ট না থাকলে উপরে “রেজিস্টার” করে নিন)। তারপর UID, মোবাইল নম্বর ও প্যাকেজ সিলেক্ট করে পেমেন্ট মেথড বেছে নিন।\n2. সব পেমেন্টের একই নম্বর 01859588571 — bKash/Nagad/Rocket/Upay যেটাতেই হোক, এই নম্বরে প্যাকেজের দাম Send Money করুন।\n3. টাকা পাঠানোর পর SMS / অ্যাপে পাওয়া TrxID টা Step 5-এ বসিয়ে Buy Now চাপুন — অর্ডার নম্বর তৈরি হবে।\n4. Telegram বাটনে এক ট্যাপে অর্ডার পাঠান — অর্ডার সরাসরি আমাদের কাছে পৌঁছাবে এবং আপনার অ্যাকাউন্টের “আমার অর্ডার”-এ সেভ হয়ে যাবে। ডেলিভারির অবস্থা সেখানেই দেখতে পাবেন।\n\nসতর্কতা: 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।']
+    payment: ['Payment Guide', '1. প্রথমে অ্যাকাউন্টে লগইন করুন (অ্যাকাউন্ট না থাকলে উপরে “রেজিস্টার” করে নিন)। তারপর UID, মোবাইল নম্বর ও প্যাকেজ সিলেক্ট করে পেমেন্ট মেথড বেছে নিন।\n2. সব পেমেন্টের একই নম্বর 01859588571 — bKash/Nagad/Rocket/Upay যেটাতেই হোক, এই নম্বরে প্যাকেজের দাম Send Money করুন।\n3. টাকা পাঠানোর পর SMS / অ্যাপে পাওয়া TrxID টা Step 5-এ বসিয়ে Buy Now চাপুন — অর্ডার নম্বর তৈরি হবে।\n4. অর্ডারের বিবরণ মিলিয়ে “সাবমিট করুন” বাটনে চাপ দিন — অর্ডার আপনার অ্যাকাউন্টের “আমার অর্ডার”-এ সেভ হয়ে Telegram Bot খুলে যাবে, সেখানে শুধু Send চাপলেই অর্ডার আমাদের কাছে পৌঁছে যাবে। ডেলিভারির অবস্থা “আমার অর্ডার”-এই দেখতে পাবেন।\n\nসতর্কতা: 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।']
   };
   document.querySelectorAll('[data-info]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -2323,17 +2375,19 @@
     });
   });
 
-  /* Save the confirmed order to the customer's account (Telegram send stays) */
+  /* Save the submitted order to the customer's account; resolves true when
+     the order is in public.orders, so Submit can then open the bot. */
   function setSaveStatus(kind, text) {
     if (!orderSaveStatusEl) return;
     orderSaveStatusEl.className = 'save-status ' + kind;
     orderSaveStatusEl.textContent = text;
   }
   function saveOrderOnce() {
-    if (orderSaved || !currentUser() || !order.orderNo || !order.product) return;
+    if (orderSaved) return Promise.resolve(true);
+    if (!currentUser() || !order.orderNo || !order.product) return Promise.resolve(false);
     orderSaved = true;
     setSaveStatus('wait', 'অর্ডার আপনার অ্যাকাউন্টে সেভ করা হচ্ছে…');
-    sbRestAuthed('/rest/v1/orders', {
+    return sbRestAuthed('/rest/v1/orders', {
       method: 'POST',
       prefer: 'return=representation',
       body: {
@@ -2351,14 +2405,16 @@
       }
     }).then(function (r) {
       if (r.status === 201 || r.status === 200 || r.status === 409) {
-        setSaveStatus('ok', '✓ অর্ডার আপনার অ্যাকাউন্টে সেভ হয়েছে — উপরে “আমার অর্ডার”-এ দেখতে পাবেন।');
-      } else {
-        orderSaved = false;
-        setSaveStatus('warn', '⚠️ অর্ডারটি অ্যাকাউন্টে সেভ করা যায়নি — তবে Telegram-এ পাঠালে অর্ডার ঠিকই আমাদের কাছে পৌঁছাবে, চিন্তা নেই।');
+        setSaveStatus('ok', '✓ অর্ডার আপনার অ্যাকাউন্টে সেভ হয়েছে — “আমার অর্ডার”-এ দেখতে পাবেন।');
+        return true;
       }
+      orderSaved = false;
+      setSaveStatus('warn', '⚠️ অর্ডারটি সেভ করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার সাবমিট করুন।');
+      return false;
     }, function () {
       orderSaved = false;
-      setSaveStatus('warn', '⚠️ অর্ডারটি অ্যাকাউন্টে সেভ করা যায়নি (নেটওয়ার্ক সমস্যা) — তবে Telegram-এ পাঠালে অর্ডার ঠিকই আমাদের কাছে পৌঁছাবে, চিন্তা নেই।');
+      setSaveStatus('warn', '⚠️ অর্ডারটি সেভ করা যায়নি (নেটওয়ার্ক সমস্যা)। ইন্টারনেট সংযোগ দেখে আবার সাবমিট করুন।');
+      return false;
     });
   }
 
@@ -2379,9 +2435,10 @@
       return String(iso || '').slice(0, 16).replace('T', ' ');
     }
   }
-  function openOrders() {
+  function openOrders(highlightOrderNo) {
+    if (typeof highlightOrderNo !== 'string') highlightOrderNo = '';
     if (!currentUser()) {
-      openAuth('login', 'আপনার অর্ডার দেখতে আগে লগইন করুন।', openOrders);
+      openAuth('login', 'আপনার অর্ডার দেখতে আগে লগইন করুন।', function () { openOrders(highlightOrderNo); });
       return;
     }
     homeView.hidden = true;
@@ -2416,11 +2473,20 @@
         box.appendChild(empty);
         return;
       }
+      var rows = r.data.slice();
+      if (highlightOrderNo) {
+        rows.sort(function (a, b) {
+          return (b.order_number === highlightOrderNo ? 1 : 0) -
+                 (a.order_number === highlightOrderNo ? 1 : 0);
+        });
+      }
       var list = el('div', 'orders-list');
-      r.data.forEach(function (o) {
-        var card = el('article', 'order-card');
+      rows.forEach(function (o) {
+        var isNew = !!highlightOrderNo && o.order_number === highlightOrderNo;
+        var card = el('article', 'order-card' + (isNew ? ' just-added' : ''));
         var top = el('div', 'order-card-top');
         top.appendChild(el('span', 'oc-no', o.order_number || ''));
+        if (isNew) top.appendChild(el('span', 'new-order-tag', 'নতুন অর্ডার'));
         var st = STATUS_BN[o.status] ? o.status : 'pending';
         top.appendChild(el('span', 'status-pill ' + st, STATUS_BN[st]));
         card.appendChild(top);
