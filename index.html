@@ -1459,6 +1459,23 @@
     .spin-seg-row .spin-seg-label-field { grid-column:1 / -1; }
     .spin-seg-del { width:100%; }
   }
+  /* Admin: payment settings (number + Send Money/Payment/Cash Out + on/off) */
+  .pay-admin-row { margin-top:12px; padding:14px; border-radius:13px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.11); }
+  .pay-admin-row.is-off { opacity:.72; }
+  .pay-admin-head { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; }
+  .pay-admin-name { display:flex; align-items:center; gap:10px; flex:1 1 140px; min-width:0; font-size:17px; font-weight:900; }
+  .pay-admin-dot { width:36px; height:36px; flex:0 0 auto; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:900; }
+  .pay-admin-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; margin-top:12px; }
+  .pay-admin-preview { margin:11px 0 0; padding:10px 12px; border-radius:10px; background:rgba(46,230,168,.08); border:1px dashed rgba(46,230,168,.5); color:#a7f3cf; font-size:13.5px; line-height:1.6; font-weight:700; overflow-wrap:anywhere; }
+  .pay-admin-row.is-off .pay-admin-preview { background:rgba(230,46,27,.08); border-color:rgba(255,90,60,.5); color:#ffb3a6; }
+  .pay-admin-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .pay-admin-actions .pkg-toggle-btn { height:auto; min-height:50px; }
+  body.light .pay-admin-row { background:#fff; border-color:#e3ddf5; }
+  body.light .pay-admin-preview { color:#0d7a43; }
+  body.light .pay-admin-row.is-off .pay-admin-preview { color:#a52a17; }
+  @media (max-width: 620px) { .pay-admin-grid { grid-template-columns:1fr; } }
+  .pay-number { overflow-wrap:anywhere; max-width:100%; }
+  @media (max-width: 559px) { .admin-tabs button:last-child { grid-column:1 / -1; } }
   .review-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
   .review-card { padding:20px; border-radius:16px; background:var(--x-card); border:1px solid var(--x-line); font-family:"Hind Siliguri","Inter",sans-serif; }
   .review-stars { color:#ffb400; font-size:19px; letter-spacing:2px; }
@@ -1570,7 +1587,7 @@
   @media (min-width: 1025px) {
     .header-inner { flex-wrap: nowrap; }
     .main-nav { display: flex; flex-wrap: nowrap; }
-    .admin-tabs { grid-template-columns: repeat(7, 1fr); }
+    .admin-tabs { grid-template-columns: repeat(5, 1fr); }
     .admin-tabs button { font-size: 13.5px; padding: 8px 4px; }
   }
   @media (min-width: 1025px) and (max-width: 1240px) {
@@ -2587,17 +2604,17 @@
     </section>
 
     <div class="pay-strip" aria-label="Payment methods">
-      <span class="pay-chip"><i style="background:#e2136e"></i>bKash</span>
-      <span class="pay-chip"><i style="background:#f6921e"></i>Nagad</span>
-      <span class="pay-chip"><i style="background:#8c3494"></i>Rocket</span>
-      <span class="pay-chip"><i style="background:#0057b8"></i>Upay</span>
-      <span class="pay-chip"><i style="background:#f0b90b"></i>Binance</span>
+      <span class="pay-chip" data-pay-chip="bKash"><i style="background:#e2136e"></i>bKash</span>
+      <span class="pay-chip" data-pay-chip="Nagad"><i style="background:#f6921e"></i>Nagad</span>
+      <span class="pay-chip" data-pay-chip="Rocket"><i style="background:#8c3494"></i>Rocket</span>
+      <span class="pay-chip" data-pay-chip="Upay"><i style="background:#0057b8"></i>Upay</span>
+      <span class="pay-chip" data-pay-chip="Binance"><i style="background:#f0b90b"></i>Binance</span>
       <span class="pay-chip"><i style="background:#22c55e"></i>Fast Delivery</span>
     </div>
     <div class="trust-strip" aria-label="Trust badges">
       <div class="trust-badge"><span class="tb-ic" aria-hidden="true">🛡️</span><span><strong data-bn="১০০% নিরাপদ" data-en="100% Safe">১০০% নিরাপদ</strong><span data-bn="UID Verify করে ডেলিভারি" data-en="UID-verified delivery">UID Verify করে ডেলিভারি</span></span></div>
       <div class="trust-badge"><span class="tb-ic" aria-hidden="true">⚡</span><span><strong data-bn="দ্রুত ডেলিভারি" data-en="Fast Delivery">দ্রুত ডেলিভারি</strong><span data-bn="পেমেন্ট কনফার্মের পর যত দ্রুত সম্ভব" data-en="As fast as possible after payment">পেমেন্ট কনফার্মের পর যত দ্রুত সম্ভব</span></span></div>
-      <div class="trust-badge"><span class="tb-ic" aria-hidden="true">💳</span><span><strong data-bn="সহজ পেমেন্ট" data-en="Easy Payment">সহজ পেমেন্ট</strong><span>bKash • Nagad • Rocket • Upay</span></span></div>
+      <div class="trust-badge"><span class="tb-ic" aria-hidden="true">💳</span><span><strong data-bn="সহজ পেমেন্ট" data-en="Easy Payment">সহজ পেমেন্ট</strong><span id="trustPayMethods">bKash • Nagad • Rocket • Upay</span></span></div>
       <div class="trust-badge"><span class="tb-ic" aria-hidden="true">🎧</span><span><strong data-bn="লাইভ সাপোর্ট" data-en="Live Support">লাইভ সাপোর্ট</strong><span data-bn="প্রতিদিন সকাল ১১টা – রাত ১০টা" data-en="Every day 11 AM – 10 PM">প্রতিদিন সকাল ১১টা – রাত ১০টা</span></span></div>
     </div>
     <div class="countdown-bar" aria-label="Offer countdown">
@@ -2619,11 +2636,11 @@
       <div class="why-grid">
         <div class="why-card" style="--why-accent:#ff8a00;--why-soft:rgba(255,138,0,.14)">
           <span class="why-ic" style="background:linear-gradient(135deg,#ff8a00,#e62e1b)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span>
-          <div><h3>দ্রুত ডেলিভারি<small>Fast Delivery</small></h3><p>কয়েক ট্যাপে অর্ডার করুন, 01859588571 নম্বরে Send Money করে TrxID দিন — পেমেন্ট কনফার্ম হলেই যত দ্রুত সম্ভব টপ-আপ আপনার অ্যাকাউন্টে পৌঁছে যাবে।</p><span class="why-chip">⚡ UID-তে সরাসরি ডেলিভারি</span></div>
+          <div><h3>দ্রুত ডেলিভারি<small>Fast Delivery</small></h3><p id="whyFastPay">কয়েক ট্যাপে অর্ডার করুন, 01859588571 নম্বরে Send Money করে TrxID দিন — পেমেন্ট কনফার্ম হলেই যত দ্রুত সম্ভব টপ-আপ আপনার অ্যাকাউন্টে পৌঁছে যাবে।</p><span class="why-chip">⚡ UID-তে সরাসরি ডেলিভারি</span></div>
         </div>
         <div class="why-card" style="--why-accent:#22c55e;--why-soft:rgba(34,197,94,.13)">
           <span class="why-ic" style="background:linear-gradient(135deg,#22c55e,#0e9f6e)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19"/></svg></span>
-          <div><h3>সহজ পেমেন্ট<small>Convenient Payments</small></h3><p>বাংলাদেশের জনপ্রিয় সব মাধ্যমেই পেমেন্ট করা যায় — মোবাইল ব্যাংকিং থেকে Binance পর্যন্ত, যেটা আপনার সুবিধা।</p><span class="why-chip">bKash • Nagad • Rocket • Upay • Binance</span></div>
+          <div><h3>সহজ পেমেন্ট<small>Convenient Payments</small></h3><p id="whyEasyPay">বাংলাদেশের জনপ্রিয় সব মাধ্যমেই পেমেন্ট করা যায় — মোবাইল ব্যাংকিং থেকে Binance পর্যন্ত, যেটা আপনার সুবিধা।</p><span class="why-chip" id="whyPayChip">bKash • Nagad • Rocket • Upay • Binance</span></div>
         </div>
         <div class="why-card" style="--why-accent:#f04f86;--why-soft:rgba(240,79,134,.13)">
           <span class="why-ic" style="background:linear-gradient(135deg,#f04f86,#c2185b)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.8" fill="currentColor" stroke="none"/></svg></span>
@@ -2674,12 +2691,12 @@
       <p data-bn="অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — যেকোনো প্রশ্নে ক্লিক করলেই উত্তর খুলবে।" data-en="Answers to the most common questions about ordering, payment, delivery and refunds — tap any question to open its answer.">অর্ডার, পেমেন্ট, ডেলিভারি ও রিফান্ড নিয়ে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নের উত্তর — যেকোনো প্রশ্নে ক্লিক করলেই উত্তর খুলবে।</p>
     </div>
       <div class="faq-list">
-        <details class="faq-item" open><summary data-bn="কীভাবে ডায়মন্ড টপ-আপ করব?" data-en="How do I top up diamonds?">কীভাবে ডায়মন্ড টপ-আপ করব?</summary><div class="faq-a" data-bn="পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে অর্ডার সেভ হয়ে সাইটেই সফল বার্তা দেখাবে — Telegram-এ অটো যাবে না। চাইলে অর্ডারের বিবরণ কপি করে নিজে Telegram Bot খুলে Paste করে Send করতে পারবেন।" data-en="Pick an option → enter UID and Verify Name → add your mobile → select a package → Send Money to 01859588571 via bKash/Nagad/Rocket/Upay → enter TrxID and press Buy Now. Submitting saves the order and shows success on this site — it does not auto-open Telegram. If you like, copy the order details and paste them into the Telegram bot chat yourself.">পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে অর্ডার সেভ হয়ে সাইটেই সফল বার্তা দেখাবে — Telegram-এ অটো যাবে না। চাইলে অর্ডারের বিবরণ কপি করে নিজে Telegram Bot খুলে Paste করে Send করতে পারবেন।</div></details>
-        <details class="faq-item"><summary data-bn="পেমেন্ট কোন নম্বরে পাঠাবো?" data-en="Which number do I pay to?">পেমেন্ট কোন নম্বরে পাঠাবো?</summary><div class="faq-a" data-bn="bKash, Nagad, Rocket, Upay — সব পেমেন্টের নম্বর একটাই: 01859588571 (Send Money)। এই নম্বর ছাড়া অন্য কোথাও টাকা পাঠাবেন না। Binance-এ পেমেন্ট করতে চাইলে Telegram-এ (@bd21hasan1) মেসেজ দিন।" data-en="One number for bKash, Nagad, Rocket and Upay: 01859588571 (Send Money). Never send money anywhere else. For Binance payment, message us on Telegram (@bd21hasan1).">bKash, Nagad, Rocket, Upay — সব পেমেন্টের নম্বর একটাই: <strong>01859588571</strong> (Send Money)। এই নম্বর ছাড়া অন্য কোথাও টাকা পাঠাবেন না। Binance-এ পেমেন্ট করতে চাইলে Telegram-এ (@bd21hasan1) মেসেজ দিন।</div></details>
+        <details class="faq-item" open><summary data-bn="কীভাবে ডায়মন্ড টপ-আপ করব?" data-en="How do I top up diamonds?">কীভাবে ডায়মন্ড টপ-আপ করব?</summary><div class="faq-a" id="faqHowToA" data-bn="পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে অর্ডার সেভ হয়ে সাইটেই সফল বার্তা দেখাবে — Telegram-এ অটো যাবে না। চাইলে অর্ডারের বিবরণ কপি করে নিজে Telegram Bot খুলে Paste করে Send করতে পারবেন।" data-en="Pick an option → enter UID and Verify Name → add your mobile → select a package → Send Money to 01859588571 via bKash/Nagad/Rocket/Upay → enter TrxID and press Buy Now. Submitting saves the order and shows success on this site — it does not auto-open Telegram. If you like, copy the order details and paste them into the Telegram bot chat yourself.">পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → 01859588571 নম্বরে bKash/Nagad/Rocket/Upay-তে Send Money করুন → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে অর্ডার সেভ হয়ে সাইটেই সফল বার্তা দেখাবে — Telegram-এ অটো যাবে না। চাইলে অর্ডারের বিবরণ কপি করে নিজে Telegram Bot খুলে Paste করে Send করতে পারবেন।</div></details>
+        <details class="faq-item"><summary data-bn="পেমেন্ট কোন নম্বরে পাঠাবো?" data-en="Which number do I pay to?">পেমেন্ট কোন নম্বরে পাঠাবো?</summary><div class="faq-a" id="faqPayNumberA" data-bn="bKash, Nagad, Rocket, Upay — সব পেমেন্টের নম্বর একটাই: 01859588571 (Send Money)। এই নম্বর ছাড়া অন্য কোথাও টাকা পাঠাবেন না। Binance-এ পেমেন্ট করতে চাইলে Telegram-এ (@bd21hasan1) মেসেজ দিন।" data-en="One number for bKash, Nagad, Rocket and Upay: 01859588571 (Send Money). Never send money anywhere else. For Binance payment, message us on Telegram (@bd21hasan1).">bKash, Nagad, Rocket, Upay — সব পেমেন্টের নম্বর একটাই: <strong>01859588571</strong> (Send Money)। এই নম্বর ছাড়া অন্য কোথাও টাকা পাঠাবেন না। Binance-এ পেমেন্ট করতে চাইলে Telegram-এ (@bd21hasan1) মেসেজ দিন।</div></details>
         <details class="faq-item"><summary data-bn="ডেলিভারি পেতে কতক্ষণ লাগে?" data-en="How long does delivery take?">ডেলিভারি পেতে কতক্ষণ লাগে?</summary><div class="faq-a" data-bn="পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি দেওয়া হয়। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা; এই সময়ের বাইরে অর্ডার করলে সাপোর্ট শুরু হলেই প্রসেস করা হয়। অর্ডারের স্ট্যাটাস “আমার অর্ডার” বা অর্ডার ট্র্যাকিং থেকে দেখতে পাবেন।" data-en="Delivery is made to your UID as fast as possible after payment verification. Support hours are 11 AM – 10 PM daily; orders outside this time are processed when support opens. Track status in My Orders or Order Tracking.">পেমেন্ট যাচাইয়ের পর যত দ্রুত সম্ভব UID-তে ডেলিভারি দেওয়া হয়। সাপোর্ট সময় প্রতিদিন সকাল ১১টা – রাত ১০টা; এই সময়ের বাইরে অর্ডার করলে সাপোর্ট শুরু হলেই প্রসেস করা হয়। অর্ডারের স্ট্যাটাস “আমার অর্ডার” বা অর্ডার ট্র্যাকিং থেকে দেখতে পাবেন।</div></details>
         <details class="faq-item"><summary data-bn="ভুল UID দিলে কী হবে?" data-en="What if I enter a wrong UID?">ভুল UID দিলে কী হবে?</summary><div class="faq-a" data-bn="অর্ডারের আগে অবশ্যই Verify Name চেপে প্লেয়ারের নাম মিলিয়ে নিন। ভুল UID-তে ডেলিভারি হয়ে গেলে তা ফেরত আনা বা রিফান্ড দেওয়া সম্ভব নয় — তাই UID দুবার যাচাই করুন।" data-en="Always press Verify Name and match the player name before ordering. Delivery to a wrong UID cannot be reversed or refunded — please double-check your UID.">অর্ডারের আগে অবশ্যই Verify Name চেপে প্লেয়ারের নাম মিলিয়ে নিন। ভুল UID-তে ডেলিভারি হয়ে গেলে তা ফেরত আনা বা রিফান্ড দেওয়া সম্ভব নয় — তাই UID দুবার যাচাই করুন।</div></details>
-        <details class="faq-item"><summary data-bn="কুপন কোড ও Wallet কীভাবে ব্যবহার করব?" data-en="How do coupons and wallet work?">কুপন কোড ও Wallet কীভাবে ব্যবহার করব?</summary><div class="faq-a" data-bn="অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ টাকা Add করতে উপরের মেনু (☰) থেকে Add Money-তে যান। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।" data-en="After selecting a package, enter the coupon code and press Apply — the discounted price is what you Send Money. If you have wallet balance, choose Wallet as payment and order without a TrxID.">অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ টাকা Add করতে উপরের মেনু (☰) থেকে <strong>Add Money</strong>-তে যান। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।</div></details>
-        <details class="faq-item"><summary data-bn="পেমেন্ট করেছি কিন্তু ডেলিভারি পাইনি — কী করব?" data-en="I paid but did not receive delivery — what now?">পেমেন্ট করেছি কিন্তু ডেলিভারি পাইনি — কী করব?</summary><div class="faq-a" data-bn="প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Telegram (@bd21hasan1) বা WhatsApp-এ মেসেজ দিন — সকাল ১১টা থেকে রাত ১০টার মধ্যে দ্রুত সমাধান করা হবে। 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।" data-en="First check Order Tracking. Then message Telegram (@bd21hasan1) or WhatsApp with your order number and TrxID — resolved quickly between 11 AM and 10 PM. Never send money to any number other than 01859588571.">প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Telegram (@bd21hasan1) বা WhatsApp-এ মেসেজ দিন — সকাল ১১টা থেকে রাত ১০টার মধ্যে দ্রুত সমাধান করা হবে। 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।</div></details>
+        <details class="faq-item"><summary data-bn="কুপন কোড ও Wallet কীভাবে ব্যবহার করব?" data-en="How do coupons and wallet work?">কুপন কোড ও Wallet কীভাবে ব্যবহার করব?</summary><div class="faq-a" id="faqCouponA" data-bn="অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ টাকা Add করতে উপরের মেনু (☰) থেকে Add Money-তে যান। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।" data-en="After selecting a package, enter the coupon code and press Apply — the discounted price is what you Send Money. If you have wallet balance, choose Wallet as payment and order without a TrxID.">অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই Send Money করবেন। Wallet-এ টাকা Add করতে উপরের মেনু (☰) থেকে <strong>Add Money</strong>-তে যান। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।</div></details>
+        <details class="faq-item"><summary data-bn="পেমেন্ট করেছি কিন্তু ডেলিভারি পাইনি — কী করব?" data-en="I paid but did not receive delivery — what now?">পেমেন্ট করেছি কিন্তু ডেলিভারি পাইনি — কী করব?</summary><div class="faq-a" id="faqPaidA" data-bn="প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Telegram (@bd21hasan1) বা WhatsApp-এ মেসেজ দিন — সকাল ১১টা থেকে রাত ১০টার মধ্যে দ্রুত সমাধান করা হবে। 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।" data-en="First check Order Tracking. Then message Telegram (@bd21hasan1) or WhatsApp with your order number and TrxID — resolved quickly between 11 AM and 10 PM. Never send money to any number other than 01859588571.">প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Telegram (@bd21hasan1) বা WhatsApp-এ মেসেজ দিন — সকাল ১১টা থেকে রাত ১০টার মধ্যে দ্রুত সমাধান করা হবে। 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।</div></details>
         <details class="faq-item"><summary data-bn="অর্ডারের অবস্থা কিভাবে দেখবো?" data-en="How do I check my order status?">অর্ডারের অবস্থা কিভাবে দেখবো?</summary><div class="faq-a" data-bn="লগইন থাকলে উপরের মেনু (☰) থেকে “আমার অর্ডার” দেখবেন। লগইন ছাড়া হোমপেজের “অর্ডার ট্র্যাক করুন” অংশে অর্ডার নম্বর ও অর্ডারের মোবাইল নম্বর দিলেই অবস্থা দেখতে পাবেন।" data-en="If logged in, open My Orders from the top menu (☰). Without login, use Track Your Order on the homepage with your order number and mobile number.">লগইন থাকলে উপরের মেনু (☰) থেকে “আমার অর্ডার” দেখবেন। লগইন ছাড়া হোমপেজের “অর্ডার ট্র্যাক করুন” অংশে অর্ডার নম্বর ও অর্ডারের মোবাইল নম্বর দিলেই অবস্থা দেখতে পাবেন।</div></details>
         <details class="faq-item"><summary data-bn="সমস্যা হলে কোথায় মেসেজ দিবো?" data-en="Where do I message if there is a problem?">সমস্যা হলে কোথায় মেসেজ দিবো?</summary><div class="faq-a" data-bn="Telegram: @bd21hasan1 অথবা WhatsApp-এ মেসেজ দিন (পেজের নিচে ডানদিকে Live Support বাটন আছে)। অর্ডার নম্বর ও TrxID জানালে দ্রুত সমাধান পাবেন। UID অপশনে কখনোই আপনার গেমের পাসওয়ার্ড চাওয়া হবে না — শুধু “ID + Password” লেখা অপশনেই ডেলিভারির জন্য Password লাগবে। OTP কাউকে দিবেন না।" data-en="Message Telegram @bd21hasan1 or WhatsApp (Live Support button at the bottom right). Share your order number and TrxID for a fast fix. We never ask for your game password on UID options — only ID + Password options need it for delivery. Never share your OTP.">Telegram: @bd21hasan1 অথবা WhatsApp-এ মেসেজ দিন (পেজের নিচে ডানদিকে Live Support বাটন আছে)। অর্ডার নম্বর ও TrxID জানালে দ্রুত সমাধান পাবেন। UID অপশনে কখনোই আপনার গেমের পাসওয়ার্ড চাওয়া হবে না — শুধু “ID + Password” লেখা অপশনেই ডেলিভারির জন্য Password লাগবে। OTP কাউকে দিবেন না।</div></details>
         <details class="faq-item"><summary data-bn="রিফান্ড পাওয়া যাবে কি?" data-en="Can I get a refund?">রিফান্ড পাওয়া যাবে কি?</summary><div class="faq-a" data-bn="আমাদের ভুলে ডেলিভারি না হলে বা প্যাকেজ স্টকে না থাকলে টাকা ফেরত দেওয়া হয়। ডেলিভারি সম্পন্ন হওয়ার পর বা ভুল UID-র ক্ষেত্রে রিফান্ড প্রযোজ্য নয়। বিস্তারিত ফুটারের Return and Refund Policy-তে আছে।" data-en="If delivery fails due to our mistake or stock, you get a refund. Completed deliveries and wrong-UID orders are not refundable. See Return and Refund Policy in the footer.">আমাদের ভুলে ডেলিভারি না হলে বা প্যাকেজ স্টকে না থাকলে টাকা ফেরত দেওয়া হয়। ডেলিভারি সম্পন্ন হওয়ার পর বা ভুল UID-র ক্ষেত্রে রিফান্ড প্রযোজ্য নয়। বিস্তারিত ফুটারের Return and Refund Policy-তে আছে।</div></details>
@@ -2703,13 +2720,13 @@
       <h3 data-bn="আমার Wallet ব্যালান্স" data-en="My Wallet Balance">আমার Wallet ব্যালান্স</h3>
       <div class="wallet-balance"><span style="font-size:34px" aria-hidden="true">👛</span><span><span class="wb-num" id="walletBalance">৳0</span><br><span class="wb-label" id="walletBalanceLabel" data-bn="লগইন করলে ব্যালান্স দেখাবে" data-en="Log in to see your balance">লগইন করলে ব্যালান্স দেখাবে</span></span></div>
       <ol class="am-steps">
-        <li><b>1</b><span data-bn="নিচের নম্বরে bKash / Nagad / Rocket / Upay দিয়ে Send Money করুন।" data-en="Send Money to the number below via bKash / Nagad / Rocket / Upay.">নিচের নম্বরে bKash / Nagad / Rocket / Upay দিয়ে Send Money করুন।</span></li>
+        <li><b>1</b><span id="amStep1" data-bn="নিচের নম্বরে bKash / Nagad / Rocket / Upay দিয়ে Send Money করুন।" data-en="Send Money to the number below via bKash / Nagad / Rocket / Upay.">নিচের নম্বরে bKash / Nagad / Rocket / Upay দিয়ে Send Money করুন।</span></li>
         <li><b>2</b><span data-bn="পরিমাণ, পেমেন্ট মাধ্যম, মোবাইল নম্বর আর TrxID দিয়ে অনুরোধ পাঠান।" data-en="Enter the amount, payment method, mobile number and TrxID, then send the request.">পরিমাণ, পেমেন্ট মাধ্যম, মোবাইল নম্বর আর TrxID দিয়ে অনুরোধ পাঠান।</span></li>
         <li><b>3</b><span data-bn="Admin যাচাই করে Completed করলেই টাকা Wallet ব্যালান্সে যোগ হবে।" data-en="Once Admin verifies and completes it, the money is added to your wallet balance.">Admin যাচাই করে Completed করলেই টাকা Wallet ব্যালান্সে যোগ হবে।</span></li>
       </ol>
       <div class="am-paynum">
-        <span class="am-paynum-label" data-bn="Send Money নম্বর (bKash / Nagad / Rocket / Upay — সব একই নম্বর)" data-en="Send Money number (bKash / Nagad / Rocket / Upay — same number)">Send Money নম্বর (bKash / Nagad / Rocket / Upay — সব একই নম্বর)</span>
-        <span class="am-paynum-num">01859588571</span>
+        <span class="am-paynum-label" id="amPayLabel" data-bn="Send Money নম্বর (bKash / Nagad / Rocket / Upay — সব একই নম্বর)" data-en="Send Money number (bKash / Nagad / Rocket / Upay — same number)">Send Money নম্বর (bKash / Nagad / Rocket / Upay — সব একই নম্বর)</span>
+        <span class="am-paynum-num" id="amPayNum">01859588571</span>
         <button type="button" id="walletCopyNum" data-bn="📋 নম্বর কপি" data-en="📋 Copy Number">📋 নম্বর কপি</button>
       </div>
       <form id="walletForm" novalidate>
@@ -3011,6 +3028,7 @@
     <div class="admin-tabs" role="tablist" aria-label="Admin অপশন">
       <button type="button" role="tab" id="adminTabOrders" aria-selected="true">📦 সব অর্ডার</button>
       <button type="button" role="tab" id="adminTabPackages" aria-selected="false">💎 প্যাকেজ ও দাম</button>
+      <button type="button" role="tab" id="adminTabPayment" aria-selected="false">💳 পেমেন্ট সেটিংস</button>
       <button type="button" role="tab" id="adminTabNotice" aria-selected="false">📢 NOTICE</button>
       <button type="button" role="tab" id="adminTabCoupons" aria-selected="false">🎟️ কুপন কোড</button>
       <button type="button" role="tab" id="adminTabSpin" aria-selected="false">🎡 Spin</button>
@@ -3101,6 +3119,19 @@
         <button class="admin-refresh" id="adminPkgRefreshBtn" type="button">↻ রিফ্রেশ</button>
       </div>
       <div id="adminPackagesContent"></div>
+    </div>
+
+    <div id="adminPaymentPanel" hidden>
+      <p class="admin-msg" id="adminPaymentMsg" role="status" aria-live="polite"></p>
+      <form class="pkg-admin-card" id="paymentAdminForm" novalidate>
+        <h2>💳 পেমেন্ট নম্বর ও ধরন সেট করুন</h2>
+        <p>প্রতিটা পেমেন্ট মাধ্যমের জন্য আলাদা করে <strong>নম্বর</strong> বসান, আর কাস্টমার সেই নম্বরে কীভাবে টাকা পাঠাবে তা বেছে দিন — <strong>Send Money</strong> (পার্সোনাল নম্বর), <strong>Payment</strong> (মার্চেন্ট নম্বর) নাকি <strong>Cash Out</strong> (এজেন্ট নম্বর)। কোনো মাধ্যম ব্যবহার না করলে সেটা <strong>বন্ধ</strong> করে দিন — কাস্টমার পেমেন্টের জায়গায় সেটা আর দেখতে পাবে না। “সেভ করুন” চাপলেই অর্ডার পেজ, Add Money, অর্ডারের বিবরণ, FAQ আর Payment Guide — সব জায়গায় নতুন নম্বর ও ধরনই দেখাবে। Wallet ব্যালান্স সবসময় চালু থাকে।</p>
+        <div id="adminPayList"></div>
+        <div class="pay-admin-actions">
+          <button class="pkg-add-btn" type="submit" id="savePaymentBtn">💾 পেমেন্ট সেটিংস সেভ করুন</button>
+          <button class="pkg-toggle-btn" type="button" id="resetPaymentBtn">↺ আগের ডিফল্ট (01859588571, Send Money) ফিরিয়ে আনুন</button>
+        </div>
+      </form>
     </div>
 
     <div id="adminNoticePanel" hidden>
@@ -3212,7 +3243,7 @@
       </span>
       BD21 Hasan — FF ID Checker
     </div>
-    <p class="footer-about">BD21 Hasan — Free Fire Diamond Top Up in Bangladesh. Diamond packages, Weekly/Monthly Membership, Level Up Pass, Like &amp; Airdrop, paid with bKash, Nagad, Rocket or Upay to 01859588571, with fast delivery to your UID.</p>
+    <p class="footer-about" id="footerPayAbout">BD21 Hasan — Free Fire Diamond Top Up in Bangladesh. Diamond packages, Weekly/Monthly Membership, Level Up Pass, Like &amp; Airdrop, paid with bKash, Nagad, Rocket or Upay to 01859588571, with fast delivery to your UID.</p>
 
     <div class="footer-cols">
       <div class="footer-col stay">
@@ -3268,7 +3299,7 @@
     <div class="body">
       <p><strong>সাপোর্ট সময়:</strong> প্রতিদিন সকাল ১১টা – রাত ১০টা</p>
       <p>অর্ডার বা পেমেন্ট নিয়ে যেকোনো সমস্যা হলে Telegram অথবা WhatsApp-এ মেসেজ দিন।</p>
-      <p><strong>পেমেন্ট নম্বর (bKash/Nagad/Rocket/Upay):</strong> 01859588571 — Send Money করে TrxID অর্ডারের সাথে দিন।</p>
+      <p><strong id="supportPayLabel">পেমেন্ট নম্বর (bKash/Nagad/Rocket/Upay):</strong> <span id="supportPayText">01859588571 — Send Money করে TrxID অর্ডারের সাথে দিন।</span></p>
       <div class="support-links">
         <a href="https://t.me/bd21hasan1" target="_blank" rel="noopener" style="background:#229ed9">Telegram — @bd21hasan1</a>
         <a href="https://wa.me/AbuHasan.ce?s=t" target="_blank" rel="noopener" style="background:#1faa55">WhatsApp — Abu Hasan</a>
@@ -3828,6 +3859,475 @@
   ];
   var PAY_NUMBER = '01859588571';
   var order = { product: null, pack: null, payment: 'bKash', uid: '', playerName: '', mobile: '', trx: '', orderNo: '', coupon: null, discount: 0, purchaseType: 'uid', accountId: '', password: '' };
+  /* ---------- Payment settings (Admin-managed) ----------
+     Supabase site_settings key='payment_config', same mechanism as
+     NOTICE / Spin: { methods: { bKash: {enabled, number, type}, ... } }
+     where type is 'Send Money' | 'Payment' | 'Cash Out'. Admin
+     (owner only) sets each method's number, type and on/off in the
+     "💳 পেমেন্ট সেটিংস" tab; the site loads it on start and uses it
+     in the order payment step, Add Money, order summary / copy text,
+     FAQ and Payment Guide. No config saved (or the fetch fails with
+     nothing cached) -> exactly the old behaviour: 01859588571,
+     Send Money, every method on. Wallet is always on. */
+  var PAY_MOBILE_NAMES = ['bKash', 'Nagad', 'Rocket', 'Upay'];
+  var PAY_SETTING_NAMES = PAY_MOBILE_NAMES.concat(['Binance']);
+  var PAY_TYPES = ['Send Money', 'Payment', 'Cash Out'];
+  var DEFAULT_PAYMENT_CONFIG = { methods: {
+    bKash: { enabled: true, number: PAY_NUMBER, type: 'Send Money' },
+    Nagad: { enabled: true, number: PAY_NUMBER, type: 'Send Money' },
+    Rocket: { enabled: true, number: PAY_NUMBER, type: 'Send Money' },
+    Upay: { enabled: true, number: PAY_NUMBER, type: 'Send Money' },
+    Binance: { enabled: true, number: '', type: 'Payment' }
+  } };
+  var payGridEl = null, payNumEl = null, trxHintEl = null;
+  var pvDescEl = null, pvDescText = null, pvPayChipEl = null;
+  function clonePaymentConfig(cfg) { return JSON.parse(JSON.stringify(cfg)); }
+  function validPayNumber(name, number) {
+    if (name === 'Binance') return /^[A-Za-z0-9._@-]{3,90}$/.test(number);
+    if (/^01[3-9][0-9]{8}$/.test(number)) return true;
+    /* Rocket accounts are often the 11-digit mobile + a check digit. */
+    return name === 'Rocket' && /^01[3-9][0-9]{9}$/.test(number);
+  }
+  function normalizePayNumber(name, value) {
+    if (name === 'Binance') return String(value || '').trim();
+    return normalizeMobile(value);
+  }
+  function cleanPaymentConfig(raw) {
+    if (!raw || typeof raw !== 'object' || !raw.methods || typeof raw.methods !== 'object') return null;
+    var methods = {};
+    for (var i = 0; i < PAY_SETTING_NAMES.length; i++) {
+      var name = PAY_SETTING_NAMES[i];
+      var src = raw.methods[name];
+      if (!src || typeof src !== 'object') {
+        methods[name] = clonePaymentConfig(DEFAULT_PAYMENT_CONFIG.methods[name]);
+        continue;
+      }
+      var enabled = src.enabled !== false;
+      var type = PAY_TYPES.indexOf(src.type) !== -1 ? src.type : DEFAULT_PAYMENT_CONFIG.methods[name].type;
+      var number = normalizePayNumber(name, src.number);
+      if (name === 'Binance') {
+        if (number && !validPayNumber(name, number)) return null;
+      } else if (enabled ? !validPayNumber(name, number) : (number && !validPayNumber(name, number))) {
+        return null;
+      }
+      methods[name] = { enabled: enabled, number: number, type: type };
+    }
+    if (!PAY_MOBILE_NAMES.some(function (n) { return methods[n].enabled; })) return null;
+    return { methods: methods };
+  }
+  var paymentConfig = clonePaymentConfig(DEFAULT_PAYMENT_CONFIG);
+  try {
+    var cachedPay = cleanPaymentConfig(JSON.parse(lsGet('bd21_payment_config') || 'null'));
+    if (cachedPay) paymentConfig = cachedPay;
+  } catch (e) {}
+  function payCfg(name) { return paymentConfig.methods[name] || null; }
+  function enabledMobilePays() {
+    return PAY_MOBILE_NAMES.filter(function (n) { return payCfg(n).enabled; });
+  }
+  function enabledPayNames() {
+    var names = enabledMobilePays();
+    if (payCfg('Binance').enabled) names.push('Binance');
+    return names;
+  }
+  /* {number, type} when every enabled mobile method shares both
+     (the default), otherwise null. */
+  function payUniform() {
+    var names = enabledMobilePays();
+    if (!names.length) return null;
+    var first = payCfg(names[0]);
+    var same = names.every(function (n) {
+      return payCfg(n).number === first.number && payCfg(n).type === first.type;
+    });
+    return same ? { number: first.number, type: first.type } : null;
+  }
+  function payEnList(names, conj) {
+    if (names.length <= 1) return names.join('');
+    return names.slice(0, -1).join(', ') + ' ' + conj + ' ' + names[names.length - 1];
+  }
+  function payDetails(names) {
+    return names.map(function (n) { return n + ': ' + payCfg(n).number + ' (' + payCfg(n).type + ')'; }).join(', ');
+  }
+  function defaultPayMethod() {
+    var names = enabledMobilePays();
+    if (names.length) return names[0];
+    return payCfg('Binance').enabled ? 'Binance' : 'Wallet';
+  }
+  function payIsEn() { return typeof siteLang !== 'undefined' && siteLang === 'en'; }
+  function setPayBilingual(id, bn, en) {
+    var node = document.getElementById(id);
+    if (!node) return;
+    if (node.getAttribute('data-bn') === bn && node.getAttribute('data-en') === en) return;
+    node.setAttribute('data-bn', bn);
+    node.setAttribute('data-en', en);
+    node.textContent = payIsEn() ? en : bn;
+  }
+  function setPayText(id, text) {
+    var node = document.getElementById(id);
+    if (node && node.textContent !== text) node.textContent = text;
+  }
+  /* "018… নম্বরে (bKash/Nagad/…) Send Money করে" — or, when numbers
+     differ per method, point at the number shown at checkout. */
+  function payOrderClause() {
+    var u = payUniform();
+    if (u) return u.number + ' নম্বরে (' + enabledMobilePays().join('/') + ') ' + u.type + ' করে';
+    return 'পেমেন্ট মাধ্যম সিলেক্ট করে সেখানে দেখানো নম্বরে দেখানো ধরনে (Send Money/Payment/Cash Out) টাকা পাঠিয়ে';
+  }
+  function payTermsText() {
+    var u = payUniform();
+    return '• ১৮ বছরের নিচে কেউ অর্ডার করবেন না।\n• অর্ডারের আগে UID ও প্লেয়ারের নাম মিলিয়ে নিন — ভুল UID-তে ডেলিভারি হলে দায় ক্রেতার।\n• দাম যেকোনো সময় পরিবর্তন হতে পারে; সাইটে দেখানো প্যাকেজের দাম অনুযায়ী ' +
+      (u ? u.number + ' নম্বরে ' + u.type + ' করুন।'
+         : 'অর্ডার পেজে পেমেন্টের জায়গায় দেখানো নম্বরে দেখানো ধরনে (Send Money/Payment/Cash Out) টাকা পাঠান।') +
+      '\n• পেমেন্ট কনফার্ম হওয়ার পর ডেলিভারি শুরু হয়।';
+  }
+  function payGuideText() {
+    var u = payUniform(), names = enabledMobilePays(), bin = payCfg('Binance');
+    var step2 = u
+      ? (names.length > 1
+          ? 'সব পেমেন্টের একই নম্বর ' + u.number + ' — ' + names.join('/') + ' যেটাতেই হোক, এই নম্বরে প্যাকেজের দাম ' + u.type + ' করুন।'
+          : names[0] + ' নম্বর ' + u.number + ' — এই নম্বরে প্যাকেজের দাম ' + u.type + ' করুন।')
+      : 'মাধ্যম অনুযায়ী নম্বর ও ধরন আলাদা — ' + payDetails(names) + '। অর্ডার পেজে মাধ্যম সিলেক্ট করলে সেই মাধ্যমের নম্বরই দেখাবে; ঠিক সেই নম্বরে, অ্যাপে দেখানো ধরনটা (Send Money/Payment/Cash Out) বেছে টাকা পাঠান।';
+    if (bin.enabled && bin.number) step2 += ' Binance: ' + bin.number + ' (' + bin.type + ')।';
+    return '1. প্রথমে অ্যাকাউন্টে লগইন করুন (অ্যাকাউন্ট না থাকলে উপরে “রেজিস্টার” করে নিন)। তারপর UID, মোবাইল নম্বর ও প্যাকেজ সিলেক্ট করে পেমেন্ট মেথড বেছে নিন।\n2. ' + step2 +
+      '\n3. টাকা পাঠানোর পর SMS / অ্যাপে পাওয়া TrxID টা Step 5-এ বসিয়ে Buy Now চাপুন — অর্ডার নম্বর তৈরি হবে।\n4. অর্ডারের বিবরণ মিলিয়ে “সাবমিট করুন” বাটনে চাপ দিন — অর্ডার আপনার অ্যাকাউন্টের “আমার অর্ডার”-এ সেভ হবে এবং সাইটেই সফল বার্তা দেখাবে — Telegram-এ অটো যাবে না। চাইলে কপি বাটনে অর্ডারের বিবরণ কপি করে নিজে Telegram Bot খুলে Paste করে Send করতে পারবেন। ডেলিভারির অবস্থা “আমার অর্ডার”-এই দেখতে পাবেন।\n\nসতর্কতা: ' +
+      (u ? u.number : 'সাইটে পেমেন্টের জায়গায় দেখানো নম্বর') + ' ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।';
+  }
+  /* Homepage / FAQ / footer / support wording follows the setting.
+     With the default config every string below is byte-identical to
+     the static HTML, so nothing on the page changes. */
+  function applyPaymentStaticText() {
+    var names = enabledMobilePays(), u = payUniform(), bin = payCfg('Binance');
+    var slash = names.join('/');
+    document.querySelectorAll('[data-pay-chip]').forEach(function (chip) {
+      var cfg = payCfg(chip.getAttribute('data-pay-chip'));
+      chip.hidden = !(cfg && cfg.enabled);
+    });
+    setPayText('trustPayMethods', names.join(' • '));
+    setPayText('whyPayChip', enabledPayNames().join(' • '));
+    setPayText('whyFastPay', 'কয়েক ট্যাপে অর্ডার করুন, ' +
+      (u ? u.number + ' নম্বরে ' + u.type + ' করে' : 'পেমেন্টের জায়গায় দেখানো নম্বরে টাকা পাঠিয়ে') +
+      ' TrxID দিন — পেমেন্ট কনফার্ম হলেই যত দ্রুত সম্ভব টপ-আপ আপনার অ্যাকাউন্টে পৌঁছে যাবে।');
+    setPayText('whyEasyPay', bin.enabled
+      ? 'বাংলাদেশের জনপ্রিয় সব মাধ্যমেই পেমেন্ট করা যায় — মোবাইল ব্যাংকিং থেকে Binance পর্যন্ত, যেটা আপনার সুবিধা।'
+      : 'বাংলাদেশের জনপ্রিয় মোবাইল ব্যাংকিং মাধ্যমেই পেমেন্ট করা যায় — ' + names.join(', ') + ', যেটা আপনার সুবিধা।');
+    setPayBilingual('faqHowToA',
+      'পছন্দের অপশনে ক্লিক করুন → UID দিয়ে Verify Name করুন → মোবাইল নম্বর দিন → প্যাকেজ সিলেক্ট করুন → ' +
+        (u ? u.number + ' নম্বরে ' + slash + '-তে ' + u.type + ' করুন'
+           : 'পেমেন্ট মাধ্যম সিলেক্ট করে সেখানে দেখানো নম্বরে দেখানো ধরনে (Send Money/Payment/Cash Out) টাকা পাঠান') +
+        ' → TrxID দিয়ে Buy Now চাপুন। অর্ডার সাবমিট হলে অর্ডার সেভ হয়ে সাইটেই সফল বার্তা দেখাবে — Telegram-এ অটো যাবে না। চাইলে অর্ডারের বিবরণ কপি করে নিজে Telegram Bot খুলে Paste করে Send করতে পারবেন।',
+      'Pick an option → enter UID and Verify Name → add your mobile → select a package → ' +
+        (u ? u.type + ' to ' + u.number + ' via ' + slash
+           : 'select a payment method and pay to the number and type (Send Money/Payment/Cash Out) shown there') +
+        ' → enter TrxID and press Buy Now. Submitting saves the order and shows success on this site — it does not auto-open Telegram. If you like, copy the order details and paste them into the Telegram bot chat yourself.');
+    var binBn = !bin.enabled ? ''
+      : bin.number ? ' Binance: ' + bin.number + ' (' + bin.type + ')।'
+      : ' Binance-এ পেমেন্ট করতে চাইলে Telegram-এ (@bd21hasan1) মেসেজ দিন।';
+    var binEn = !bin.enabled ? ''
+      : bin.number ? ' Binance: ' + bin.number + ' (' + bin.type + ').'
+      : ' For Binance payment, message us on Telegram (@bd21hasan1).';
+    setPayBilingual('faqPayNumberA',
+      (u ? (names.length > 1
+              ? names.join(', ') + ' — সব পেমেন্টের নম্বর একটাই: ' + u.number + ' (' + u.type + ')।'
+              : names[0] + ' — পেমেন্টের নম্বর: ' + u.number + ' (' + u.type + ')।') +
+             ' এই নম্বর ছাড়া অন্য কোথাও টাকা পাঠাবেন না।'
+         : 'মাধ্যম অনুযায়ী নম্বর ও ধরন আলাদা — ' + payDetails(names) + '। অর্ডার পেজে মাধ্যম সিলেক্ট করলে সেই নম্বরটাই দেখাবে; এখানে দেওয়া নম্বর ছাড়া অন্য কোথাও টাকা পাঠাবেন না।') + binBn,
+      (u ? 'One number for ' + payEnList(names, 'and') + ': ' + u.number + ' (' + u.type + '). Never send money anywhere else.'
+         : 'The number and type differ by method — ' + payDetails(names) + '. The order page shows the right number for the method you pick; never send money anywhere else.') + binEn);
+    setPayBilingual('faqCouponA',
+      'অর্ডার পেজে প্যাকেজ সিলেক্ট করার পর কুপন বক্সে কোড বসিয়ে Apply করুন — ছাড় বাদ দিয়ে দাম দেখাবে, সেই পরিমাণই ' +
+        (u ? u.type + ' করবেন' : 'পেমেন্ট করবেন') +
+        '। Wallet-এ টাকা Add করতে উপরের মেনু (☰) থেকে Add Money-তে যান। Wallet-এ ব্যালান্স থাকলে পেমেন্ট মাধ্যমে Wallet সিলেক্ট করলেই TrxID ছাড়া অর্ডার হবে।',
+      'After selecting a package, enter the coupon code and press Apply — the discounted price is what you ' +
+        (u ? u.type : 'pay') +
+        '. If you have wallet balance, choose Wallet as payment and order without a TrxID.');
+    setPayBilingual('faqPaidA',
+      'প্রথমে অর্ডার ট্র্যাকিংয়ে স্ট্যাটাস দেখুন। তারপর অর্ডার নম্বর ও TrxID সহ Telegram (@bd21hasan1) বা WhatsApp-এ মেসেজ দিন — সকাল ১১টা থেকে রাত ১০টার মধ্যে দ্রুত সমাধান করা হবে। ' +
+        (u ? u.number : 'সাইটে পেমেন্টের জায়গায় দেখানো নম্বর') + ' ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।',
+      'First check Order Tracking. Then message Telegram (@bd21hasan1) or WhatsApp with your order number and TrxID — resolved quickly between 11 AM and 10 PM. Never send money to any number other than ' +
+        (u ? u.number : 'the one shown at checkout') + '.');
+    setPayText('footerPayAbout',
+      'BD21 Hasan — Free Fire Diamond Top Up in Bangladesh. Diamond packages, Weekly/Monthly Membership, Level Up Pass, Like & Airdrop, paid with ' +
+        payEnList(names, 'or') + (u ? ' to ' + u.number : ' (number shown at checkout)') +
+        ', with fast delivery to your UID.');
+    setPayText('supportPayLabel', 'পেমেন্ট নম্বর (' + slash + '):');
+    setPayText('supportPayText', u
+      ? u.number + ' — ' + u.type + ' করে TrxID অর্ডারের সাথে দিন।'
+      : payDetails(names) + ' — টাকা পাঠিয়ে TrxID অর্ডারের সাথে দিন।');
+  }
+  /* Add Money: only enabled mobile methods, and the number box always
+     shows the selected method's own number + type. */
+  function syncWalletMethodOptions() {
+    var sel = document.getElementById('walletMethod');
+    if (!sel) return;
+    var names = enabledMobilePays(), prev = sel.value;
+    var current = Array.prototype.map.call(sel.options, function (o) { return o.value; });
+    if (current.join('/') !== names.join('/')) {
+      sel.textContent = '';
+      names.forEach(function (n) { sel.appendChild(el('option', '', n)); });
+    }
+    sel.value = names.indexOf(prev) !== -1 ? prev : names[0];
+  }
+  function walletPayMethod() {
+    var sel = document.getElementById('walletMethod');
+    var name = sel ? sel.value : '';
+    return (payCfg(name) && payCfg(name).enabled) ? name : enabledMobilePays()[0];
+  }
+  function refreshAddMoneyPay() {
+    syncWalletMethodOptions();
+    var names = enabledMobilePays(), u = payUniform();
+    var method = walletPayMethod(), cfg = payCfg(method);
+    if (!cfg) return;
+    if (u && names.length > 1) {
+      setPayBilingual('amPayLabel',
+        u.type + ' নম্বর (' + names.join(' / ') + ' — সব একই নম্বর)',
+        u.type + ' number (' + names.join(' / ') + ' — same number)');
+    } else {
+      setPayBilingual('amPayLabel',
+        method + ' — ' + cfg.type + ' নম্বর' + (names.length > 1 ? ' (নিচে মাধ্যম বদলালে নম্বরও বদলে যাবে)' : ''),
+        method + ' — ' + cfg.type + ' number' + (names.length > 1 ? ' (changes with the method below)' : ''));
+    }
+    setPayText('amPayNum', cfg.number);
+    setPayBilingual('amStep1',
+      u ? 'নিচের নম্বরে ' + names.join(' / ') + ' দিয়ে ' + u.type + ' করুন।'
+        : 'নিচে পেমেন্ট মাধ্যম সিলেক্ট করুন, তারপর সেই মাধ্যমের দেখানো নম্বরে দেখানো ধরনে (Send Money/Payment/Cash Out) টাকা পাঠান।',
+      u ? u.type + ' to the number below via ' + names.join(' / ') + '.'
+        : 'Select a payment method below, then pay to that method\'s number using the type shown (Send Money/Payment/Cash Out).');
+  }
+  document.getElementById('walletMethod').addEventListener('change', refreshAddMoneyPay);
+  /* Order page payment buttons: enabled methods only, each showing
+     its own type. Rebuilt when the setting arrives / changes, so an
+     already-open order page never shows a stale number. */
+  function renderPayGrid() {
+    if (!payGridEl) return;
+    payGridEl.textContent = '';
+    PAYMENTS.forEach(function (pm) {
+      var cfg = payCfg(pm.name);
+      if (pm.name !== 'Wallet' && !(cfg && cfg.enabled)) return;
+      var b = el('button', 'pay-method');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', pm.name === order.payment ? 'true' : 'false');
+      var dot = el('span', 'pm-dot', pm.name.charAt(0));
+      dot.style.background = pm.color;
+      b.appendChild(dot);
+      b.appendChild(el('span', '', pm.name));
+      b.appendChild(el('small', '', PAY_MOBILE_NAMES.indexOf(pm.name) !== -1 ? cfg.type : pm.sub));
+      b.addEventListener('click', function () {
+        order.payment = pm.name;
+        Array.prototype.forEach.call(payGridEl.children, function (c) {
+          c.setAttribute('aria-pressed', c === b ? 'true' : 'false');
+        });
+        refreshPayBox();
+      });
+      payGridEl.appendChild(b);
+    });
+  }
+  function applyPaymentConfig() {
+    applyPaymentStaticText();
+    refreshAddMoneyPay();
+    if (order.payment !== 'Wallet' && !(payCfg(order.payment) && payCfg(order.payment).enabled)) {
+      order.payment = defaultPayMethod();
+    }
+    if (payGridEl && document.body.contains(payGridEl)) renderPayGrid();
+    if (pvDescEl && pvDescText && document.body.contains(pvDescEl)) pvDescEl.textContent = pvDescText();
+    if (pvPayChipEl && document.body.contains(pvPayChipEl)) pvPayChipEl.textContent = enabledPayNames().join(' · ');
+    refreshPayBox();
+  }
+  function fetchPaymentConfig() {
+    return fetch(SB_URL + '/rest/v1/site_settings?select=value&key=eq.payment_config', {
+      headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+    }).then(parseRes).then(function (r) {
+      if (r.status === 200 && Array.isArray(r.data)) {
+        var parsed = null;
+        if (r.data[0] && typeof r.data[0].value === 'string') {
+          try { parsed = cleanPaymentConfig(JSON.parse(r.data[0].value)); } catch (e) { parsed = null; }
+        }
+        paymentConfig = parsed || clonePaymentConfig(DEFAULT_PAYMENT_CONFIG);
+        if (parsed) lsSet('bd21_payment_config', JSON.stringify(paymentConfig));
+        else { try { localStorage.removeItem('bd21_payment_config'); } catch (e) {} }
+        applyPaymentConfig();
+      }
+      return paymentConfig;
+    }, function () { return paymentConfig; });
+  }
+
+  /* ----- Admin: 💳 পেমেন্ট সেটিংস (owner only, same gate) ----- */
+  var adminPayRows = {};
+  function setAdminPaymentMsg(kind, text) {
+    var m = document.getElementById('adminPaymentMsg');
+    m.className = 'admin-msg' + (kind ? ' ' + kind : '');
+    m.textContent = text || '';
+  }
+  function syncAdminPayRow(name) {
+    var r = adminPayRows[name];
+    if (!r) return;
+    r.toggle.setAttribute('aria-pressed', r.enabled ? 'true' : 'false');
+    r.toggleText.textContent = r.enabled ? 'ON — চালু' : 'OFF — বন্ধ';
+    r.row.classList.toggle('is-off', !r.enabled);
+    var number = r.number.value.trim();
+    if (!r.enabled) {
+      r.preview.textContent = '⛔ বন্ধ — কাস্টমার পেমেন্টের জায়গায় ' + name + ' দেখতে পাবে না।';
+    } else if (name === 'Binance' && !number) {
+      r.preview.textContent = 'কাস্টমার দেখবে: Binance-এ পেমেন্টের জন্য Telegram-এ মেসেজ দিন (@bd21hasan1)';
+    } else {
+      r.preview.textContent = 'কাস্টমার দেখবে: ' + name + ' — ' +
+        (name === 'Binance' ? 'এই UID / Address-এ ' : 'এই নম্বরে ') +
+        r.type.value + ' করুন: ' + (number || '—');
+    }
+  }
+  function renderAdminPayment(cfg) {
+    var list = document.getElementById('adminPayList');
+    if (!list) return;
+    var source = cfg || paymentConfig;
+    list.textContent = '';
+    adminPayRows = {};
+    PAY_SETTING_NAMES.forEach(function (name) {
+      var pm = PAYMENTS.filter(function (x) { return x.name === name; })[0] || {};
+      var setting = source.methods[name];
+      var row = el('div', 'pay-admin-row');
+      var head = el('div', 'pay-admin-head');
+      var dot = el('span', 'pay-admin-dot', name.charAt(0));
+      dot.style.background = pm.color || '#7c4dff';
+      head.appendChild(el('span', 'pay-admin-name', '', dot, document.createTextNode(name)));
+      var toggle = el('button', 'spin-switch');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-label', name + ' চালু বা বন্ধ করুন');
+      var knob = el('span', 'knob');
+      knob.setAttribute('aria-hidden', 'true');
+      var toggleText = el('span', '', 'ON — চালু');
+      toggle.appendChild(knob);
+      toggle.appendChild(toggleText);
+      head.appendChild(toggle);
+      row.appendChild(head);
+
+      var grid = el('div', 'pay-admin-grid');
+      var numField = el('div', 'pkg-field');
+      var numLabel = el('label', '', name === 'Binance'
+        ? 'Binance UID / Address (ঐচ্ছিক — খালি রাখলে Telegram-এ মেসেজ দিতে বলবে)'
+        : name + ' নম্বর (কাস্টমার এই নম্বরে টাকা পাঠাবে)');
+      numLabel.htmlFor = 'adminPayNum-' + name;
+      var number = el('input');
+      number.id = 'adminPayNum-' + name;
+      number.type = name === 'Binance' ? 'text' : 'tel';
+      if (name !== 'Binance') number.setAttribute('inputmode', 'tel');
+      number.autocomplete = 'off';
+      number.maxLength = name === 'Binance' ? 90 : 16;
+      number.placeholder = name === 'Binance' ? 'যেমন: আপনার Binance UID / Address' : 'যেমন: 01859588571';
+      number.value = setting.number || '';
+      numField.appendChild(numLabel);
+      numField.appendChild(number);
+      grid.appendChild(numField);
+
+      var typeField = el('div', 'pkg-field');
+      var typeLabel = el('label', '', 'পেমেন্টের ধরন (কাস্টমার অ্যাপে কোন অপশন বাছবে)');
+      typeLabel.htmlFor = 'adminPayType-' + name;
+      var type = el('select');
+      type.id = 'adminPayType-' + name;
+      var typeLabels = name === 'Binance'
+        ? { 'Send Money': 'Send Money', 'Payment': 'Payment', 'Cash Out': 'Cash Out' }
+        : { 'Send Money': 'Send Money — পার্সোনাল নম্বর', 'Payment': 'Payment — মার্চেন্ট নম্বর', 'Cash Out': 'Cash Out — এজেন্ট নম্বর' };
+      PAY_TYPES.forEach(function (t) {
+        var o = el('option', '', typeLabels[t]);
+        o.value = t;
+        type.appendChild(o);
+      });
+      type.value = setting.type;
+      typeField.appendChild(typeLabel);
+      typeField.appendChild(type);
+      grid.appendChild(typeField);
+      row.appendChild(grid);
+
+      var preview = el('p', 'pay-admin-preview');
+      preview.setAttribute('aria-live', 'polite');
+      row.appendChild(preview);
+      list.appendChild(row);
+
+      adminPayRows[name] = { row: row, number: number, type: type, toggle: toggle,
+        toggleText: toggleText, preview: preview, enabled: !!setting.enabled };
+      toggle.addEventListener('click', function () {
+        adminPayRows[name].enabled = !adminPayRows[name].enabled;
+        syncAdminPayRow(name);
+      });
+      number.addEventListener('input', function () {
+        number.removeAttribute('aria-invalid');
+        syncAdminPayRow(name);
+      });
+      type.addEventListener('change', function () { syncAdminPayRow(name); });
+      syncAdminPayRow(name);
+    });
+  }
+  function collectAdminPayment() {
+    if (!adminPayRows.bKash) renderAdminPayment();
+    var methods = {}, bad = null;
+    PAY_SETTING_NAMES.forEach(function (name) {
+      var r = adminPayRows[name];
+      var number = normalizePayNumber(name, r.number.value);
+      r.number.removeAttribute('aria-invalid');
+      methods[name] = { enabled: !!r.enabled, number: number, type: r.type.value };
+      if (bad) return;
+      if (name === 'Binance') {
+        if (number && !validPayNumber(name, number)) {
+          bad = { field: r.number, error: '❌ Binance UID / Address-এ স্পেস ছাড়া সঠিক UID বা Address দিন, অথবা ঘরটা খালি রাখুন (খালি থাকলে কাস্টমারকে Telegram-এ মেসেজ দিতে বলবে)।' };
+        }
+      } else if (r.enabled && !validPayNumber(name, number)) {
+        bad = { field: r.number, error: '❌ ' + name + '-এর সঠিক নম্বর দিন — 01 দিয়ে শুরু ১১ ডিজিটের মোবাইল নম্বর' +
+          (name === 'Rocket' ? ' (Rocket-এর ১২ ডিজিটের অ্যাকাউন্ট নম্বরও চলবে)' : '') +
+          '। নম্বর না থাকলে ' + name + ' বন্ধ করে দিন।' };
+      } else if (!r.enabled && number && !validPayNumber(name, number)) {
+        bad = { field: r.number, error: '❌ ' + name + '-এর নম্বরটা সঠিক নয় — সঠিক নম্বর দিন অথবা ঘরটা খালি রাখুন।' };
+      }
+    });
+    if (bad) return bad;
+    if (!PAY_MOBILE_NAMES.some(function (n) { return methods[n].enabled; })) {
+      return { error: '❌ কমপক্ষে একটা মোবাইল ব্যাংকিং মাধ্যম (bKash/Nagad/Rocket/Upay) চালু রাখুন — না হলে কাস্টমার Add Money আর TrxID দিয়ে অর্ডার করতে পারবে না।' };
+    }
+    return { config: { methods: methods } };
+  }
+  document.getElementById('resetPaymentBtn').addEventListener('click', function () {
+    if (!isAdmin()) return;
+    renderAdminPayment(clonePaymentConfig(DEFAULT_PAYMENT_CONFIG));
+    setAdminPaymentMsg('wait', 'আগের ডিফল্ট বসানো হয়েছে (সব মাধ্যমে 01859588571, Send Money, সব চালু) — লাইভ করতে “পেমেন্ট সেটিংস সেভ করুন” চাপুন।');
+  });
+  document.getElementById('paymentAdminForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!isAdmin()) return;
+    var collected = collectAdminPayment();
+    if (collected.error) {
+      setAdminPaymentMsg('err', collected.error);
+      if (collected.field) {
+        collected.field.setAttribute('aria-invalid', 'true');
+        collected.field.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function () { collected.field.focus({ preventScroll: true }); }, 300);
+      }
+      return;
+    }
+    var btn = document.getElementById('savePaymentBtn');
+    btn.disabled = true;
+    btn.textContent = 'সেভ হচ্ছে…';
+    setAdminPaymentMsg('wait', '⏳ পেমেন্ট সেটিংস সেভ করা হচ্ছে…');
+    /* Only applied on the site after the server confirms, so a failed
+       save can never show customers a number that was not saved. */
+    sbRestAuthed('/rest/v1/site_settings?on_conflict=key', {
+      method: 'POST',
+      prefer: 'resolution=merge-duplicates,return=representation',
+      body: { key: 'payment_config', value: JSON.stringify(collected.config) }
+    }).then(function (r) {
+      btn.disabled = false;
+      btn.textContent = '💾 পেমেন্ট সেটিংস সেভ করুন';
+      if (r.status === 200 || r.status === 201) {
+        paymentConfig = collected.config;
+        lsSet('bd21_payment_config', JSON.stringify(paymentConfig));
+        applyPaymentConfig();
+        renderAdminPayment();
+        setAdminPaymentMsg('ok', '✓ পেমেন্ট সেটিংস সেভ হয়েছে — এখন থেকে কাস্টমার অর্ডার পেজ, Add Money, অর্ডারের বিবরণ, FAQ আর Payment Guide-এ নতুন নম্বর ও ধরনই দেখবে। বন্ধ করা মাধ্যম পেমেন্টের জায়গায় আর দেখাবে না।');
+        return;
+      }
+      setAdminPaymentMsg('err', '❌ পেমেন্ট সেটিংস সেভ হয়নি — কাস্টমার এখনো আগের নম্বরই দেখবে। Supabase-এ site_settings টেবিলের SQL Run করা আছে কিনা দেখুন, তারপর আবার চেষ্টা করুন।' + pkgErrDetail(r.data));
+    }, function () {
+      btn.disabled = false;
+      btn.textContent = '💾 পেমেন্ট সেটিংস সেভ করুন';
+      setAdminPaymentMsg('err', '❌ নেটওয়ার্ক সমস্যা — পেমেন্ট সেটিংস সেভ হয়নি, কাস্টমার এখনো আগের নম্বরই দেখবে। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।');
+    });
+  });
+  applyPaymentConfig();
   /* Coupons (Admin-managed via site_settings key='coupons'; fallback below)
      + Spin & Win codes kept in this browser + Wallet balance. */
   var DEFAULT_COUPONS = [{ code: 'BD21OFF5', type: 'percent', value: 5, min: 0, active: true }];
@@ -3878,27 +4378,46 @@
   function isMobilePay() { return order.payment !== 'Binance' && order.payment !== 'Wallet'; }
   function refreshPayBox() {
     if (!payLabelEl) return;
-    if (isMobilePay()) {
-      payLabelEl.textContent = order.payment + ' — এই নম্বরে Send Money করুন (bKash/Nagad/Rocket/Upay সব পেমেন্টের একই নম্বর)';
+    var cfg = payCfg(order.payment);
+    var payNumber = (cfg && order.payment !== 'Wallet') ? cfg.number : '';
+    if (isMobilePay() && cfg) {
+      payLabelEl.textContent = order.payment + ' — এই নম্বরে ' + cfg.type + ' করুন' +
+        (payUniform() && enabledMobilePays().length > 1
+          ? ' (' + enabledMobilePays().join('/') + ' সব পেমেন্টের একই নম্বর)' : '');
+      if (payNumEl) payNumEl.textContent = cfg.number;
       payNumRowEl.hidden = false;
-      payNoteEl.textContent = 'টাকা পাঠানোর পর Step 5-এ TrxID টা দিন, তারপর Buy Now চাপুন। এই নম্বর ছাড়া অন্য কোথাও টাকা পাঠাবেন না।';
+      payNoteEl.textContent = (cfg.type === 'Send Money' ? ''
+          : '⚠️ অ্যাপে “Send Money” না করে অবশ্যই “' + cfg.type + '” অপশনটা বেছে টাকা পাঠান। ') +
+        'টাকা পাঠানোর পর Step 5-এ TrxID টা দিন, তারপর Buy Now চাপুন। এই নম্বর ছাড়া অন্য কোথাও টাকা পাঠাবেন না।';
     } else if (order.payment === 'Wallet') {
       payLabelEl.textContent = '💰 Wallet ব্যালান্স দিয়ে পেমেন্ট — আপনার ব্যালান্স: ' + taka(walletBalance);
       payNumRowEl.hidden = true;
       payNoteEl.textContent = (order.pack && finalPrice() > walletBalance)
-        ? '⚠️ ব্যালান্স যথেষ্ট নয় — উপরের মেনু (☰) থেকে Add Money-তে গিয়ে ব্যালান্স Add করুন, অথবা bKash/Nagad দিয়ে পেমেন্ট করুন।'
+        ? '⚠️ ব্যালান্স যথেষ্ট নয় — উপরের মেনু (☰) থেকে Add Money-তে গিয়ে ব্যালান্স Add করুন, অথবা ' + enabledMobilePays().join('/') + ' দিয়ে পেমেন্ট করুন।'
         : 'Wallet দিয়ে পেমেন্টে TrxID লাগবে না — সরাসরি Buy Now চাপুন। অর্ডার Completed হলে ব্যালান্স থেকে টাকা কাটবে।';
+    } else if (cfg && cfg.number) {
+      payLabelEl.textContent = 'Binance — এই UID / Address-এ ' + cfg.type + ' করুন';
+      if (payNumEl) payNumEl.textContent = cfg.number;
+      payNumRowEl.hidden = false;
+      payNoteEl.textContent = 'Binance-এ টাকা পাঠানোর পর Step 5-এ Transaction ID টা দিয়ে Buy Now চাপুন। এই UID / Address ছাড়া অন্য কোথাও টাকা পাঠাবেন না।';
     } else {
       payLabelEl.textContent = 'Binance-এ পেমেন্টের জন্য Telegram-এ মেসেজ দিন (@bd21hasan1)';
       payNumRowEl.hidden = true;
       payNoteEl.textContent = 'Binance-এ টাকা পাঠানোর পর Step 5-এ Transaction ID টা দিয়ে Buy Now চাপুন।';
+    }
+    if (trxHintEl) {
+      trxHintEl.textContent = isMobilePay() && payNumber
+        ? payNumber + ' নম্বরে টাকা পাঠানোর পর SMS / অ্যাপে যে Transaction ID (TrxID) পাবেন, সেটা এখানে বসান। TrxID ছাড়া পেমেন্ট যাচাই করা যাবে না।'
+        : order.payment === 'Wallet'
+        ? 'Wallet দিয়ে পেমেন্টে TrxID লাগবে না — সরাসরি Buy Now চাপুন।'
+        : 'টাকা পাঠানোর পর যে Transaction ID (TrxID) পাবেন, সেটা এখানে বসান। TrxID ছাড়া পেমেন্ট যাচাই করা যাবে না।';
     }
     if (order.pack && order.pack.price) {
       payAmountEl.textContent = '';
       payAmountEl.appendChild(document.createTextNode(order.payment === 'Wallet' ? 'Wallet থেকে কাটবে: ' : 'পাঠানোর পরিমাণ: '));
       payAmountEl.appendChild(el('strong', '', taka(finalPrice())));
       if (orderDiscount()) payAmountEl.appendChild(document.createTextNode(' (কুপন ' + order.coupon.code + '-এ ' + taka(orderDiscount()) + ' ছাড়)'));
-      payAmountEl.appendChild(document.createTextNode(isMobilePay() ? ' → ' + PAY_NUMBER : ''));
+      payAmountEl.appendChild(document.createTextNode(payNumber ? ' → ' + payNumber : ''));
     } else {
       payAmountEl.textContent = 'আগে Step 3 থেকে প্যাকেজ সিলেক্ট করুন — প্যাকেজের দাম অনুযায়ী টাকা পাঠান।';
     }
@@ -4008,7 +4527,7 @@
         max: prices.length ? Math.max.apply(null, prices) : p.max
       });
     }
-    order = { product: p, pack: null, payment: 'bKash', uid: '', playerName: '', mobile: '', trx: '', orderNo: '', coupon: null, discount: 0, purchaseType: (isGroupPage && group.purchaseType) || 'uid', accountId: '', password: '' };
+    order = { product: p, pack: null, payment: defaultPayMethod(), uid: '', playerName: '', mobile: '', trx: '', orderNo: '', coupon: null, discount: 0, purchaseType: (isGroupPage && group.purchaseType) || 'uid', accountId: '', password: '' };
     couponInputEl = null; couponMsgEl = null;
     var box = document.getElementById('productContent');
     box.textContent = '';
@@ -4025,17 +4544,21 @@
     meta.appendChild(el('span', 'pv-chip ' + (p.stock ? 'ok' : 'out'), p.stock ? 'In Stock' : 'Out of Stock'));
     if (isGroupPage) meta.appendChild(el('span', 'pv-chip', group.title));
     meta.appendChild(el('span', 'pv-chip', order.purchaseType === 'idpass' ? '🔐 ID + Password দিয়ে অর্ডার' : '🆔 UID দিয়ে অর্ডার'));
-    meta.appendChild(el('span', 'pv-chip', 'bKash · Nagad · Rocket · Upay · Binance'));
+    pvPayChipEl = el('span', 'pv-chip', enabledPayNames().join(' · '));
+    meta.appendChild(pvPayChipEl);
     if (currentUser()) meta.appendChild(el('span', 'pv-chip ok', '✓ লগইন করা আছে: ' + customerName()));
     info.appendChild(meta);
-    info.appendChild(el('p', 'pv-desc',
-      isGroupPage && order.purchaseType === 'idpass'
-        ? 'নিচে শুধু ' + group.title + ' প্যাকেজগুলোই আছে — পছন্দেরটি সিলেক্ট করুন। এই অপশনের জন্য Game ID ও Password লাগবে (Step 1)। তারপর 01859588571 নম্বরে (bKash/Nagad/Rocket/Upay) Send Money করে TrxID দিয়ে Buy Now চাপুন।'
+    pvDescText = function () {
+      return isGroupPage && order.purchaseType === 'idpass'
+        ? 'নিচে শুধু ' + group.title + ' প্যাকেজগুলোই আছে — পছন্দেরটি সিলেক্ট করুন। এই অপশনের জন্য Game ID ও Password লাগবে (Step 1)। তারপর ' + payOrderClause() + ' TrxID দিয়ে Buy Now চাপুন।'
         : isGroupPage
-        ? 'নিচে শুধু ' + group.title + ' প্যাকেজগুলোই আছে — পছন্দেরটি সিলেক্ট করুন। সঠিক UID দিয়ে Verify Name করুন, তারপর 01859588571 নম্বরে (bKash/Nagad/Rocket/Upay) Send Money করে TrxID দিয়ে Buy Now চাপুন — সরাসরি আপনার UID-তে ডেলিভারি হবে।'
+        ? 'নিচে শুধু ' + group.title + ' প্যাকেজগুলোই আছে — পছন্দেরটি সিলেক্ট করুন। সঠিক UID দিয়ে Verify Name করুন, তারপর ' + payOrderClause() + ' TrxID দিয়ে Buy Now চাপুন — সরাসরি আপনার UID-তে ডেলিভারি হবে।'
         : isFF(p)
-        ? 'সঠিক UID দিন, প্যাকেজ সিলেক্ট করুন, তারপর 01859588571 নম্বরে (bKash/Nagad/Rocket/Upay) Send Money করে TrxID দিয়ে Buy Now চাপুন — ডায়মন্ড সরাসরি আপনার UID-তে পৌঁছে যাবে।'
-        : 'প্যাকেজ সিলেক্ট করুন, তারপর 01859588571 নম্বরে (bKash/Nagad/Rocket/Upay) Send Money করে TrxID দিয়ে Buy Now চাপুন — পেমেন্ট কনফার্ম হলেই ডেলিভারি দেওয়া হবে।'));
+        ? 'সঠিক UID দিন, প্যাকেজ সিলেক্ট করুন, তারপর ' + payOrderClause() + ' TrxID দিয়ে Buy Now চাপুন — ডায়মন্ড সরাসরি আপনার UID-তে পৌঁছে যাবে।'
+        : 'প্যাকেজ সিলেক্ট করুন, তারপর ' + payOrderClause() + ' TrxID দিয়ে Buy Now চাপুন — পেমেন্ট কনফার্ম হলেই ডেলিভারি দেওয়া হবে।';
+    };
+    pvDescEl = el('p', 'pv-desc', pvDescText());
+    info.appendChild(pvDescEl);
     if (p.min) {
       var pr = el('p', 'pv-price-range');
       pr.appendChild(document.createTextNode('Price: '));
@@ -4272,35 +4795,20 @@
     /* Step 4: payment */
     var step3 = el('section', 'step-card');
     step3.appendChild(el('h2', '', '', el('span', 'step-num', '4'), document.createTextNode('Select Payment Method')));
-    var payGrid = el('div', 'pay-grid');
-    PAYMENTS.forEach(function (pm) {
-      var b = el('button', 'pay-method');
-      b.type = 'button';
-      b.setAttribute('aria-pressed', pm.name === order.payment ? 'true' : 'false');
-      var dot = el('span', 'pm-dot', pm.name.charAt(0));
-      dot.style.background = pm.color;
-      b.appendChild(dot);
-      b.appendChild(el('span', '', pm.name));
-      b.appendChild(el('small', '', pm.sub));
-      b.addEventListener('click', function () {
-        order.payment = pm.name;
-        Array.prototype.forEach.call(payGrid.children, function (c) {
-          c.setAttribute('aria-pressed', c === b ? 'true' : 'false');
-        });
-        refreshPayBox();
-      });
-      payGrid.appendChild(b);
-    });
-    step3.appendChild(payGrid);
+    payGridEl = el('div', 'pay-grid');
+    renderPayGrid();
+    step3.appendChild(payGridEl);
     var payBox = el('div', 'pay-number-box');
     payLabelEl = el('p', 'pay-number-label');
     payBox.appendChild(payLabelEl);
     payNumRowEl = el('div', 'pay-number-row');
-    payNumRowEl.appendChild(el('span', 'pay-number', PAY_NUMBER));
+    payNumEl = el('span', 'pay-number', '');
+    payNumRowEl.appendChild(payNumEl);
     var copyNumBtn = el('button', 'copy-number-btn', '📋 নম্বর কপি করুন');
     copyNumBtn.type = 'button';
     copyNumBtn.addEventListener('click', function () {
-      copyText(PAY_NUMBER, copyNumBtn, '✓ কপি হয়েছে');
+      var copyCfg = payCfg(order.payment);
+      if (copyCfg && copyCfg.number) copyText(copyCfg.number, copyNumBtn, '✓ কপি হয়েছে');
       setTimeout(function () { copyNumBtn.textContent = '📋 নম্বর কপি করুন'; }, 2500);
     });
     payNumRowEl.appendChild(copyNumBtn);
@@ -4341,7 +4849,8 @@
     trxWrap.appendChild(trxInputEl); trxWrap.appendChild(trxPaste);
     trxRow.appendChild(trxWrap);
     stepTrx.appendChild(trxRow);
-    stepTrx.appendChild(el('p', 'mob-hint', '01859588571 নম্বরে টাকা পাঠানোর পর SMS / অ্যাপে যে Transaction ID (TrxID) পাবেন, সেটা এখানে বসান। TrxID ছাড়া পেমেন্ট যাচাই করা যাবে না।'));
+    trxHintEl = el('p', 'mob-hint', '');
+    stepTrx.appendChild(trxHintEl);
     trxErrEl = el('p', 'mob-err');
     trxErrEl.setAttribute('aria-live', 'polite');
     stepTrx.appendChild(trxErrEl);
@@ -4427,7 +4936,9 @@
       if (order.playerName) lines.push('Player Name: ' + order.playerName);
     }
     lines.push('Mobile (SMS): ' + order.mobile);
-    lines.push('Payment: ' + order.payment + (isMobilePay() ? ' — Send Money: ' + PAY_NUMBER : order.payment === 'Wallet' ? ' — Wallet ব্যালান্স থেকে কাটবেন' : ''));
+    var orderPayCfg = payCfg(order.payment);
+    lines.push('Payment: ' + order.payment + (order.payment === 'Wallet' ? ' — Wallet ব্যালান্স থেকে কাটবেন'
+      : (orderPayCfg && orderPayCfg.number) ? ' — ' + orderPayCfg.type + ': ' + orderPayCfg.number : ''));
     if (order.payment !== 'Wallet') lines.push('TrxID: ' + (order.trx || 'দেওয়া হয়নি'));
     lines.push(order.payment === 'Wallet' ? 'Wallet ব্যালান্স থেকে টাকা কেটে ডেলিভারি দিন, প্লিজ।' : order.trx ? 'টাকা পাঠিয়েছি, TrxID উপরে দিলাম। ডেলিভারি দিন, প্লিজ।' : 'পেমেন্ট করে TrxID পাঠাচ্ছি।');
     return lines.join('\n');
@@ -4487,14 +4998,14 @@
     }
     if (mobileInputEl) mobileInputEl.value = order.mobile;
     if (order.payment === 'Wallet' && finalPrice() > walletBalance) {
-      openModal('Wallet ব্যালান্স যথেষ্ট নয়', 'আপনার Wallet ব্যালান্স ' + taka(walletBalance) + ', কিন্তু এই প্যাকেজের দাম ' + taka(finalPrice()) + '। উপরের মেনু (☰) থেকে Add Money-তে গিয়ে ব্যালান্স Add করুন, অথবা bKash/Nagad/Rocket/Upay দিয়ে পেমেন্ট করুন।');
+      openModal('Wallet ব্যালান্স যথেষ্ট নয়', 'আপনার Wallet ব্যালান্স ' + taka(walletBalance) + ', কিন্তু এই প্যাকেজের দাম ' + taka(finalPrice()) + '। উপরের মেনু (☰) থেকে Add Money-তে গিয়ে ব্যালান্স Add করুন, অথবা ' + enabledMobilePays().join('/') + ' দিয়ে পেমেন্ট করুন।');
       return;
     }
     order.trx = normalizeTrx(trxInputEl ? trxInputEl.value : order.trx);
     if (isMobilePay() && finalPrice() > 0 && !validTrx(order.trx)) {
       if (trxInputEl) {
         trxInputEl.setAttribute('aria-invalid', 'true');
-        trxErrEl.textContent = 'আগে ' + PAY_NUMBER + ' নম্বরে ' + taka(finalPrice()) + ' Send Money করুন, তারপর SMS / অ্যাপে পাওয়া TrxID টা এখানে দিন।';
+        trxErrEl.textContent = 'আগে ' + payCfg(order.payment).number + ' নম্বরে ' + taka(finalPrice()) + ' ' + payCfg(order.payment).type + ' করুন, তারপর SMS / অ্যাপে পাওয়া TrxID টা এখানে দিন।';
         trxInputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
         setTimeout(function () { trxInputEl.focus(); }, 350);
       }
@@ -4539,8 +5050,9 @@
       if (order.playerName) row('Player Name', order.playerName);
     }
     row('Mobile (SMS)', order.mobile);
-    row('Payment', order.payment + (isMobilePay() ? ' (Send Money)' : ''));
-    if (isMobilePay()) dl.appendChild(el('div', 'pay-num', '', el('dt', '', 'Payment Number'), el('dd', '', PAY_NUMBER)));
+    var summaryPayCfg = order.payment === 'Wallet' ? null : payCfg(order.payment);
+    row('Payment', order.payment + (summaryPayCfg && summaryPayCfg.number ? ' (' + summaryPayCfg.type + ')' : ''));
+    if (summaryPayCfg && summaryPayCfg.number) dl.appendChild(el('div', 'pay-num', '', el('dt', '', 'Payment Number'), el('dd', '', summaryPayCfg.number)));
     if (order.payment !== 'Wallet') row('TrxID', order.trx || 'দেওয়া হয়নি');
     else row('Wallet ব্যালান্স', taka(walletBalance));
     body.appendChild(dl);
@@ -4635,14 +5147,14 @@
   var INFO = {
     about: ['About Us', 'BD21 Hasan বাংলাদেশের গেমারদের জন্য বিশ্বস্ত গেম টপ-আপ সার্ভিস। Free Fire ডায়মন্ড, Weekly/Monthly মেম্বারশিপ, Level Up Pass, Like ও Airdrop — বিকাশ, নগদ, রকেটে পেমেন্ট করে দ্রুত ডেলিভারি পান।\n\nসাপোর্ট: Telegram @bd21hasan1'],
     privacy: ['Privacy Policy', 'অর্ডারের জন্য দেওয়া UID, ইমেইল বা নম্বর শুধুমাত্র ডেলিভারির কাজেই ব্যবহার করা হয়, কারো কাছে বিক্রি বা শেয়ার করা হয় না।\n\nশুধু “🔐 ID + Password” লেখা প্যাকেজের জন্যই অর্ডার ফর্মে গেমের পাসওয়ার্ড চাওয়া হয়; সেই পাসওয়ার্ড ওয়েবসাইটে সেভ করা হয় না এবং কোনো লিংকেও যায় না — অর্ডারের পর Telegram চ্যাটে আলাদা মেসেজে শুধু মালিককে পাঠাতে হয়। অর্ডার সম্পন্ন হলে পাসওয়ার্ড বদলে নিন। OTP / ভেরিফিকেশন কোড কখনোই চাওয়া হবে না — কেউ চাইলে সেটি প্রতারণা, সাবধান থাকুন।'],
-    terms: ['Terms and Conditions', '• ১৮ বছরের নিচে কেউ অর্ডার করবেন না।\n• অর্ডারের আগে UID ও প্লেয়ারের নাম মিলিয়ে নিন — ভুল UID-তে ডেলিভারি হলে দায় ক্রেতার।\n• দাম যেকোনো সময় পরিবর্তন হতে পারে; সাইটে দেখানো প্যাকেজের দাম অনুযায়ী 01859588571 নম্বরে Send Money করুন।\n• পেমেন্ট কনফার্ম হওয়ার পর ডেলিভারি শুরু হয়।'],
+    terms: ['Terms and Conditions', payTermsText],
     refund: ['Return and Refund Policy', 'ডেলিভারি সম্পন্ন হওয়ার পর ডিজিটাল প্রোডাক্টে রিফান্ড দেওয়া হয় না।\n\nআমাদের ভুলে ডেলিভারি না হলে বা ভুল প্রোডাক্ট গেলে সম্পূর্ণ রিফান্ড অথবা পুনরায় ডেলিভারি দেওয়া হবে। সমস্যা হলে পেমেন্টের স্ক্রিনশটসহ Telegram-এ মেসেজ দিন।'],
-    payment: ['Payment Guide', '1. প্রথমে অ্যাকাউন্টে লগইন করুন (অ্যাকাউন্ট না থাকলে উপরে “রেজিস্টার” করে নিন)। তারপর UID, মোবাইল নম্বর ও প্যাকেজ সিলেক্ট করে পেমেন্ট মেথড বেছে নিন।\n2. সব পেমেন্টের একই নম্বর 01859588571 — bKash/Nagad/Rocket/Upay যেটাতেই হোক, এই নম্বরে প্যাকেজের দাম Send Money করুন।\n3. টাকা পাঠানোর পর SMS / অ্যাপে পাওয়া TrxID টা Step 5-এ বসিয়ে Buy Now চাপুন — অর্ডার নম্বর তৈরি হবে।\n4. অর্ডারের বিবরণ মিলিয়ে “সাবমিট করুন” বাটনে চাপ দিন — অর্ডার আপনার অ্যাকাউন্টের “আমার অর্ডার”-এ সেভ হবে এবং সাইটেই সফল বার্তা দেখাবে — Telegram-এ অটো যাবে না। চাইলে কপি বাটনে অর্ডারের বিবরণ কপি করে নিজে Telegram Bot খুলে Paste করে Send করতে পারবেন। ডেলিভারির অবস্থা “আমার অর্ডার”-এই দেখতে পাবেন।\n\nসতর্কতা: 01859588571 ছাড়া অন্য কোনো নম্বরে টাকা পাঠাবেন না।']
+    payment: ['Payment Guide', payGuideText]
   };
   document.querySelectorAll('[data-info]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var info = INFO[btn.getAttribute('data-info')];
-      if (info) openModal(info[0], info[1]);
+      if (info) openModal(info[0], typeof info[1] === 'function' ? info[1]() : info[1]);
     });
   });
   document.getElementById('modalOk').addEventListener('click', closeModal);
@@ -6883,9 +7395,10 @@
     m.textContent = text || '';
   }
   function switchAdminTab(tab) {
-    adminTab = (['packages', 'notice', 'coupons', 'spin', 'report', 'customers', 'reviews'].indexOf(tab) !== -1) ? tab : 'orders';
+    adminTab = (['packages', 'payment', 'notice', 'coupons', 'spin', 'report', 'customers', 'reviews'].indexOf(tab) !== -1) ? tab : 'orders';
     document.getElementById('adminTabOrders').setAttribute('aria-selected', adminTab === 'orders' ? 'true' : 'false');
     document.getElementById('adminTabPackages').setAttribute('aria-selected', adminTab === 'packages' ? 'true' : 'false');
+    document.getElementById('adminTabPayment').setAttribute('aria-selected', adminTab === 'payment' ? 'true' : 'false');
     document.getElementById('adminTabNotice').setAttribute('aria-selected', adminTab === 'notice' ? 'true' : 'false');
     document.getElementById('adminTabCoupons').setAttribute('aria-selected', adminTab === 'coupons' ? 'true' : 'false');
     document.getElementById('adminTabSpin').setAttribute('aria-selected', adminTab === 'spin' ? 'true' : 'false');
@@ -6894,6 +7407,7 @@
     document.getElementById('adminTabReviews').setAttribute('aria-selected', adminTab === 'reviews' ? 'true' : 'false');
     document.getElementById('adminOrdersPanel').hidden = adminTab !== 'orders';
     document.getElementById('adminPackagesPanel').hidden = adminTab !== 'packages';
+    document.getElementById('adminPaymentPanel').hidden = adminTab !== 'payment';
     document.getElementById('adminNoticePanel').hidden = adminTab !== 'notice';
     document.getElementById('adminCouponsPanel').hidden = adminTab !== 'coupons';
     document.getElementById('adminSpinPanel').hidden = adminTab !== 'spin';
@@ -6901,6 +7415,7 @@
     document.getElementById('adminCustomersPanel').hidden = adminTab !== 'customers';
     document.getElementById('adminReviewsPanel').hidden = adminTab !== 'reviews';
     if (adminTab === 'packages' && !adminPackagesLoaded) loadAdminPackages();
+    if (adminTab === 'payment' && typeof renderAdminPayment === 'function') { fetchPaymentConfig().then(function () { renderAdminPayment(); }); }
     if (adminTab === 'notice') { syncAdminNoticeTextarea(); fetchSiteNotice(); }
     if (adminTab === 'coupons' && typeof renderAdminCoupons === 'function') { fetchCoupons().then(renderAdminCoupons); }
     if (adminTab === 'spin' && typeof renderAdminSpin === 'function') { fetchSpinConfig().then(function () { renderAdminSpin(); }); }
@@ -7378,6 +7893,7 @@
   document.getElementById('adminSearch').addEventListener('input', renderAdminList);
   document.getElementById('adminTabOrders').addEventListener('click', function () { switchAdminTab('orders'); });
   document.getElementById('adminTabPackages').addEventListener('click', function () { switchAdminTab('packages'); });
+  document.getElementById('adminTabPayment').addEventListener('click', function () { switchAdminTab('payment'); });
   document.getElementById('adminTabNotice').addEventListener('click', function () { switchAdminTab('notice'); });
   document.getElementById('adminTabCoupons').addEventListener('click', function () { switchAdminTab('coupons'); });
   document.getElementById('adminTabSpin').addEventListener('click', function () { switchAdminTab('spin'); });
@@ -8473,7 +8989,8 @@
       .replace(/[০-৯]/g, function (d) { return BN.indexOf(d); })
       .replace(/[^0-9]/g, '');
     var amount = Math.round(Number(amountRaw));
-    var method = document.getElementById('walletMethod').value;
+    var method = walletPayMethod();
+    var methodCfg = payCfg(method);
     var mobile = normalizeMobile(document.getElementById('walletMobile').value);
     var trx = normalizeTrx(document.getElementById('walletTrx').value);
     ['walletAmount', 'walletMobile', 'walletTrx'].forEach(function (id) {
@@ -8484,7 +9001,7 @@
     document.getElementById('walletAmount').value = amount;
     if (!validMobile(mobile)) { walletFieldError('walletMobile', '❌ সঠিক মোবাইল নম্বর দিন (01 দিয়ে শুরু, ১১ ডিজিট)।'); return; }
     document.getElementById('walletMobile').value = mobile;
-    if (!validTrx(trx)) { walletFieldError('walletTrx', '❌ আগে ' + PAY_NUMBER + ' নম্বরে ' + taka(amount) + ' Send Money করুন, তারপর SMS / অ্যাপে পাওয়া TrxID টা এখানে দিন।'); return; }
+    if (!validTrx(trx)) { walletFieldError('walletTrx', '❌ আগে ' + methodCfg.number + ' নম্বরে ' + taka(amount) + ' ' + methodCfg.type + ' করুন, তারপর SMS / অ্যাপে পাওয়া TrxID টা এখানে দিন।'); return; }
     document.getElementById('walletTrx').value = trx;
     var btn = document.getElementById('walletSubmit');
     walletSubmitting = true;
@@ -8495,7 +9012,7 @@
     var tgText = ['💰 Wallet Balance Add — BD21 Hasan', 'Order No: ' + orderNo,
       'Customer: ' + customerName(), 'Email: ' + currentUser().email,
       'Amount: ' + taka(amount), 'Mobile: ' + mobile,
-      'Payment: ' + method + ' — Send Money: ' + PAY_NUMBER, 'TrxID: ' + trx,
+      'Payment: ' + method + ' — ' + methodCfg.type + ': ' + methodCfg.number, 'TrxID: ' + trx,
       'টাকা পাঠিয়েছি — যাচাই করে Wallet ব্যালান্স Add করে দিন, প্লিজ।'].join('\n');
     function finish(ok, msg) {
       walletSubmitting = false;
@@ -8567,7 +9084,7 @@
     });
   });
   document.getElementById('walletCopyNum').addEventListener('click', function () {
-    copyText(PAY_NUMBER, this, '✓ নম্বর কপি হয়েছে');
+    copyText(payCfg(walletPayMethod()).number, this, '✓ নম্বর কপি হয়েছে');
     var b = this;
     setTimeout(function () { b.textContent = (typeof siteLang !== 'undefined' && siteLang === 'en') ? '📋 Copy Number' : '📋 নম্বর কপি'; }, 2200);
   });
@@ -9093,6 +9610,7 @@
 
   loadSession();
   renderAccount();
+  fetchPaymentConfig();
   fetchSiteNotice();
   fetchLivePackages();
   if (!handleAuthHash() && session) {
