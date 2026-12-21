@@ -2508,13 +2508,52 @@
      prices, short labels, menus and centered hero text are untouched.
      Placed last so it also wins over the mobile centered .pv-desc. */
   .pv-desc, .pv-note, .faq-item .faq-a, .footer-about,
-  .sec-head p, .why-card p, .fft-how-card p, .fft-need-text p,
+  .sec-head p, .fft-need-text p,
   .x-card > p:not(.x-msg), .am-steps li span,
   .orders-head p, .profile-card > p, .pkg-admin-card > p,
-  .review-card p, .modal .modal-body, .order-hint,
+  .modal .modal-body, .order-hint,
+  .auto-verify .av-note,
   .support-panel .body p {
     text-align: justify;
     text-justify: inter-word;
+    /* Keep the gaps between words small and even: the browser
+       re-breaks the whole paragraph for the neatest lines (pretty),
+       long words may hyphenate or break instead of pushing a whole
+       line apart, spacing stays normal, and the last line is
+       left-aligned as usual. The page language is already set to
+       bn/en at runtime, which is what hyphenation keys off. */
+    text-wrap: pretty;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 6 3 3;
+    overflow-wrap: break-word;
+    word-break: normal;
+    word-spacing: normal;
+    letter-spacing: normal;
+    text-align-last: left;
+  }
+  /* Narrow cards: forcing flush lines here only stretches the gaps
+     between words wide open (a long phone number or English word on
+     the next line leaves half a line to spread out), and Bengali
+     hyphenation is not reliable enough to save it. Neat left-aligned
+     lines with normal word gaps instead — no big gaps anywhere. */
+  .why-card p, .review-card p, .fft-how-card p {
+    text-align: left;
+    text-wrap: pretty;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    overflow-wrap: break-word;
+    word-spacing: normal;
+    letter-spacing: normal;
+  }
+  /* The order-confirm popup is wide enough to justify neatly on a
+     big screen, but on a phone it is a narrow box, so there it gets
+     the same gap-free left-aligned lines as the narrow cards. */
+  @media (max-width: 560px) {
+    .modal .modal-body, .order-hint, .auto-verify .av-note {
+      text-align: left;
+      text-align-last: auto;
+    }
   }
   /* Order-confirm summary rows keep their own label/value alignment */
   .modal .modal-body .order-summary { text-align: left; }
