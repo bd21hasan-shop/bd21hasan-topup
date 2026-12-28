@@ -1,21 +1,15 @@
-/* BD21 Hasan Shop service worker: network-first, no stale copies.
-   Old caches are deleted on activate so an outdated page can never
-   be served after a security update; responses are not cached. */
-self.addEventListener('install', function (e) { self.skipWaiting(); });
-self.addEventListener('activate', function (e) {
-  e.waitUntil(
-    caches.keys()
-      .then(function (keys) {
-        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
-      })
-      .then(function () { return clients.claim(); })
-  );
+/* BD21 Hasan Shop service worker Version 11.4: network-first page, cache-first images/fonts. */
+var CACHE='bd21hasan-v11.4';
+self.addEventListener('install',function(e){self.skipWaiting();});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(keys){return Promise.all(keys.map(function(k){return k===CACHE?null:caches.delete(k);}));}).then(function(){return clients.claim();}));});
+self.addEventListener('fetch',function(e){
+ if(e.request.method!=='GET')return;
+ var url=new URL(e.request.url);
+ var staticAsset=/\.(?:jpg|jpeg|png|webp|gif|svg|ico|woff2?)$/i.test(url.pathname)||url.hostname==='fonts.gstatic.com';
+ if(staticAsset){e.respondWith(caches.match(e.request).then(function(hit){return hit||fetch(e.request).then(function(res){var copy=res.clone();caches.open(CACHE).then(function(c){c.put(e.request,copy);});return res;});}));return;}
+ e.respondWith(fetch(e.request).then(function(res){if(url.origin===self.location.origin){var copy=res.clone();caches.open(CACHE).then(function(c){c.put(e.request,copy);});}return res;}).catch(function(){return caches.match(e.request);}));
 });
-self.addEventListener('fetch', function (e) {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).catch(function () { return caches.match(e.request); }));
-});
-/* Push notifications (Version 11.3): order alerts for Admin, order-complete alerts for customers. */
+/* Push notifications (Version 11.4): order alerts for Admin, order-complete alerts for customers. */
 self.addEventListener('push', function (e) {
   var data = {};
   try { data = e.data ? e.data.json() : {}; } catch (err) {
