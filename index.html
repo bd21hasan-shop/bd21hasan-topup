@@ -2376,6 +2376,67 @@
     .why-card p { font-size: 12px; }
   }
 
+  /* ----- Product page info chips: neat panel, device-wise grid -----
+     UID Top Up · In Stock · group · order method · payment · login.
+     PC: 3 per line · Tab/Mobile: 2 per line, group + login full width.
+     Same chips, same text — only arranged beautifully. */
+  .pv-meta {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px;
+    margin-top: 16px; padding: 12px; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(124,77,255,.14), rgba(255,255,255,.03) 55%, rgba(255,138,0,.08));
+    border: 1.5px solid rgba(255,180,0,.32);
+    box-shadow: 0 14px 34px rgba(0,0,0,.28);
+  }
+  .pv-chip {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 46px; min-width: 0; padding: 8px 12px; border-radius: 13px;
+    font-size: 13.5px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere;
+    background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.16); color: #e6e8ff;
+  }
+  .pv-chip.type { color: #ffd97a; background: rgba(255,180,0,.13); border-color: rgba(255,180,0,.55); }
+  .pv-chip.ok { color: #7ee2a8; background: rgba(34,197,94,.13); border-color: rgba(46,230,168,.5); }
+  .pv-chip.out { color: #ff8a7a; background: rgba(230,46,27,.13); border-color: rgba(255,122,107,.55); }
+  .pv-chip.stock.ok::before {
+    content: ""; flex: 0 0 auto; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%;
+    background: #2ee6a8; box-shadow: 0 0 0 4px rgba(46,230,168,.22);
+    animation: pvStockPulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pvStockPulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(46,230,168,.28); } 50% { box-shadow: 0 0 0 6px rgba(46,230,168,.08); } }
+  .pv-chip.group { color: #e9d5ff; background: rgba(192,132,252,.14); border-color: rgba(192,132,252,.55); }
+  .pv-chip.method { color: #aee9ff; background: rgba(56,214,255,.12); border-color: rgba(56,214,255,.5); }
+  .pv-chip.pay { color: #ffc9a3; background: rgba(255,138,60,.13); border-color: rgba(255,138,60,.55); }
+  .pv-chip.login { color: #b9f0cf; background: linear-gradient(90deg, rgba(34,197,94,.2), rgba(46,230,168,.1)); border-color: rgba(46,230,168,.65); }
+  /* Not logged in: payment chip fills the last row neatly on PC */
+  @media (min-width: 1025px) {
+    .pv-meta:not(:has(.pv-chip.login)) .pv-chip.pay { grid-column: span 2; }
+  }
+  @media (max-width: 1024px) {
+    .pv-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pv-chip.group, .pv-chip.login { grid-column: 1 / -1; }
+  }
+  @media (max-width: 767px) {
+    .pv-meta { gap: 8px; padding: 10px; border-radius: 16px; margin-top: 14px; }
+    .pv-chip { min-height: 44px; padding: 7px 9px; border-radius: 12px; font-size: 12.5px; }
+  }
+  @media (max-width: 360px) {
+    .pv-meta { gap: 7px; padding: 8px; }
+    .pv-chip { font-size: 12px; padding: 7px 6px; }
+  }
+  body.light .pv-meta {
+    background: linear-gradient(160deg, #f3efff, #ffffff 55%, #fff4e8);
+    border-color: #ecd9a8; box-shadow: 0 12px 28px rgba(80,60,180,.10);
+  }
+  body.light .pv-chip { background: #fff; border-color: #e3ddf5; color: #4c4468; }
+  body.light .pv-chip.type { color: #8a5a00; background: #fff6dd; border-color: #e8c96a; }
+  body.light .pv-chip.ok, body.light .pv-chip.login { color: #0d7a43; background: #e9f9ef; border-color: #8fd8ae; }
+  body.light .pv-chip.out { color: #b3261a; background: #fdecea; border-color: #f0a49c; }
+  body.light .pv-chip.group { color: #6d28d9; background: #f3efff; border-color: #c9bdf0; }
+  body.light .pv-chip.method { color: #0369a1; background: #eef9ff; border-color: #9fd8f2; }
+  body.light .pv-chip.pay { color: #9a4a00; background: #fff1e6; border-color: #f2bc8f; }
+  @media (prefers-reduced-motion: reduce) {
+    .pv-chip.stock.ok::before { animation: none; }
+  }
+
   /* ----- Inner tool pages: shared header ----- */
   .checker-view { background: radial-gradient(760px 380px at 50% -80px, rgba(168,85,247,.20), transparent 70%), linear-gradient(180deg, #fdfcff 0%, #f6f2ff 340px, #fdfcff 900px); }
   .pc-view { background: radial-gradient(760px 380px at 50% -80px, rgba(255,122,69,.20), transparent 70%), linear-gradient(180deg, #fffaf7 0%, #fff1e8 340px, #fdfcff 900px); }
@@ -5170,13 +5231,13 @@
     var info = el('div', '');
     info.appendChild(el('h1', '', p.name));
     var meta = el('div', 'pv-meta');
-    meta.appendChild(el('span', 'pv-chip', badgeText(p)));
-    meta.appendChild(el('span', 'pv-chip ' + (p.stock ? 'ok' : 'out'), p.stock ? 'In Stock' : 'Out of Stock'));
-    if (isGroupPage) meta.appendChild(el('span', 'pv-chip', group.title));
-    meta.appendChild(el('span', 'pv-chip', order.purchaseType === 'idpass' ? '🔐 ID + Password দিয়ে অর্ডার' : '🆔 UID দিয়ে অর্ডার'));
-    pvPayChipEl = el('span', 'pv-chip', enabledPayNames().join(' · '));
+    meta.appendChild(el('span', 'pv-chip type', badgeText(p)));
+    meta.appendChild(el('span', 'pv-chip stock ' + (p.stock ? 'ok' : 'out'), p.stock ? 'In Stock' : 'Out of Stock'));
+    if (isGroupPage) meta.appendChild(el('span', 'pv-chip group', group.title));
+    meta.appendChild(el('span', 'pv-chip method', order.purchaseType === 'idpass' ? '🔐 ID + Password দিয়ে অর্ডার' : '🆔 UID দিয়ে অর্ডার'));
+    pvPayChipEl = el('span', 'pv-chip pay', enabledPayNames().join(' · '));
     meta.appendChild(pvPayChipEl);
-    if (currentUser()) meta.appendChild(el('span', 'pv-chip ok', '✓ লগইন করা আছে: ' + customerName()));
+    if (currentUser()) meta.appendChild(el('span', 'pv-chip login ok', '✓ লগইন করা আছে: ' + customerName()));
     info.appendChild(meta);
     pvDescText = function () {
       return isGroupPage && order.purchaseType === 'idpass'
