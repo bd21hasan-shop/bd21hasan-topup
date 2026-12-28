@@ -15,7 +15,7 @@ self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
   e.respondWith(fetch(e.request).catch(function () { return caches.match(e.request); }));
 });
-/* Push notifications (Version 11.2): order alerts for Admin, order-complete alerts for customers. */
+/* Push notifications (Version 11.3): order alerts for Admin, order-complete alerts for customers. */
 self.addEventListener('push', function (e) {
   var data = {};
   try { data = e.data ? e.data.json() : {}; } catch (err) {
