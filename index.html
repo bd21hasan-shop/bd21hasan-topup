@@ -3554,21 +3554,9 @@
 
     <div id="adminReviewsPanel" hidden>
       <p class="admin-msg" id="adminReviewMsg" role="status" aria-live="polite"></p>
-      <form class="pkg-admin-card" id="addReviewForm" novalidate>
-        <h2>⭐ রিভিউ প্রকাশ করুন</h2>
-        <p>কাস্টমারের সাবমিট করা রিভিউ অটো হোমপেজে দেখায়। চাইলে এখান থেকে নিজে রিভিউ যোগও করতে পারবেন। অপ্রয়োজনীয় রিভিউ নিচের তালিকা থেকে মুছে দিলেই সাইট থেকে সরে যাবে।</p>
-        <div class="pkg-add-grid">
-          <div class="pkg-field"><label for="adminReviewName">কাস্টমারের নাম</label><input id="adminReviewName" type="text" placeholder="যেমন: রাহিম" autocomplete="off" maxlength="40"></div>
-          <div class="pkg-field"><label for="adminReviewStars">স্টার রেটিং</label>
-            <select id="adminReviewStars"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></div>
-          <div class="pkg-field"><label for="adminReviewMeta">শেষ কেনাকাটা / প্যাকেজ (ঐচ্ছিক)</label><input id="adminReviewMeta" type="text" placeholder="যেমন: 115 Diamond" autocomplete="off" maxlength="60"></div>
-          <div class="pkg-field"><label for="adminReviewText">রিভিউর লেখা</label><input id="adminReviewText" type="text" placeholder="কাস্টমার যা লিখেছেন" autocomplete="off" maxlength="300"></div>
-          <button class="pkg-add-btn" id="addReviewBtn" type="submit">⭐ রিভিউ প্রকাশ করুন</button>
-        </div>
-      </form>
       <div class="pkg-admin-card">
-        <h2>সব রিভিউ (Auto Submit + Admin প্রকাশিত)</h2>
-        <p>হোমপেজে সর্বশেষ ৬টি রিভিউ দেখায়। যেকোনো রিভিউ “মুছে ফেলুন” চাপলেই সাইট থেকে সরে যাবে।</p>
+        <h2>⭐ সব রিভিউ</h2>
+        <p>কাস্টমারের সাবমিট করা রিভিউ অটো হোমপেজের “কাস্টমার রিভিউ” অংশে দেখায় (সর্বশেষ ৬টি)। অপ্রয়োজনীয় রিভিউ নিচের তালিকা থেকে “মুছে ফেলুন” চাপলেই সাইট থেকে সরে যাবে।</p>
         <div id="adminReviewList"></div>
       </div>
     </div>
@@ -11127,7 +11115,7 @@
     box.textContent = '';
     var rows = adminTableReviews || tableReviews;
     if (!rows.length && !publishedReviews.length) {
-      box.appendChild(el('p', 'admin-count', 'এখনো কোনো রিভিউ নেই — কাস্টমার সাবমিট করলেই এখানে আসবে, অথবা উপরের ফর্ম থেকে নিজে যোগ করুন।'));
+      box.appendChild(el('p', 'admin-count', 'এখনো কোনো রিভিউ নেই — কাস্টমার সাবমিট করলেই এখানে আসবে।'));
       return;
     }
     rows.forEach(function (r) {
@@ -11249,30 +11237,6 @@
       renderAdminReviews();
     }, function () { renderAdminReviews(); });
   }
-  document.getElementById('addReviewForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!isAdmin()) return;
-    var name = document.getElementById('adminReviewName').value.trim();
-    var stars = Math.max(1, Math.min(5, Math.round(Number(document.getElementById('adminReviewStars').value) || 5)));
-    var meta = document.getElementById('adminReviewMeta').value.trim();
-    var text = document.getElementById('adminReviewText').value.trim();
-    if (name.length < 2) { setAdminReviewMsg('err', '❌ কাস্টমারের নাম লিখুন।'); return; }
-    if (text.length < 5) { setAdminReviewMsg('err', '❌ রিভিউর লেখা একটু বিস্তারিত লিখুন।'); return; }
-    publishedReviews.unshift({ name: name.slice(0, 40), stars: stars, text: text.slice(0, 300), meta: meta.slice(0, 60) });
-    publishedReviews = cleanReviews(publishedReviews);
-    renderAdminReviews();
-    renderAllReviews();
-    var btn = document.getElementById('addReviewBtn');
-    btn.disabled = true;
-    setAdminReviewMsg('wait', '⏳ রিভিউ প্রকাশ করা হচ্ছে…');
-    saveReviewsToDb(function (ok, detail) {
-      btn.disabled = false;
-      setAdminReviewMsg(ok ? 'ok' : 'err', ok
-        ? '✓ রিভিউ প্রকাশ হয়েছে — হোমপেজের কাস্টমার রিভিউ অংশে দেখাবে।'
-        : '⚠️ রিভিউ এই ব্রাউজারে যোগ হয়েছে, কিন্তু সার্ভারে সেভ হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।' + (detail || ''));
-      if (ok) document.getElementById('addReviewForm').reset();
-    });
-  });
   /* ----- Review form: auto account name + last buy -----
      Logged in: the name comes from the customer's own profile/auth
      (readonly, never typed) and the last buy is their most recent
@@ -11309,7 +11273,7 @@
     } else if (reviewAutoState === 'done' && reviewLastBuy) {
       buyEl.value = reviewLastBuy + (reviewLastBuyStatus && reviewLastBuyStatus !== 'completed'
         ? ' (' + (STATUS_BN[reviewLastBuyStatus] || reviewLastBuyStatus) + ')' : '');
-      hint.textContent = '✓ অ্যাকাউন্টের নাম ও শেষ কেনাকাটা অটো যোগ হয়েছে — এগুলো বদলানো যাবে না।';
+      hint.textContent = '';
     } else if (reviewAutoState === 'none') {
       buyEl.value = 'এখনো কেনাকাটা হয়নি';
       hint.textContent = '👤 অ্যাকাউন্টের নাম অটো বসেছে — এই অ্যাকাউন্টে এখনো কোনো কেনাকাটা হয়নি।';
